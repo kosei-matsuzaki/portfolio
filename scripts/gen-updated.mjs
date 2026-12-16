@@ -109,8 +109,19 @@ try {
 const text = readFileSync(join(root, SOURCE), "utf8");
 const changedLines = uncommittedLines();
 
+// git log -L の行番号はコミット済みの版で数える。作業ツリーの行番号を渡すと、未コミットの
+// 追加より下の作品で範囲がずれる（ファイルの末尾を越えると git が止まる）
+let committed = "";
+try {
+  committed = git("show", `HEAD:${SOURCE}`);
+} catch {
+  // まだ一度もコミットしていない
+}
+const committedRange = new Map(entries(committed).map((e) => [e.slug, e]));
+
 const rows = entries(text).map((e) => {
-  const dates = [lastCommitOfRange(e.from, e.to), lastCommitOfPaths(e.assets)];
+  const c = committedRange.get(e.slug);
+  const dates = [c ? lastCommitOfRange(c.from, c.to) : null, lastCommitOfPaths(e.assets)];
   if (dirty(e, changedLines)) dates.push(today());
   const date = dates.filter(Boolean).sort().at(-1) ?? today();
   return [e.slug, date];

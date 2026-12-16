@@ -36,6 +36,10 @@ export const imageSizes: Record<string, { w: number; h: number }> = {
   "/images/tabishiori/map-poster.webp": { w: 390, h: 844 },
   "/images/tabishiori/money-poster.webp": { w: 390, h: 844 },
   "/images/tabishiori/schedule-poster.webp": { w: 390, h: 844 },
+  "/images/tensile/build-poster.webp": { w: 1280, h: 800 },
+  "/images/tensile/combat-poster.webp": { w: 1280, h: 800 },
+  "/images/tensile/hero-poster.webp": { w: 1280, h: 800 },
+  "/images/tensile/swing-poster.webp": { w: 1280, h: 800 },
 };
 
 export function sizeOf(src: string) {

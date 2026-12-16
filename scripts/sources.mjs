@@ -33,6 +33,19 @@ export const sources = [
     emit: { doc: "README.md", images: "docs/portfolio" },
   },
   {
+    slug: "tensile",
+    title: "TENSILE",
+    repo: "artifacts/game",
+    copy: [],
+    recorded: [
+      {
+        dir: "public/video/tensile",
+        command: "bash scripts/cut-tensile.sh   # WSL で。元は作者の実機録画（artifacts/game/_local/film/rec/、git の外）",
+        note: "Windows の Unity 製で自動では録れないので、作者が実機で録った 1920×1080 の録画から 16:10 に切り出す（swing / combat / build の 3 本 + hero）。録り直したらスクリプトの秒数を合わせる。ポスター（public/images/tensile/*-poster.webp）も同時に作り直す",
+      },
+    ],
+  },
+  {
     slug: "fluid-lab",
     title: "Fluid Lab",
     repo: "artifacts/fluid-lab",

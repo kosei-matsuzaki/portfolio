@@ -2,6 +2,7 @@
 // 作品ごとの「このサイトを最後に直した日」。出どころは scripts/gen-updated.mjs
 export const updatedAt: Record<string, string> = {
   "keiba-ai": "2026-09-09",
+  "tensile": "2026-12-16",
   "fluid-lab": "2026-09-05",
   "gold-rush": "2026-09-05",
   "piano-studio": "2026-09-05",

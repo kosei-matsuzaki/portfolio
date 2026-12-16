@@ -62,7 +62,7 @@ export const profile = {
 
   /** ヒーロー下の数値サマリ */
   stats: [
-    { value: "7", label: "個人開発作品" },
+    { value: "8", label: "個人開発作品" },
     { value: "2", label: "研究テーマ" },
     { value: "1", label: "チーム開発（インターン）" },
   ],
@@ -118,7 +118,7 @@ export const profile = {
         "WebGL2 / GLSL",
         "three.js",
         "Rapier (物理)",
-        "Unity",
+        "Unity (URP・HLSL)",
         "SDL2 / Emscripten (WebAssembly)",
         "Web Audio",
         "流体シミュレーション (FLIP/PIC・浅水方程式)",

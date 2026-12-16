@@ -11,6 +11,14 @@
       "/video/keiba-model-explainer.mp4": "a4916b1af4cacde2"
     }
   },
+  "tensile": {
+    "repo": "artifacts/game",
+    "head": "4ffd0defcbed21618752ac88eb056aacb1627c00",
+    "copied": {},
+    "recorded": {
+      "public/video/tensile": "4ffd0defcbed21618752ac88eb056aacb1627c00"
+    }
+  },
   "fluid-lab": {
     "repo": "artifacts/fluid-lab",
     "head": "3c9e2b93b5001016a661a3a9e140f965f9b68f21",

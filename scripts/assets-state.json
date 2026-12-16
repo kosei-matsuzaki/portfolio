@@ -59,11 +59,8 @@
     }
   },
   "mc-eso": {
-    "repo": "research",
-    "head": null,
-    "copied": {
-      "/images/mc-eso/methods.svg": "b0d9598e7e46e700",
-      "/images/mc-eso/waterfall.svg": "48388c47e8e5df2e"
-    }
+    "repo": "research/optimization",
+    "head": "ad154cdad353e2aec1ed6b7931e6247a8ad3345c",
+    "copied": {}
   }
 }

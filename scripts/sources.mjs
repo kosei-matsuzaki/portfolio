@@ -113,17 +113,9 @@ export const sources = [
   {
     slug: "mc-eso",
     title: "MC-ESO",
-    // 発表資料のビルド成果物。git 管理外なのでハッシュだけで更新を見る
-    repo: "research",
-    copy: [
-      {
-        from: "optimization/presentation/20260714/build/figs/p29_methods/methods.svg",
-        to: "public/images/mc-eso/methods.svg",
-      },
-      {
-        from: "optimization/presentation/20260714/build/figs/p11_waterfall/sr1e10.svg",
-        to: "public/images/mc-eso/waterfall.svg",
-      },
-    ],
+    // 素材は持たない（7 月の発表資料の図は手法が変わって数値が合わなくなったので外した）。
+    // 本文の数値の出典は docs/findings.md と docs/status.md
+    repo: "research/optimization",
+    copy: [],
   },
 ];

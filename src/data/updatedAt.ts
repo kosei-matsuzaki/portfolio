@@ -8,7 +8,7 @@ export const updatedAt: Record<string, string> = {
   "michishirube": "2026-09-05",
   "tabishiori": "2026-09-05",
   "chess-ai": "2026-09-05",
-  "mc-eso": "2026-09-05",
+  "mc-eso": "2026-12-16",
   "automl-zero-llm": "2026-09-05",
   "bandai-namco-workshop": "2026-09-05",
 };

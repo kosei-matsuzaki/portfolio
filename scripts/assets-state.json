@@ -45,18 +45,29 @@
   },
   "michishirube": {
     "repo": "artifacts/study-app",
-    "head": "a3f45bfb7465ebac14a1893fd2f03791d74dcc54",
-    "copied": {},
-    "recorded": {
-      "public/video/michishirube": "a3f45bfb7465ebac14a1893fd2f03791d74dcc54"
+    "head": "b93e86698ed8766df3f6a0ffd527ffa5ac0e516b",
+    "copied": {
+      "/images/michishirube/bgm-poster.webp": "c41e3168ebe65eb0",
+      "/images/michishirube/goals-poster.webp": "ad2ea741925062f8",
+      "/images/michishirube/plan-poster.webp": "e78742c4a96b6797",
+      "/images/michishirube/schedule-poster.webp": "97cefb5bc1754105",
+      "/images/michishirube/settings-poster.webp": "d4524882d4accbdd",
+      "/images/michishirube/stats-poster.webp": "d61b0af3fa4ce3e1",
+      "/images/michishirube/timer-poster.webp": "68c6947d96b43aff",
+      "/images/michishirube/today-poster.webp": "8b9c447814593e97"
     }
   },
   "tabishiori": {
     "repo": "artifacts/travel-app",
-    "head": "0c069c7a4cbfe4c4ef170c65c8af7b311e976f20",
-    "copied": {},
-    "recorded": {
-      "public/video/tabishiori": "0c069c7a4cbfe4c4ef170c65c8af7b311e976f20"
+    "head": "dbf5b47e486784490350ee8da60dd4316d028d83",
+    "copied": {
+      "/images/tabishiori/map-poster.webp": "c9e1d85d69abb251",
+      "/images/tabishiori/money-poster.webp": "11fa53c7b60bb4a9",
+      "/images/tabishiori/place-poster.webp": "ab78e4f4498f4946",
+      "/images/tabishiori/route-poster.webp": "aeb3838f0e4b9023",
+      "/images/tabishiori/schedule-poster.webp": "8266f6e0b8252c31",
+      "/images/tabishiori/ticket-poster.webp": "7b19a77b6c4928f1",
+      "/images/tabishiori/trips-poster.webp": "92bed85d7b9d4c77"
     }
   },
   "chess-ai": {

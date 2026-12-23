@@ -92,13 +92,12 @@ export const sources = [
     // アプリ名は 2026-08 に「ミチシルベ」→「ツミアゲ」へ改名。slug と素材のパスは旧名のまま
     title: "ツミアゲ",
     repo: "artifacts/study-app",
-    copy: [],
-    recorded: [
-      {
-        dir: "public/video/michishirube",
-        command: "python3 scripts/record-michishirube.py",
-        note: "Flutter の Linux 版（WSLg）を実際に操作した録画。ブラウザ製ではないので puppeteer ではなく X11 で撮る。ポスター（public/images/michishirube/*-poster.webp）も同時に作り直す",
-      },
+    // 画面の写真は元リポジトリが iOS シミュレータで撮って持っている（tools/make_portfolio_images.py。Mac 用）。
+    // hero-poster.webp は 4 台を並べた横長の 1 枚で、元の README の画面一覧が使う。サイトの主図版は
+    // 端末 1 台を立てる形（docs/design.md「図版に動画を使う」）なので取り込まない。
+    // 動画は持たない。録るには Mac の iOS シミュレータが要り、このリポジトリの録画スクリプトでは撮れない
+    copy: [
+      { from: "docs/portfolio", to: "public/images/michishirube", except: ["hero-poster.webp"] },
     ],
     emit: { doc: "README.md", images: "docs/portfolio" },
   },
@@ -106,12 +105,22 @@ export const sources = [
     slug: "tabishiori",
     title: "タビシオリ",
     repo: "artifacts/travel-app",
-    copy: [],
-    recorded: [
+    // ツミアゲと同じ。写真は元リポジトリの tools/make_portfolio_images.py（Mac 用）が撮る。
+    // except は横長の hero と、本文で使っていない画面（元の README の画面一覧には出ている）。
+    // sync は「運営者にも読めない」と出ているが、それは 2.1.0 からなので 2.1.0 を出すまで載せない
+    copy: [
       {
-        dir: "public/video/tabishiori",
-        command: "python3 scripts/record-tabishiori.py",
-        note: "Flutter の Linux 版（WSLg）を実際に操作した録画（日程 / 書類 / 費用 / 地図 の 4 本 + hero）。ツミアゲと同じ方式で、しおり一覧から 1 冊開いて下タブを辿る。ポスター（public/images/tabishiori/*-poster.webp）も同時に作り直す",
+        from: "docs/portfolio",
+        to: "public/images/tabishiori",
+        except: [
+          "hero-poster.webp",
+          "prep-poster.webp",
+          "appearance-poster.webp",
+          "light-poster.webp",
+          "settle-poster.webp",
+          "docs-poster.webp",
+          "sync-poster.webp",
+        ],
       },
     ],
     emit: { doc: "README.md", images: "docs/portfolio" },

@@ -186,7 +186,7 @@ function AiBlock({ items, no }: { items: string[]; no: string }) {
     <SectionShell no={no} heading="生成 AI の活用について">
       <p className="mt-4 text-body text-muted sm:mt-5 sm:text-body-sm">
         AI コーディングエージェント（Claude
-        Code）を併用して開発しました。役割分担と、任せきりにしないための仕組みは次のとおりです。
+        Code）を併用して開発しました。利用範囲と運用の決まりは次のとおりです。
       </p>
       <ul className="mt-5 space-y-2.5">
         {items.map((a) => (

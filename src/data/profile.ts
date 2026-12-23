@@ -88,7 +88,7 @@ export const profile = {
   skills: [
     {
       category: "言語",
-      items: ["Python", "TypeScript / JavaScript", "C++", "C#", "Dart", "Rust"],
+      items: ["Python", "TypeScript / JavaScript", "C++", "C#", "Swift", "Dart", "Rust"],
     },
     {
       category: "機械学習 / 数値計算",
@@ -108,6 +108,7 @@ export const profile = {
         "React / Vite",
         "Next.js",
         "Tailwind CSS",
+        "SwiftUI / GRDB",
         "Flutter / Riverpod / drift",
         "SQLAlchemy + Alembic / SQLite",
       ],

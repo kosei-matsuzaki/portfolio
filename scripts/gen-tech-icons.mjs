@@ -9,6 +9,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import * as si from "simple-icons";
 
 const SLUGS = [
@@ -73,6 +74,7 @@ ${body}
 };
 `;
 
-const root = new URL("..", import.meta.url).pathname;
+// URL#pathname は Windows で "/C:/..." になり、書き込み先が壊れる
+const root = fileURLToPath(new URL("..", import.meta.url));
 writeFileSync(join(root, "src", "data", "techIcons.generated.ts"), out);
 console.log(`techIcons.generated.ts を更新しました（${entries.length} 件）`);

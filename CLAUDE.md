@@ -20,6 +20,7 @@ npm run sizes          # 画像サイズ表を再生成
 npm run updated        # 作品ごとの最終更新日を git 履歴から再生成（build 前に自動で走る）
 npm run docs:emit      # 元リポジトリ README の作品説明を projects.ts から生成
 npm run icons          # 技術アイコンを simple-icons から再生成
+npm run diagrams       # 構成図の SVG を scripts/diagrams/specs.json から再生成
 ```
 
 変更したら必ず: `npx tsc --noEmit && npm run lint && npm run build && npm run check`
@@ -62,6 +63,7 @@ npm run icons          # 技術アイコンを simple-icons から再生成
 - `src/data/techIcons.generated.ts` — `npm run icons` が上書きする
 - `src/data/imageSizes.ts` — `npm run sizes` が上書きする
 - `src/data/updatedAt.ts` — `npm run updated`（と `prebuild`）が上書きする
+- `public/images/*/arch-*.svg` — `npm run diagrams` が上書きする。直すのは `scripts/diagrams/specs.json`
 - `scripts/assets-state.json` — `npm run assets:sync` が書く取り込み記録
 - `AGENTS.md` — `next dev` が生成・再追加する
 - `out/` `.next/` — ビルド成果物

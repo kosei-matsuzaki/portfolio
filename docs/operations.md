@@ -35,9 +35,13 @@
 
 ## 構成図を直す
 
-構成図は `public/images/<slug>/arch-app.svg`・`arch-system.svg` で、手で直します。
-描き方（幅 360・字の大きさ・実線と破線・作品の色は 1 箱だけ）は
-[design.md「構成図」](design.md#構成図)。箱を足すときは、元リポジトリでその部品が
+構成図の中身は `scripts/diagrams/specs.json` に書き、`npm run diagrams`（作品だけなら
+`npm run diagrams -- <slug>`）で `public/images/<slug>/arch-app.svg`・`arch-system.svg` を
+描き直します。SVG は手で直しません。段には種類（`kind`: ui / app / data / dev / ext）、
+箱には `icon`（`GLYPH` の名前か `si:<simple-icons の slug>`）を付けます。外部の箱は `ext`、
+作品の中心の箱は `key`。列の数は既定で 2 で、段に `cols` を書くと変えられます。境界の
+アイコンは名前から決まり、合わなければ境界に `icon` を書きます。字が箱に収まらないと警告を出して終了コード 1 で終わるので、副題を縮めてください。
+描き方は [design.md「構成図」](design.md#構成図)。箱を足すときは、元リポジトリでその部品が
 あることを確かめてから描きます。`projects.ts` の `diagrams` の `alt` も図に合わせて直してください
 （読み上げと README で図の代わりになります）。SVG は `npm run docs:emit` で元リポジトリの
 `sources.mjs` の `emit.images`（多くは `docs/portfolio/`、写真をそこに持つ

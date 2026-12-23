@@ -145,7 +145,6 @@ function tw(s, size) {
  * 「3 秒」の途中では切らない。2 行目が 1〜2 字だけになる切り方は、ほかに切れる所があれば避ける
  */
 const HIRA = /[\u3040-\u309f]/;
-const WIDE = /[\u3000-\u9fff\uff00-\uffef]/;
 const PARTICLE = /(?:[のをがにでとはへもや]|から|まで|より)$/;
 function wrap(s, size, room) {
   if (tw(s, size) <= room) return [s];

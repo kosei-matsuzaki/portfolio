@@ -56,7 +56,8 @@ export const profile = {
 
   /** 資格（note が空なら補足は出ません） */
   certifications: [
-    { title: "実用英語技能検定 準1級", note: "中学3年時に取得" },
+    { title: "実用英語技能検定 準1級", note: "2017年11月取得" },
+    { title: "TOEFL iBT 102点", note: "2025年4月受験" },
     { title: "普通自動車第一種運転免許（AT限定）", note: "" },
   ],
 

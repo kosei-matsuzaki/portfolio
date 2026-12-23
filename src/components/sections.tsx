@@ -58,7 +58,7 @@ export function AboutDetails() {
           className={`grid gap-3 py-6 ${RAIL_GRID} md:py-7`}
         >
           <p className="text-micro font-medium text-faint md:pt-1">
-            資格
+            資格・スコア
           </p>
           <ul className="space-y-2.5">
             {profile.certifications.map((c) => (

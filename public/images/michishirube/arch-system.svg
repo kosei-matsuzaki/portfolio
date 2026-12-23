@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 484" width="360" height="484" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<title>ツミアゲのシステム構成</title>
+<defs><marker id="michishirube-arch-system-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="484" fill="#0f1116"/>
+<rect class="d-frame" x="8" y="10" width="344" height="356" fill="#0a0b0e" stroke="#232733"/>
+<text class="d-frame-label" x="342" y="25" text-anchor="end" font-size="12" fill="#6b7382">iPhone の中</text>
+<text class="d-tier" x="20" y="44" font-size="12" fill="#6b7382">iOS の機能</text>
+<rect class="d-ext" x="20.0" y="52" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="31.0" y="71" font-size="13" fill="#9aa2b0">ローカル通知</text>
+<text class="d-sub" x="31.0" y="88" font-size="12" fill="#9aa2b0">毎日・学習時刻・予定</text>
+<rect class="d-ext" x="184.0" y="52" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="195.0" y="71" font-size="13" fill="#9aa2b0">AVFoundation</text>
+<text class="d-sub" x="195.0" y="88" font-size="12" fill="#9aa2b0">画面を消しても再生</text>
+<line class="d-line" x1="60" y1="103" x2="60" y2="129" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#michishirube-arch-system-ah)"/>
+<text class="d-flow" x="72" y="120.0" font-size="12" fill="#9aa2b0">予約・再生</text>
+<text class="d-tier" x="20" y="146" font-size="12" fill="#6b7382">アプリ</text>
+<rect class="d-box" x="20.0" y="154" width="320" height="46" fill="#151820" stroke="#363c4b"/>
+<rect class="d-key" x="20.0" y="154" width="3" height="46" fill="#6799d5"/>
+<text class="d-name" x="31.0" y="173" font-size="13" fill="#e9ecf1">ツミアゲ</text>
+<text class="d-sub" x="31.0" y="190" font-size="12" fill="#9aa2b0">SwiftUI・iOS 17 以上</text>
+<line class="d-line" x1="60" y1="205" x2="60" y2="231" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#michishirube-arch-system-ah)" marker-end="url(#michishirube-arch-system-ah)"/>
+<text class="d-flow" x="72" y="222.0" font-size="12" fill="#9aa2b0">読み書き</text>
+<text class="d-tier" x="20" y="248" font-size="12" fill="#6b7382">端末の保存先</text>
+<rect class="d-box" x="20.0" y="256" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="275" font-size="13" fill="#e9ecf1">SQLite</text>
+<text class="d-sub" x="31.0" y="292" font-size="12" fill="#9aa2b0">記録・設定のすべて</text>
+<rect class="d-box" x="184.0" y="256" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="275" font-size="13" fill="#e9ecf1">BGM ファイル</text>
+<text class="d-sub" x="195.0" y="292" font-size="12" fill="#9aa2b0">同梱 12 曲と取得済み</text>
+<rect class="d-box" x="20.0" y="310" width="320" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="329" font-size="13" fill="#e9ecf1">JSON バックアップ</text>
+<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">共有シートで渡す</text>
+<line class="d-line" x1="60" y1="377" x2="60" y2="403" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#michishirube-arch-system-ah)"/>
+<text class="d-flow" x="72" y="394.0" font-size="12" fill="#9aa2b0">曲を選んだときだけ取得</text>
+<text class="d-tier" x="10" y="420" font-size="12" fill="#6b7382">ネットの先</text>
+<rect class="d-ext" x="10.0" y="428" width="166.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="21.0" y="447" font-size="13" fill="#9aa2b0">GitHub Releases</text>
+<text class="d-sub" x="21.0" y="464" font-size="12" fill="#9aa2b0">追加 BGM の配布</text>
+<rect class="d-ext" x="184.0" y="428" width="166.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="195.0" y="447" font-size="13" fill="#9aa2b0">incompetech</text>
+<text class="d-sub" x="195.0" y="464" font-size="12" fill="#9aa2b0">予備の取得元</text>
+</svg>

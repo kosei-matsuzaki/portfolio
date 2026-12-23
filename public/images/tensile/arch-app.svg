@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 592" width="360" height="592" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<title>TENSILE のアプリケーション構成</title>
+<defs><marker id="tensile-arch-app-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="592" fill="#0f1116"/>
+<rect class="d-frame" x="8" y="166" width="344" height="410" fill="#0a0b0e" stroke="#232733"/>
+<text class="d-frame-label" x="342" y="181" text-anchor="end" font-size="12" fill="#6b7382">Tensile.exe</text>
+<text class="d-tier" x="10" y="22" font-size="12" fill="#6b7382">エディタで生成（ビルドには入らない）</text>
+<rect class="d-box" x="10.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="49" font-size="13" fill="#e9ecf1">ArenaBuilder</text>
+<text class="d-sub" x="21.0" y="66" font-size="12" fill="#9aa2b0">シーンを空から組む</text>
+<rect class="d-box" x="184.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="49" font-size="13" fill="#e9ecf1">GunModelBuilder</text>
+<text class="d-sub" x="195.0" y="66" font-size="12" fill="#9aa2b0">武器のメッシュを作る</text>
+<rect class="d-box" x="10.0" y="84" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="103" font-size="13" fill="#e9ecf1">CityKitBuilder</text>
+<text class="d-sub" x="21.0" y="120" font-size="12" fill="#9aa2b0">街のテクスチャを描く</text>
+<rect class="d-box" x="184.0" y="84" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="103" font-size="13" fill="#e9ecf1">ScreenshotTool</text>
+<text class="d-sub" x="195.0" y="120" font-size="12" fill="#9aa2b0">決まった視点で撮る</text>
+<line class="d-line" x1="60" y1="135" x2="60" y2="161" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#tensile-arch-app-ah)"/>
+<text class="d-flow" x="72" y="152.0" font-size="12" fill="#9aa2b0">シーン・生成物</text>
+<text class="d-tier" x="20" y="200" font-size="12" fill="#6b7382">進行</text>
+<rect class="d-box" x="20.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="227" font-size="13" fill="#e9ecf1">RunDirector</text>
+<text class="d-sub" x="31.0" y="244" font-size="12" fill="#9aa2b0">1 回のプレイの窓口</text>
+<rect class="d-box" x="184.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="227" font-size="13" fill="#e9ecf1">ModeDirector</text>
+<text class="d-sub" x="195.0" y="244" font-size="12" fill="#9aa2b0">ミッション・アリーナ等</text>
+<line class="d-line" x1="60" y1="259" x2="60" y2="285" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#tensile-arch-app-ah)"/>
+<text class="d-flow" x="72" y="276.0" font-size="12" fill="#9aa2b0">部品を動かす</text>
+<text class="d-tier" x="20" y="302" font-size="12" fill="#6b7382">シーンの部品（MonoBehaviour）</text>
+<rect class="d-box" x="20.0" y="310" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="329" font-size="13" fill="#e9ecf1">GrappleHook</text>
+<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">ワイヤーと移動</text>
+<rect class="d-box" x="184.0" y="310" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="329" font-size="13" fill="#e9ecf1">EnemyMind</text>
+<text class="d-sub" x="195.0" y="346" font-size="12" fill="#9aa2b0">敵の知覚と行動選択</text>
+<rect class="d-box" x="20.0" y="364" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="383" font-size="13" fill="#e9ecf1">CityGenerator</text>
+<text class="d-sub" x="31.0" y="400" font-size="12" fill="#9aa2b0">起動ごとに街を組む</text>
+<rect class="d-box" x="184.0" y="364" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="383" font-size="13" fill="#e9ecf1">MusicSystem</text>
+<text class="d-sub" x="195.0" y="400" font-size="12" fill="#9aa2b0">BGM と効果音を合成</text>
+<line class="d-line" x1="60" y1="415" x2="60" y2="441" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#tensile-arch-app-ah)"/>
+<text class="d-flow" x="72" y="432.0" font-size="12" fill="#9aa2b0">規則と式を呼ぶ</text>
+<text class="d-tier" x="20" y="458" font-size="12" fill="#6b7382">規則（Unity に依存しない C#）</text>
+<rect class="d-box" x="20.0" y="466" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<rect class="d-key" x="20.0" y="466" width="3" height="46" fill="#eb9447"/>
+<text class="d-name" x="31.0" y="485" font-size="13" fill="#e9ecf1">RopeMath</text>
+<text class="d-sub" x="31.0" y="502" font-size="12" fill="#9aa2b0">伸びないワイヤー</text>
+<rect class="d-box" x="184.0" y="466" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="485" font-size="13" fill="#e9ecf1">UtilityReasoner</text>
+<text class="d-sub" x="195.0" y="502" font-size="12" fill="#9aa2b0">効用で行動を選ぶ</text>
+<rect class="d-box" x="20.0" y="520" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="539" font-size="13" fill="#e9ecf1">AbilityTree</text>
+<text class="d-sub" x="31.0" y="556" font-size="12" fill="#9aa2b0">能力ツリーの表</text>
+<rect class="d-box" x="184.0" y="520" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="539" font-size="13" fill="#e9ecf1">StageCatalog</text>
+<text class="d-sub" x="195.0" y="556" font-size="12" fill="#9aa2b0">ミッションと敵の表</text>
+</svg>

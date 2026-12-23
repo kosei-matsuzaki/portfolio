@@ -14,7 +14,10 @@ import { join } from "node:path";
 import ts from "typescript";
 import { ROOT } from "./assets.mjs";
 
-export async function loadProjects() {
+let loaded;
+
+async function loadModule() {
+  if (loaded) return loaded;
   const file = join(ROOT, "src", "data", "projects.ts");
   const source = readFileSync(file, "utf8");
   if (/^\s*import\s/m.test(source)) {
@@ -26,5 +29,16 @@ export async function loadProjects() {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   const url = "data:text/javascript;base64," + Buffer.from(js, "utf8").toString("base64");
-  return (await import(url)).projects;
+  loaded = await import(url);
+  return loaded;
+}
+
+export async function loadProjects() {
+  return (await loadModule()).projects;
+}
+
+/** README の生成で、サイトと同じ文言を出すために使うもの（構成図の読み方・体制の書き出し） */
+export async function loadWording() {
+  const m = await loadModule();
+  return { legend: m.DIAGRAM_LEGEND, teamLead: m.teamLead };
 }

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 694" width="360" height="694" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<title>MC-ESO のアルゴリズム構成（1 世代の流れ）</title>
+<defs><marker id="mc-eso-arch-app-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="694" fill="#0f1116"/>
+<rect class="d-frame" x="8" y="10" width="344" height="512" fill="#0a0b0e" stroke="#232733"/>
+<text class="d-frame-label" x="342" y="25" text-anchor="end" font-size="12" fill="#6b7382">1 世代のループ</text>
+<text class="d-tier" x="20" y="44" font-size="12" fill="#6b7382">集団の状態</text>
+<rect class="d-box" x="20.0" y="52" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="71" font-size="13" fill="#e9ecf1">宿主集団</text>
+<text class="d-sub" x="31.0" y="88" font-size="12" fill="#9aa2b0">位置と評価値</text>
+<rect class="d-box" x="184.0" y="52" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="71" font-size="13" fill="#e9ecf1">系統の共存</text>
+<text class="d-sub" x="195.0" y="88" font-size="12" fill="#9aa2b0">離れた最大 6 系統</text>
+<rect class="d-box" x="20.0" y="106" width="320" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="125" font-size="13" fill="#e9ecf1">学習した共分散</text>
+<text class="d-sub" x="31.0" y="142" font-size="12" fill="#9aa2b0">成功した一歩から</text>
+<line class="d-line" x1="60" y1="157" x2="60" y2="183" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-app-ah)"/>
+<text class="d-flow" x="72" y="174.0" font-size="12" fill="#9aa2b0">親を選ぶ</text>
+<text class="d-tier" x="20" y="200" font-size="12" fill="#6b7382">地形の検知</text>
+<rect class="d-box" x="20.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="227" font-size="13" fill="#e9ecf1">チャネルルーター</text>
+<text class="d-sub" x="31.0" y="244" font-size="12" fill="#9aa2b0">悪条件・軸整列・間隙</text>
+<rect class="d-box" x="184.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="227" font-size="13" fill="#e9ecf1">次元ゲート</text>
+<text class="d-sub" x="195.0" y="244" font-size="12" fill="#9aa2b0">2D で 0、10D で 1</text>
+<line class="d-line" x1="60" y1="259" x2="60" y2="285" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-app-ah)"/>
+<text class="d-flow" x="72" y="276.0" font-size="12" fill="#9aa2b0">配分の比率</text>
+<text class="d-tier" x="20" y="302" font-size="12" fill="#6b7382">3 つの伝染チャネル</text>
+<rect class="d-box" x="20.0" y="310" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
+<rect class="d-key" x="20.0" y="310" width="3" height="46" fill="#9aa2b0"/>
+<text class="d-name" x="31.0" y="329" font-size="13" fill="#e9ecf1">接触</text>
+<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">近くを精密に</text>
+<rect class="d-box" x="129.3" y="310" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="140.3" y="329" font-size="13" fill="#e9ecf1">飛沫</text>
+<text class="d-sub" x="140.3" y="346" font-size="12" fill="#9aa2b0">差分と交叉</text>
+<rect class="d-box" x="238.7" y="310" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="249.7" y="329" font-size="13" fill="#e9ecf1">空気</text>
+<text class="d-sub" x="249.7" y="346" font-size="12" fill="#9aa2b0">遠くへ散布</text>
+<line class="d-line" x1="60" y1="361" x2="60" y2="387" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-app-ah)"/>
+<text class="d-flow" x="72" y="378.0" font-size="12" fill="#9aa2b0">子個体</text>
+<text class="d-tier" x="20" y="404" font-size="12" fill="#6b7382">宿主の競合と σ の適応</text>
+<rect class="d-box" x="20.0" y="412" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="431" font-size="13" fill="#e9ecf1">淘汰と復元</text>
+<text class="d-sub" x="31.0" y="448" font-size="12" fill="#9aa2b0">下位 25% を入れ替え</text>
+<rect class="d-box" x="184.0" y="412" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="431" font-size="13" fill="#e9ecf1">予報の子</text>
+<text class="d-sub" x="195.0" y="448" font-size="12" fill="#9aa2b0">谷底を 2 次式で予報</text>
+<rect class="d-box" x="20.0" y="466" width="320" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="485" font-size="13" fill="#e9ecf1">σ の適応</text>
+<text class="d-sub" x="31.0" y="502" font-size="12" fill="#9aa2b0">改善で広げ停滞で狭める</text>
+<line class="d-line" x1="60" y1="533" x2="60" y2="559" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-app-ah)"/>
+<text class="d-flow" x="72" y="550.0" font-size="12" fill="#9aa2b0">停滞したら</text>
+<text class="d-tier" x="10" y="576" font-size="12" fill="#6b7382">停滞時の処置（集団に戻す）</text>
+<rect class="d-box" x="10.0" y="584" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="603" font-size="13" fill="#e9ecf1">スピルオーバー</text>
+<text class="d-sub" x="21.0" y="620" font-size="12" fill="#9aa2b0">上位を残して撒き直す</text>
+<rect class="d-ext" x="184.0" y="584" width="166.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="195.0" y="603" font-size="13" fill="#9aa2b0">組換えの波</text>
+<text class="d-sub" x="195.0" y="620" font-size="12" fill="#9aa2b0">CMA-ES で谷を詰める</text>
+<rect class="d-box" x="10.0" y="638" width="340" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="657" font-size="13" fill="#e9ecf1">再集合の掃引</text>
+<text class="d-sub" x="21.0" y="674" font-size="12" fill="#9aa2b0">変数の分離を調べて走査</text>
+</svg>

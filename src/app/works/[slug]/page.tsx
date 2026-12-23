@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import {
+  DIAGRAM_LEGEND,
   getProject,
   linkMeta,
   projects,
+  teamLabel,
+  teamLead,
+  type Project,
   type Section as SectionData,
 } from "@/data/projects";
 import { isPortrait } from "@/data/imageSizes";
@@ -16,13 +20,13 @@ import {
   Container,
   IndexNo,
   Label,
-  MetricList,
   Plate,
   RichText,
   btnGhost,
   btnPrimary,
 } from "@/components/ui";
 import { CategoryBadge, Figure, Shot, TechChips } from "@/components/parts";
+import { Diagram } from "@/components/Diagram";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -45,6 +49,86 @@ export async function generateMetadata({
 /** 広い画面での本文の組み: 左段に見出し、右に本文 */
 const SECTION_GRID = "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-12";
 
+/** 本文の 1 節の器。番号と見出しを左段に、中身を右に置く */
+function SectionShell({
+  no,
+  heading,
+  children,
+}: {
+  no: string;
+  heading: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      data-reveal
+      className={`scroll-mt-24 border-t border-border py-9 first:border-t-0 first:pt-0 sm:py-12 ${SECTION_GRID}`}
+    >
+      {/* 広い画面では見出しを左段に出す。本文の 1 行が伸びすぎず、右側も余らない */}
+      <div className="flex items-baseline gap-3 lg:block lg:gap-0">
+        <IndexNo>§{no}</IndexNo>
+        <h2 className="text-h2 font-semibold sm:text-h2-sm lg:mt-2">
+          {heading}
+        </h2>
+      </div>
+      <div className="lg:[&>*:first-child]:mt-0">{children}</div>
+    </section>
+  );
+}
+
+/** 開発体制: 人数と、自分が受け持った役割 */
+function TeamBlock({ project, no }: { project: Project; no: string }) {
+  const { team } = project;
+  return (
+    <SectionShell
+      no={no}
+      heading={project.kind === "research" ? "研究体制" : "開発体制"}
+    >
+      <p className="mt-4 text-body text-fg sm:mt-5 sm:text-body-sm">
+        {teamLead(project)}
+      </p>
+      {team.note && (
+        <p className="mt-3 text-body text-muted sm:text-body-sm">
+          <RichText>{team.note}</RichText>
+        </p>
+      )}
+      <dl className="mt-6 divide-y divide-border border-y border-border">
+        {team.roles.map((r) => (
+          <div
+            key={r.name}
+            className="grid gap-1 py-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-5"
+          >
+            <dt className="text-small font-medium text-fg sm:text-small-sm">
+              {r.name}
+            </dt>
+            <dd className="text-small text-muted sm:text-small-sm">
+              <RichText>{r.detail}</RichText>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </SectionShell>
+  );
+}
+
+/** 構成図。広い画面では 2 枚を横に並べる（1 枚は幅 360 で描いてあり、拡大すると字が大きすぎる） */
+function DiagramsBlock({ project, no }: { project: Project; no: string }) {
+  const diagrams = project.diagrams ?? [];
+  return (
+    <SectionShell no={no} heading="構成">
+      <div
+        className={`mt-5 grid gap-10 sm:mt-6 ${diagrams.length > 1 ? "lg:grid-cols-2 lg:gap-6" : "lg:max-w-[440px]"}`}
+      >
+        {diagrams.map((d) => (
+          <Diagram key={d.src} diagram={d} />
+        ))}
+      </div>
+      {/* 読み方は図のあと。先に置くと、要点より先に凡例を読ませることになる */}
+      <p className="mt-6 text-micro text-faint sm:text-small">{DIAGRAM_LEGEND}</p>
+    </SectionShell>
+  );
+}
+
 function SectionBlock({
   section,
   no,
@@ -55,19 +139,7 @@ function SectionBlock({
   const hasMedia = section.bullets?.some((b) => b.media) ?? false;
 
   return (
-    <section
-      data-reveal
-      className={`scroll-mt-24 border-t border-border py-9 first:border-t-0 first:pt-0 sm:py-12 ${SECTION_GRID}`}
-    >
-      {/* 広い画面では見出しを左段に出す。本文の 1 行が伸びすぎず、右側も余らない */}
-      <div className="flex items-baseline gap-3 lg:block lg:gap-0">
-        <IndexNo>§{no}</IndexNo>
-        <h2 className="text-h2 font-semibold sm:text-h2-sm lg:mt-2">
-          {section.heading}
-        </h2>
-      </div>
-
-      <div className="lg:[&>*:first-child]:mt-0">
+    <SectionShell no={no} heading={section.heading}>
       {section.body?.map((p) => (
         <p
           key={p}
@@ -209,8 +281,7 @@ function SectionBlock({
       )}
 
       {section.figure && <Figure {...section.figure} />}
-      </div>
-    </section>
+    </SectionShell>
   );
 }
 
@@ -228,6 +299,11 @@ export default async function WorkPage({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+
+  // 節の番号: 本文 → 体制 → 構成（あれば）→ 生成 AI の順に通す
+  const hasDiagrams = (project.diagrams?.length ?? 0) > 0;
+  const n = project.sections.length;
+  const no = (i: number) => String(i + 1).padStart(2, "0");
 
   const portraitShots = project.shots?.length
     ? isPortrait(project.shots[0].src)
@@ -359,7 +435,7 @@ export default async function WorkPage({
               <Label>体制</Label>
             </dt>
             <dd className="text-small text-fg sm:text-small-sm">
-              {project.role}
+              {teamLabel(project.team)}
             </dd>
           </div>
           <div className="grid gap-2 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
@@ -404,10 +480,6 @@ export default async function WorkPage({
         </div>
         </div>
 
-        {project.metrics && (
-          <MetricList metrics={project.metrics} className="mt-10 sm:mt-12" />
-        )}
-
         {project.video && (
           <figure className="mt-10 sm:mt-12">
             <video
@@ -426,27 +498,17 @@ export default async function WorkPage({
 
         <div className="mt-12 sm:mt-16">
           {project.sections.map((s, i) => (
-            <SectionBlock
-              key={s.heading}
-              section={s}
-              no={String(i + 1).padStart(2, "0")}
-            />
+            <SectionBlock key={s.heading} section={s} no={no(i)} />
           ))}
 
+          <TeamBlock project={project} no={no(n)} />
+          {hasDiagrams && <DiagramsBlock project={project} no={no(n + 1)} />}
+
           {project.aiUsage && (
-            <section
-              data-reveal
-              className={`border-t border-border py-9 sm:py-12 ${SECTION_GRID}`}
+            <SectionShell
+              no={no(n + (hasDiagrams ? 2 : 1))}
+              heading="生成 AI の活用について"
             >
-              <div className="flex items-baseline gap-3 lg:block lg:gap-0">
-                <IndexNo>
-                  §{String(project.sections.length + 1).padStart(2, "0")}
-                </IndexNo>
-                <h2 className="text-h2 font-semibold sm:text-h2-sm lg:mt-2">
-                  生成 AI の活用について
-                </h2>
-              </div>
-              <div className="lg:[&>*:first-child]:mt-0">
               <p className="mt-4 text-body text-muted sm:mt-5 sm:text-body-sm">
                 AI コーディングエージェント（Claude
                 Code）を併用して開発しました。役割分担と、任せきりにしないための仕組みは次のとおりです。
@@ -464,8 +526,7 @@ export default async function WorkPage({
                   </li>
                 ))}
               </ul>
-              </div>
-            </section>
+            </SectionShell>
           )}
         </div>
 

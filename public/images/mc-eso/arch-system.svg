@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<title>MC-ESO の実験基盤</title>
+<defs><marker id="mc-eso-arch-system-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="640" fill="#0f1116"/>
+<rect class="d-frame" x="8" y="112" width="344" height="254" fill="#0a0b0e" stroke="#232733"/>
+<text class="d-frame-label" x="342" y="127" text-anchor="end" font-size="12" fill="#6b7382">クラウドの正規環境</text>
+<text class="d-tier" x="10" y="22" font-size="12" fill="#6b7382">測定の指示</text>
+<rect class="d-box" x="10.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="49" font-size="13" fill="#e9ecf1">方針</text>
+<text class="d-sub" x="21.0" y="66" font-size="12" fill="#9aa2b0">採否と次の方針を決める</text>
+<rect class="d-box" x="184.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="49" font-size="13" fill="#e9ecf1">測定ジョブ</text>
+<text class="d-sub" x="195.0" y="66" font-size="12" fill="#9aa2b0">コマンドと集計を明記</text>
+<line class="d-line" x1="60" y1="81" x2="60" y2="107" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
+<text class="d-flow" x="72" y="98.0" font-size="12" fill="#9aa2b0">上から順に実行</text>
+<text class="d-tier" x="20" y="146" font-size="12" fill="#6b7382">実行</text>
+<rect class="d-box" x="20.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="173" font-size="13" fill="#e9ecf1">run.sh</text>
+<text class="d-sub" x="31.0" y="190" font-size="12" fill="#9aa2b0">9 つの実験コマンド</text>
+<rect class="d-box" x="184.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="173" font-size="13" fill="#e9ecf1">quick_check.py</text>
+<text class="d-sub" x="195.0" y="190" font-size="12" fill="#9aa2b0">関数×手法を並列に</text>
+<line class="d-line" x1="60" y1="205" x2="60" y2="231" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
+<text class="d-flow" x="72" y="222.0" font-size="12" fill="#9aa2b0">関数×手法×試行</text>
+<text class="d-tier" x="20" y="248" font-size="12" fill="#6b7382">手法とベンチマーク</text>
+<rect class="d-box" x="20.0" y="256" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<rect class="d-key" x="20.0" y="256" width="3" height="46" fill="#9aa2b0"/>
+<text class="d-name" x="31.0" y="275" font-size="13" fill="#e9ecf1">MC-ESO</text>
+<text class="d-sub" x="31.0" y="292" font-size="12" fill="#9aa2b0">提案手法</text>
+<rect class="d-ext" x="184.0" y="256" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="195.0" y="275" font-size="13" fill="#9aa2b0">比較手法</text>
+<text class="d-sub" x="195.0" y="292" font-size="12" fill="#9aa2b0">競技上位の手法ほか</text>
+<rect class="d-ext" x="20.0" y="310" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="31.0" y="329" font-size="13" fill="#9aa2b0">BBOB-24</text>
+<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">IOH 経由・2〜20 次元</text>
+<rect class="d-ext" x="184.0" y="310" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<text class="d-name-ext" x="195.0" y="329" font-size="13" fill="#9aa2b0">CEC2022</text>
+<text class="d-sub" x="195.0" y="346" font-size="12" fill="#9aa2b0">10D・20D の検証用</text>
+<line class="d-line" x1="60" y1="377" x2="60" y2="403" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
+<text class="d-flow" x="72" y="394.0" font-size="12" fill="#9aa2b0">結果（数値）</text>
+<text class="d-tier" x="10" y="420" font-size="12" fill="#6b7382">保存</text>
+<rect class="d-box" x="10.0" y="428" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="447" font-size="13" fill="#e9ecf1">runs/</text>
+<text class="d-sub" x="21.0" y="464" font-size="12" fill="#9aa2b0">git で共有・数値だけ</text>
+<rect class="d-box" x="184.0" y="428" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="447" font-size="13" fill="#e9ecf1">results/</text>
+<text class="d-sub" x="195.0" y="464" font-size="12" fill="#9aa2b0">PC ごと・図つき</text>
+<line class="d-line" x1="60" y1="479" x2="60" y2="505" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
+<text class="d-flow" x="72" y="496.0" font-size="12" fill="#9aa2b0">CSV</text>
+<text class="d-tier" x="10" y="522" font-size="12" fill="#6b7382">集計と公開</text>
+<rect class="d-box" x="10.0" y="530" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="549" font-size="13" fill="#e9ecf1">analyze_quick</text>
+<text class="d-sub" x="21.0" y="566" font-size="12" fill="#9aa2b0">3 指標と関数別の増減</text>
+<rect class="d-box" x="184.0" y="530" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="549" font-size="13" fill="#e9ecf1">cec_panel</text>
+<text class="d-sub" x="195.0" y="566" font-size="12" fill="#9aa2b0">固定パネルで順位</text>
+<rect class="d-box" x="10.0" y="584" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="603" font-size="13" fill="#e9ecf1">Results UI</text>
+<text class="d-sub" x="21.0" y="620" font-size="12" fill="#9aa2b0">Flask で結果を見る</text>
+<rect class="d-box" x="184.0" y="584" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="603" font-size="13" fill="#e9ecf1">docs/</text>
+<text class="d-sub" x="195.0" y="620" font-size="12" fill="#9aa2b0">確定値と現況の記録</text>
+</svg>

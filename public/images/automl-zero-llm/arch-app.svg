@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 550" width="360" height="550" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<title>AutoML-Zero × LLM のアルゴリズム構成</title>
+<defs><marker id="automl-zero-llm-arch-app-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="550" fill="#0f1116"/>
+<rect class="d-frame" x="8" y="112" width="344" height="320" fill="#0a0b0e" stroke="#232733"/>
+<text class="d-frame-label" x="342" y="127" text-anchor="end" font-size="12" fill="#6b7382">C++ の探索系</text>
+<text class="d-tier" x="10" y="22" font-size="12" fill="#6b7382">データセット</text>
+<rect class="d-box" x="10.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="49" font-size="13" fill="#e9ecf1">MNIST</text>
+<text class="d-sub" x="21.0" y="66" font-size="12" fill="#9aa2b0">11×11 入力・10 クラス</text>
+<rect class="d-box" x="184.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="49" font-size="13" fill="#e9ecf1">回帰 3 種</text>
+<text class="d-sub" x="195.0" y="66" font-size="12" fill="#9aa2b0">二次・sin cos・減衰</text>
+<line class="d-line" x1="60" y1="81" x2="60" y2="107" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#automl-zero-llm-arch-app-ah)"/>
+<text class="d-flow" x="72" y="98.0" font-size="12" fill="#9aa2b0">入力と正解</text>
+<text class="d-tier" x="20" y="146" font-size="12" fill="#6b7382">個体（仮想機械）</text>
+<rect class="d-box" x="20.0" y="154" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="173" font-size="13" fill="#e9ecf1">Setup</text>
+<text class="d-sub" x="31.0" y="190" font-size="12" fill="#9aa2b0">初期化</text>
+<rect class="d-box" x="129.3" y="154" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="140.3" y="173" font-size="13" fill="#e9ecf1">Predict</text>
+<text class="d-sub" x="140.3" y="190" font-size="12" fill="#9aa2b0">予測</text>
+<rect class="d-box" x="238.7" y="154" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="249.7" y="173" font-size="13" fill="#e9ecf1">Learn</text>
+<text class="d-sub" x="249.7" y="190" font-size="12" fill="#9aa2b0">誤差で更新</text>
+<text class="d-tier" x="20" y="212" font-size="12" fill="#6b7382"></text>
+<rect class="d-box" x="20.0" y="220" width="320" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="239" font-size="13" fill="#e9ecf1">共有メモリ</text>
+<text class="d-sub" x="31.0" y="256" font-size="12" fill="#9aa2b0">スカラ・ベクトル・行列と 61 の演算子</text>
+<line class="d-line" x1="60" y1="271" x2="60" y2="297" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#automl-zero-llm-arch-app-ah)"/>
+<text class="d-flow" x="72" y="288.0" font-size="12" fill="#9aa2b0">適合度</text>
+<text class="d-tier" x="20" y="314" font-size="12" fill="#6b7382">進化ループ</text>
+<rect class="d-box" x="20.0" y="322" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="341" font-size="13" fill="#e9ecf1">親の選択</text>
+<text class="d-sub" x="31.0" y="358" font-size="12" fill="#9aa2b0">トーナメント・順位</text>
+<rect class="d-box" x="184.0" y="322" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="195.0" y="341" font-size="13" fill="#e9ecf1">ランダム変異</text>
+<text class="d-sub" x="195.0" y="358" font-size="12" fill="#9aa2b0">命令の追加・削除・書換</text>
+<rect class="d-box" x="20.0" y="376" width="320" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="31.0" y="395" font-size="13" fill="#e9ecf1">世代交代</text>
+<text class="d-sub" x="31.0" y="412" font-size="12" fill="#9aa2b0">RE・(μ+λ)・(μ,λ)</text>
+<line class="d-line" x1="60" y1="443" x2="60" y2="469" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#automl-zero-llm-arch-app-ah)" marker-end="url(#automl-zero-llm-arch-app-ah)"/>
+<text class="d-flow" x="72" y="460.0" font-size="12" fill="#9aa2b0">200 世代ごとにコードを渡す</text>
+<text class="d-tier" x="10" y="486" font-size="12" fill="#6b7382">LLM による変異</text>
+<rect class="d-box" x="10.0" y="494" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<text class="d-name" x="21.0" y="513" font-size="13" fill="#e9ecf1">プロンプト生成</text>
+<text class="d-sub" x="21.0" y="530" font-size="12" fill="#9aa2b0">演算子・規約・データ</text>
+<rect class="d-box" x="184.0" y="494" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
+<rect class="d-key" x="184.0" y="494" width="3" height="46" fill="#9aa2b0"/>
+<text class="d-name" x="195.0" y="513" font-size="13" fill="#e9ecf1">llm_mutate</text>
+<text class="d-sub" x="195.0" y="530" font-size="12" fill="#9aa2b0">応答を子個体に戻す</text>
+</svg>

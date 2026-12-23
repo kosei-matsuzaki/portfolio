@@ -27,7 +27,7 @@ npm run icons          # 技術アイコンを simple-icons から再生成
 ## どこに何があるか
 
 - `src/data/projects.ts` — 作品・研究・インターンの中身。**サイトの中核**
-- `src/data/profile.ts` — プロフィール・学歴・スキル・`stats`
+- `src/data/profile.ts` — プロフィール・学歴・スキル
 - `src/components/` — UI 部品。器と左段のレールは `ui.tsx`、作品データを描くのは `parts.tsx`
 - `src/app/` — 入口。トップ 1 枚と `works/[slug]/`
 - `src/lib/asset.ts` — basePath 対応のパス生成
@@ -53,7 +53,7 @@ npm run icons          # 技術アイコンを simple-icons から再生成
   `<!-- portfolio:begin -->` 〜 `<!-- portfolio:end -->` は `npm run docs:emit` の
   生成物なので手で編集しない（次の生成で消える）。ずれていたら直すのは `projects.ts`
 - **作品を足したら `scripts/sources.mjs` にも足す。**書かないと更新検出の対象外になる
-- **`metrics` は実際に数えた値だけ書く。**推測で書かない。確認できないなら現状のまま残す
+- **数字は実際に数えた値だけ書く**（本文・`team`）。推測で書かない。確認できないなら現状のまま残す
 - **`main` への push がそのまま公開になる。**ワークフローは `cancel-in-progress` なので、
   デプロイ中に続けて push すると前の実行が打ち切られる。まとめてから push する
 

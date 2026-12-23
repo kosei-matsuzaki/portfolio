@@ -25,11 +25,12 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSyn
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { sources } from "./sources.mjs";
 import { ROOT, WORKSPACE, c } from "./lib/assets.mjs";
-import { loadProjects } from "./lib/projects.mjs";
+import { loadProjects, loadWording } from "./lib/projects.mjs";
 import { BEGIN, imagesToCopy, renderBlock, spliceBlock } from "./lib/emit-doc.mjs";
 
 const only = process.argv.slice(2);
 const projects = await loadProjects();
+const wording = await loadWording();
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
 
 let wrote = 0;
@@ -56,7 +57,7 @@ for (const src of sources) {
   /* --- 本文 --------------------------------------------------------------- */
   const docPath = join(repoDir, src.emit.doc);
   const before = existsSync(docPath) ? readFileSync(docPath, "utf8") : null;
-  const after = spliceBlock(before, renderBlock(project, src));
+  const after = spliceBlock(before, renderBlock(project, src, wording));
   mkdirSync(dirname(docPath), { recursive: true });
   if (before === after) {
     same++;

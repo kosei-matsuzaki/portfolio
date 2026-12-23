@@ -126,17 +126,6 @@ export function Hero() {
 
           <HeroCollage />
         </div>
-
-        <dl className="mt-14 grid max-w-xl grid-cols-3 divide-x divide-border sm:mt-16">
-          {profile.stats.map((s) => (
-            <div key={s.label} className="flex flex-col gap-1 py-4 pl-4 first:pl-0 sm:pl-5">
-              <dd className="text-h1 font-semibold text-fg sm:text-h1-sm">
-                {s.value}
-              </dd>
-              <dt className="text-micro leading-snug text-faint">{s.label}</dt>
-            </div>
-          ))}
-        </dl>
       </Container>
     </div>
   );

@@ -12,7 +12,7 @@
 ## 文章・数値を直す
 
 `src/data/projects.ts` を編集するだけです。1 作品が 1 オブジェクトで、
-`summary`（カードの説明）・`metrics`（数値）・`sections`（詳細ページの本文）を持ちます。
+`summary`（カードの説明）・`team`（開発体制）・`diagrams`（構成図）・`sections`（詳細ページの本文）を持ちます。
 
 `sections` は次の 4 種類を組み合わせられます。
 
@@ -27,6 +27,16 @@
   figure: { src: "/images/...", alt: "...", caption: "...", light: true }, // 図版
 }
 ```
+
+## 構成図を直す
+
+構成図は `public/images/<slug>/arch-app.svg`・`arch-system.svg` で、手で直します。
+描き方（幅 360・字の大きさ・実線と破線・作品の色は 1 箱だけ）は
+[design.md「構成図」](design.md#構成図)。箱を足すときは、元リポジトリでその部品が
+あることを確かめてから描きます。`projects.ts` の `diagrams` の `alt` も図に合わせて直してください
+（読み上げと README で図の代わりになります）。SVG は `npm run docs:emit` で元リポジトリの
+`sources.mjs` の `emit.images`（多くは `docs/portfolio/`、写真をそこに持つ
+ツミアゲ・タビシオリは `docs/diagrams/`）にも書き出されます。`emit` を持たない作品（研究など）は書き出されません。
 
 ## 最終更新日について
 
@@ -105,7 +115,7 @@ npm run assets:sync -- --reviewed=keiba-ai       # 本文・数値を実態に�
 | 書き戻し | 元リポジトリ README の作品説明ブロックが `projects.ts` と食い違っていないか |
 
 さらに、元リポジトリのコミットが進んでいると
-**「本文・数値（metrics）が実態と合っているか確認してください」** と促します。
+**「本文・数値が実態と合っているか確認してください」** と促します。
 画像は自動で追随できますが、`projects.ts` に書いた行数・テスト数・回収率などは
 自動では直らないので、ここは目視で見直してください。
 

@@ -61,6 +61,42 @@ export type Section = {
   figure?: { src: string; alt: string; caption: string; light?: boolean };
 };
 
+/**
+ * 開発体制。人だけを数える（生成 AI は体制に入れず、aiUsage に書く）。
+ * チーム開発なら roles は自分の担当だけ。ほかのメンバーの役割は確かめた事実があるときだけ書く。
+ */
+export type Team = {
+  /** カードと仕様表に出す呼び方（「個人開発」「修士研究」「チーム開発」など） */
+  label: string;
+  /** 人数 */
+  size: number;
+  /** 自分が受け持った役割。name は短い名詞、detail は言い切り */
+  roles: { name: string; detail: string }[];
+  /** 体制に添える一文（規模・期間・進め方。です・ます） */
+  note?: string;
+};
+
+/**
+ * 構成図。public/images/<slug>/ の SVG を手で描き、ページには文字ごと埋め込む。
+ * 描き方は docs/design.md「構成図」。
+ */
+export type Diagram = {
+  /** /images/<slug>/*.svg */
+  src: string;
+  /** 「アプリケーション構成」「システム構成」など */
+  title: string;
+  /** 図の中身を文で言い直したもの（読み上げと README 用） */
+  alt: string;
+  caption?: string;
+};
+
+/**
+ * 構成図の読み方。全作品で同じなので図ごとに凡例を描かず、構成の節の頭に 1 つだけ置く。
+ * README にも同じ文言で出る（scripts/lib/emit-doc.mjs）
+ */
+export const DIAGRAM_LEGEND =
+  "実線の箱は自作、破線の箱は OS・外部のサービスやライブラリ。色の線が付いた箱がその作品の中心。矢印はデータか呼び出しの向き。";
+
 export type Project = {
   slug: string;
   kind: Kind;
@@ -70,13 +106,12 @@ export type Project = {
   /** 一覧カード用の短い説明（2〜3文） */
   summary: string;
   period: string;
-  role: string;
+  team: Team;
   stack: string[];
   /** カード裏に出す短い見どころ */
   highlights: string[];
-  /** 数えた値だけを並べる。並べる値が無いなら書かない */
-  metrics?: { value: string; label: string }[];
   links: ProjectLink[];
+  diagrams?: Diagram[];
   /**
    * その作品の画面から取った色 1 つ（番号・レール・リンクの下線に使う）。
    * 画像を載せていない作品は持たない = 借りる先が無いので色を作らない。
@@ -107,7 +142,34 @@ export const projects: Project[] = [
     summary:
       "回収率 100% を超える競馬 AI の作成を目指しているプロジェクトです。netkeiba からのデータ収集、確率推定、買い目提案、収支検証までを自分で作りました。特徴量・損失・モデル族でさまざまなアプローチを検証し、現在はレースを可変長の馬集合として扱う Set Transformer で、単勝 0.904・複勝 0.923 の回収率（out-of-sample・25 ヶ月 7,288 レース）を達成しています。",
     period: "2026年3月〜",
-    role: "個人開発（企画・設計・実装・実験・評価すべて）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      roles: [
+        { name: "要件定義", detail: "自分の PC の中だけで動かし、外へ出る通信は取得だけにする。取得は 3 秒以上あけ、いつでも止められることを条件にした" },
+        { name: "設計", detail: "層と依存の向きを決め、逆向きの参照を機械的に検出するようにした" },
+        { name: "データ収集", detail: "netkeiba から出馬表・結果・馬・血統と全券種のオッズを集め、発走前のオッズも毎朝記録する" },
+        { name: "特徴量設計", detail: "当日より前の情報だけで 46 列を作り、馬や騎手の ID は使わない" },
+        { name: "モデル設計・学習", detail: "Set Transformer と履歴の GRU を組み、損失関数を 4 種類比べた" },
+        { name: "評価・検証", detail: "ブートストラップで 95% 区間を出し、差を信じてよい検証期間の長さを見積もった" },
+        { name: "実装", detail: "FastAPI の API と、React の管理画面 6 画面" },
+        { name: "テスト", detail: "バックエンド（pytest）とフロントエンド（Vitest）の自動テスト" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/keiba-ai/arch-system.svg",
+        title: "システム構成",
+        alt: "netkeiba から HTML とオッズを取り込み、自分の PC の SQLite に保存する。127.0.0.1 だけで待ち受ける FastAPI が学習済みモデルで確率と買い目を出し、ブラウザの React 管理画面が JSON で受け取る。発走前オッズは別のプロセスが毎朝記録する。",
+        caption: "外へ出る通信は取得だけ。API は 127.0.0.1 でしか待ち受けない",
+      },
+      {
+        src: "/images/keiba-ai/arch-app.svg",
+        title: "アプリケーション構成（バックエンド）",
+        alt: "入口の api と jobs が、ai・features・services・scraper を呼ぶ。それらは db（SQLAlchemy）を通して読み書きし、設定と券種の定義は core にまとめる。矢印は依存の向きで、逆向きと循環は禁じている。",
+        caption: "依存は上から下へだけ。scraper は AI を知らず、逆向きの参照は機械的に検出する",
+      },
+    ],
     stack: [
       "Python",
       "FastAPI",
@@ -281,7 +343,33 @@ export const projects: Project[] = [
     summary:
       "速く飛ぶほど強くなる、手触りの良いワイヤーアクションを目指して開発中のゲームです。振り子のように飛ぶワイヤーの物理、直径約 500m の街の生成、敵の AI、効果音と BGM の合成まで、手で置いた素材はフォント 2 つだけで、ほかはすべてコードで作っています。13 のミッション・アリーナ・フリープレイの 3 モードとアビリティツリーまでが遊べる状態で、Windows 版として仕上げている段階です。",
     period: "2026年12月〜",
-    role: "個人開発（企画・ゲームデザイン・プレイテストでの判断。実装は Claude Code と協働）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      roles: [
+        { name: "企画", detail: "前に作っていたゲームを止め、ワイヤーで街を飛び回るシューターに切り替えた" },
+        { name: "ゲームデザイン", detail: "ミッション制と装備の組み合わせ、武器の数と種類、能力ツリーの中身を決めた" },
+        { name: "見た目の方向づけ", detail: "街の見た目を判断し、中心から同心円状に広がる街の計画を決めた" },
+        { name: "プレイテストでの判断", detail: "遊んで確かめる項目表に沿ってプレイし、手触り・難しさの直しを判断した" },
+        { name: "バランス調整", detail: "出撃時に配る資源の量など、数値をプレイして決めた" },
+        { name: "評価の設計", detail: "敵 AI の変更を、変更前後の比較と検定で判定する評価を組んだ" },
+        { name: "取り込みの判断", detail: "自動テストをすべて通った変更だけを取り込んだ" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/tensile/arch-app.svg",
+        title: "アプリケーション構成",
+        alt: "エディタの生成ツールがシーンと素材を作る（ビルドには入らない）。実行ファイルの中では、進行の RunDirector がワイヤー・敵・街・音の部品を動かし、部品はワイヤーの式や行動選択などの規則を呼ぶ。規則は Unity に依存しない C# で、自動テストの対象になる。",
+        caption: "規則は Unity に依存しない C# に置き、依存の向きはアセンブリ定義でコンパイラに守らせる",
+      },
+      {
+        src: "/images/tensile/arch-system.svg",
+        title: "システム構成（作り方と保存）",
+        alt: "開発 PC で Unity をバッチ実行し、シーン生成・テスト・撮影・ビルドを行う。生成物はシーン 1 つと生成した素材。Windows 版の実行ファイルは、進み具合・設定・プレイの記録を遊ぶ人の PC に書く。",
+        caption: "シーンは手で置かず、バッチ実行でコードから組み直す",
+      },
+    ],
     stack: [
       "C#",
       "Unity 6 / URP",
@@ -294,11 +382,6 @@ export const projects: Project[] = [
       "伸びないワイヤーを物理エンジンに任せず、速度の射影と位置の補正の 2 つの純関数で解く",
       "街・モデル・テクスチャ・効果音・BGM までコードで生成し、手で置いた素材はフォント 2 つだけ",
       "ゲームの規則を Unity から切り離した C# に置き、1,248 件の自動テストで守る",
-    ],
-    metrics: [
-      { value: "約17万行", label: "C#（ゲーム・生成・テスト）" },
-      { value: "1,248件", label: "自動テスト（EditMode 1,022・PlayMode 226。手で回す測りを除く）" },
-      { value: "2つ", label: "手で置いた素材（フォント）。ほかはすべてコードで生成" },
     ],
     links: [],
     note: "開発中の作品です。動画は 2026 年 12 月 14 日に実機で遊んだ録画から切り出しています。",
@@ -394,7 +477,34 @@ export const projects: Project[] = [
     summary:
       "2D Stable Fluids・FLIP/PIC 法の水槽（2D / 3D）・球面浅水方程式による全球の海という、性質の違う 4 つの流体ソルバを実装し、1 画面で切り替えられるようにしました。外部ライブラリは使わず、GLSL を文字列で書いて WebGL2 に載せています。配るのは単一の HTML ファイル 1 つです。",
     period: "2026年8月",
-    role: "個人開発（ソルバ・レンダリング・UI すべて）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      note: "JavaScript で約 4,300 行です。",
+      roles: [
+        { name: "数値計算", detail: "Stable Fluids、FLIP/PIC の 2D と 3D、球面浅水方程式の 4 つのソルバを書いた" },
+        { name: "描画", detail: "メタボールの水面、スクリーンスペースでの水面合成、地形と海面のレイマーチ" },
+        { name: "地形の生成", detail: "GPU で作ったノイズを読み戻し、CPU で川を刻む" },
+        { name: "UI 設計", detail: "サイドバー・スライダー・キー操作" },
+        { name: "統合", detail: "別々の HTML だった 4 つの版を、1 つのアプリにまとめた" },
+        { name: "ビルドと公開", detail: "依存のないビルドで単一の HTML に連結し、GitHub Pages で公開した" },
+        { name: "検証", detail: "ヘッドレス Chromium で全モードを走らせて確かめる手順を決めた" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/fluid-lab/arch-app.svg",
+        title: "アプリケーション構成",
+        alt: "ブラウザの中で、サイドバーとキー操作が 4 つのソルバを切り替える。ソルバの結果（粒子と格子）を描画パスが受け、GLSL を WebGL2 で動かして画面に出す。",
+        caption: "4 つのソルバが同じ操作系と描画系を共有する",
+      },
+      {
+        src: "/images/fluid-lab/arch-system.svg",
+        title: "システム構成（ビルドと配信）",
+        alt: "src/ の 7 ファイルと埋め込み書体を、依存のない build.js が単一の HTML に連結する。GitHub Pages と Claude Artifact で配信し、ブラウザは WebGL2 で計算と描画のすべてを行う。保存も通信もしない。",
+        caption: "外部の読み込みが禁止された環境でも動くよう、HTML 1 枚にまとめる",
+      },
+    ],
     stack: [
       "JavaScript",
       "WebGL2 / GLSL",
@@ -407,11 +517,6 @@ export const projects: Project[] = [
       "格子法（Stable Fluids）と粒子・格子ハイブリッド（FLIP/PIC）の両方を、2D・3D それぞれで実装",
       "水面はメッシュを作らず、深度 → 分離ブラー → 厚み → 屈折・Beer–Lambert の順にスクリーンスペースで合成",
       "GLSL は `node --check` では検証できないため、シェーダを触るたびに、ヘッドレス Chromium で全モードを走らせて確かめる手順にした",
-    ],
-    metrics: [
-      { value: "4モード", label: "インク / 水2D / 水3D / 地球を1画面で切替" },
-      { value: "0", label: "外部ライブラリ依存（成果物は単一 HTML 219KB）" },
-      { value: "約200万セル", label: "全球シミュレーションの格子（2048×1024）" },
     ],
     links: [
       {
@@ -538,7 +643,34 @@ export const projects: Project[] = [
     summary:
       "ゲームセンターのメダルプッシャー機を three.js + Rapier でブラウザ上に再現した作品です。プッシャーの基本ループに、モニター上のすごろく盤面と、抽選ボウル・チンチロを連鎖させています。抽選は乱数でボールや出目を誘導せず、衝突・摩擦・重力だけで結果が決まります。テクスチャも効果音も外部アセットを使わず、すべてコードで生成しています。",
     period: "2026年6月〜",
-    role: "個人開発（ゲームデザイン・実装・チューニング）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      note: "TypeScript で約 8,400 行です。",
+      roles: [
+        { name: "ゲームデザイン", detail: "すごろく・抽選ボウル・チンチロを連鎖させる流れに作り直した" },
+        { name: "払い出しの設計", detail: "横穴からの排出率を実測し、そこから払い出し率を逆算した" },
+        { name: "物理の設計", detail: "サイコロの大きさと穴の幅を決め、投げる速さを重力から逆算した" },
+        { name: "設計", detail: "座標は物理が持ち、描画は写すだけ。型つきのイベントと 60Hz の固定ステップで組んだ" },
+        { name: "描画", detail: "ポストエフェクト、コードで作る環境光、インスタンス描画のメダル" },
+        { name: "素材の生成", detail: "メダルのテクスチャは Canvas、効果音は Web Audio で作った" },
+        { name: "検証の道具", detail: "デバッグ用の API と、描画せずに物理だけを進める turbo を用意し、E2E テストを 8 本書いた" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/gold-rush/arch-app.svg",
+        title: "アプリケーション構成",
+        alt: "入力と表示はイベントでゲーム状態とやり取りする。ゲーム状態は 60Hz の固定ステップで Rapier の物理を進め、物理は落下を通知する。three.js は物理が持つ剛体の座標を写して描くだけ。",
+        caption: "座標を持つのは物理だけ。抽選の結果も物理で決まる",
+      },
+      {
+        src: "/images/gold-rush/arch-system.svg",
+        title: "システム構成（開発と検証）",
+        alt: "型検査を通してから Vite でビルドし、ブラウザで動かす。セーブは localStorage。?debug を付けたときだけ開く API から、Playwright の E2E テストが状態を読み、描画せずに物理を早送りする。",
+        caption: "描画を止めて物理だけを進め、排出率の測定を十数秒で回す",
+      },
+    ],
     stack: [
       "TypeScript",
       "three.js",
@@ -551,11 +683,6 @@ export const projects: Project[] = [
       "抽選ボウルもチンチロもサイコロも実物理。乱数でボールや出目を誘導していない",
       "横穴からの排出率を実測して逆算し、払い出し率 90% に設計",
       "画像・効果音まで外部アセット 0。`npm install` だけで同じものが手元で動く",
-    ],
-    metrics: [
-      { value: "約8,400行", label: "TypeScript（外部アセット 0）" },
-      { value: "90.2%", label: "払い出し率（排出率の実測から逆算）" },
-      { value: "8本", label: "Playwright による E2E テスト" },
     ],
     links: [
       {
@@ -691,7 +818,35 @@ export const projects: Project[] = [
     summary:
       "楽器がなくても曲を作り始められることを目標にしたブラウザアプリです。PC キーボードを鍵盤にして楽譜を書き、公開データセットから自分で学習させた Transformer がコード進行・メロディ・強弱を生成します。推論エンジンも依存ライブラリなしで自作し、index.html を開くだけで動きます。",
     period: "2026年7月〜8月",
-    role: "個人開発（企画・UI 設計・モデル設計・学習・実装・カリキュラム執筆）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      note: "アプリ本体は約 10,700 行の JavaScript で、フレームワークは使っていません。",
+      roles: [
+        { name: "企画・情報設計", detail: "曲づくりを 1 画面にまとめ、AI と Tips は引き出しで開く形にした" },
+        { name: "UI デザイン", detail: "デザインレビューを起点に、配色・書体・大きさの規定を書いた" },
+        { name: "音の実装", detail: "Tone.js で 17 の楽器を鳴らし、先読みして再生する" },
+        { name: "楽譜エンジン", detail: "ピアノロールの音を記譜に変換し（声部・タイ・8va/8vb）、VexFlow で描く" },
+        { name: "データ前処理", detail: "9 つの公開データセットを、共通の形式のコーパスに変換した" },
+        { name: "モデル設計・学習", detail: "コード進行とメロディの Transformer、強弱の LSTM を学習させた" },
+        { name: "推論エンジン", detail: "Transformer と LSTM を素の JavaScript で書き、書き出し時に PyTorch との誤差を確かめる" },
+        { name: "カリキュラム執筆", detail: "音楽 Tips 52 パート・295 スライドを書いた" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/piano-studio/arch-system.svg",
+        title: "システム構成",
+        alt: "公開データセットを開発 PC で前処理し、PyTorch で学習した重みを model.js に書き出す。配布物は静的ファイルだけで、ブラウザの中の自作推論エンジンが生成し、Tone.js で鳴らして VexFlow で楽譜を描く。曲は localStorage に保存する。",
+        caption: "学習は開発 PC で済ませ、生成はブラウザの中だけで行う",
+      },
+      {
+        src: "/images/piano-studio/arch-app.svg",
+        title: "アプリケーション構成",
+        alt: "main.js が機能（編集・生成・再生）を組み立て、機能はエンジン・描画・データの層を呼び、その下にコード理論と記譜変換の基礎がある。モジュールの仕組みは使わず、script を読み込む順を依存の順にしている。",
+        caption: "下の層は上の層を参照しない",
+      },
+    ],
     stack: [
       "JavaScript (フレームワーク不使用)",
       "Web Audio / Tone.js",
@@ -703,11 +858,6 @@ export const projects: Project[] = [
       "Transformer / LSTM の推論エンジンを素の JS で自作（KV キャッシュ付き自己回帰生成）",
       "モード切り替えをやめ、楽譜づくりを中心に据えた 1 画面の制作ソフトへ再構成",
       "デザインレビューを起点に、配色・書体・情報設計・アイコンまで全面的に作り直し",
-    ],
-    metrics: [
-      { value: "約160万", label: "学習済みモデルのパラメータ数" },
-      { value: "約11,000行", label: "アプリ本体（フレームワーク不使用）" },
-      { value: "52パート", label: "書き下ろした音楽 Tips（295 スライド）" },
     ],
     links: [
       {
@@ -846,7 +996,34 @@ export const projects: Project[] = [
     summary:
       "試験日と教材を登録するだけで「今日やる量」が決まり、遅れた分は自動で組み直される勉強管理アプリです。忘却曲線に沿った復習、勉強タイマーと BGM、記録の統計までを 1 つにまとめ、通信もアカウントも要らず端末の中だけで動きます。App Store で公開しており、2.0.0 で Flutter から SwiftUI へ作り直しました。",
     period: "2026年8月〜",
-    role: "個人開発（企画・設計・実装・ストア公開）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      note: "Swift で約 7,700 行（テストを除く）です。",
+      roles: [
+        { name: "企画", detail: "計画・記録・タイマーを 1 つにまとめる企画を立て、広告と課金は入れないと決めた" },
+        { name: "設計", detail: "計画は保存せず、開くたびに目標と記録から計算し直す" },
+        { name: "UI デザイン", detail: "タブごとの見た目の規定を書き、アイコンもスクリプトで描き直した" },
+        { name: "実装", detail: "SwiftUI と GRDB。スケジューラは Flutter 版と同じ計算のまま Swift に移した" },
+        { name: "データ移行", detail: "1.x の DB をそのまま開き、版の引き上げが Flutter 版と同じ結果になるかを確かめた" },
+        { name: "テスト", detail: "スケジューラと移行の自動テスト 47 件。実機で 1.1.0 から上書きし、記録が変わらないことを確かめた" },
+        { name: "ストア公開", detail: "App Store への申請、掲載文、プライバシーポリシー" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/michishirube/arch-app.svg",
+        title: "アプリケーション構成",
+        alt: "SwiftUI の画面が AppModel を観測して描き直す。AppModel は DB のスナップショットからノルマと集計を計算し、書き込みは DB に送る。計算と保存は Swift Package の TsumiageCore に分けてある。",
+        caption: "計画は保存せず、開くたびに計算し直す",
+      },
+      {
+        src: "/images/michishirube/arch-system.svg",
+        title: "システム構成",
+        alt: "アプリは記録と設定を端末の SQLite に置き、通知と BGM の再生は iOS の機能を使う。通信するのは、追加の BGM を選んだときの取得だけ。",
+        caption: "アカウントもサーバも無い。外へ出るのは BGM の取得だけ",
+      },
+    ],
     stack: [
       "SwiftUI / Swift 6",
       "GRDB (SQLite)",
@@ -858,11 +1035,6 @@ export const projects: Project[] = [
       "目標から逆算した今日のノルマを自動で作り、遅れたら残り日数へ組み直す",
       "忘却曲線に沿って 1・3・7・14・30 日後に復習タスクが戻ってくる",
       "通信なし・アカウント不要。データは端末の中だけ（JSON でバックアップ）",
-    ],
-    metrics: [
-      { value: "公開中", label: "App Store で配信中（2026年8月公開・2.0.0 で SwiftUI へ作り直し）" },
-      { value: "80曲", label: "内蔵 BGM（12 曲同梱 + 68 曲は追加DL）" },
-      { value: "0円", label: "サーバ費用（完全オフライン動作）" },
     ],
     links: [
       {
@@ -1009,7 +1181,35 @@ export const projects: Project[] = [
     summary:
       "旅行の予定・宿の予約確認・チケット・費用・場所を 1 冊にまとめ、圏外でも開ける旅行のしおりアプリです。多通貨の費用と割り勘、暗号化した書類の保管、Apple マップでの場所探しとルート、同行者との同期までを備えています。App Store で公開しており、2.0.0 で Flutter から SwiftUI へ作り直しました。",
     period: "2026年8月〜",
-    role: "個人開発（企画・設計・実装・ストア公開）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      note: "2.0.0 の時点で、Swift 約 16,700 行（テストを除く）です。",
+      roles: [
+        { name: "企画", detail: "ツミアゲの姉妹アプリとして機能を決め、やらないこと（添付の同期・位置の共有など）も表にした" },
+        { name: "設計", detail: "サーバを持たない、時差は地域から決める、添付は端末から出さないなどの判断を記録した" },
+        { name: "UI デザイン", detail: "見た目の規定を書き、アイコンもスクリプトで描き直した" },
+        { name: "実装", detail: "SwiftUI と GRDB。計算と保存は Swift Package に分けた" },
+        { name: "セキュリティ", detail: "添付は AES-256-GCM で暗号化して鍵を Keychain に置き、同期の中身は共有コードから作った鍵で包む" },
+        { name: "バックエンド", detail: "Supabase のテーブル・行単位のアクセス制御・4 つの RPC を用意し、無料枠が休止しないよう定期的に起こす" },
+        { name: "データ移行", detail: "1.x の DB・鍵・添付・同期の行を、そのまま引き継ぐ" },
+        { name: "テスト・ストア公開", detail: "2.0.0 の自動テスト 205 件。TestFlight で 1.0.1 から上書きして件数が一致するのを確かめ、App Store に申請した" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/tabishiori/arch-app.svg",
+        title: "アプリケーション構成",
+        alt: "SwiftUI の画面がしおり単位で DB を観測する。状態とサービスの層が同期・為替・天気・施錠を受け持ち、計算・保存・同期・暗号化は Swift Package の TabishioriCore にまとめる。添付は暗号化して vault/ に、鍵は Keychain に置く。",
+        caption: "計算・保存・暗号化は Swift Package に分け、画面から切り離して試験する",
+      },
+      {
+        src: "/images/tabishiori/arch-system.svg",
+        title: "システム構成（2.0.0）",
+        alt: "iPhone の中に、しおりの SQLite と暗号化した添付を置く。外へ出るのは、共有したしおりの同期（暗号化した行）、地図と検索、予定の日の天気、通貨のレートだけ。添付は外へ出さない。",
+        caption: "添付は端末から出さない。同期する行は共有コードから作った鍵で包む",
+      },
+    ],
     stack: [
       "SwiftUI / Swift 6",
       "GRDB (SQLite)",
@@ -1022,11 +1222,6 @@ export const projects: Project[] = [
       "圏外でも開ける。しおりの中身は端末の中で完結する",
       "書類は AES-256-GCM で暗号化して保管し、同期で預ける中身も共有コードから作った鍵で包む",
       "多通貨の費用と割り勘。為替レートは費用 1 件ごとに記録時点のものを持つ",
-    ],
-    metrics: [
-      { value: "公開中", label: "App Store で配信中（2026年9月公開・2.0.0 で SwiftUI へ作り直し）" },
-      { value: "17,200行", label: "Swift（テストを除く）" },
-      { value: "209", label: "自動テスト（計算・DB・同期 203 + 画面 6）" },
     ],
     links: [
       {
@@ -1202,17 +1397,33 @@ export const projects: Project[] = [
     summary:
       "チェスのルールと合法手生成から、反復深化 αβ 探索・置換表・move ordering・探索延長・終盤評価までをフルスクラッチで書きました。各機能は個別に ON/OFF できるので寄与を比較でき、合法手の総数を Stockfish と突き合わせるテストで正しさを確かめています。",
     period: "2024年11月〜2025年1月",
-    role: "個人開発（探索・評価・盤面表現・UI すべて）",
+    team: {
+      label: "個人開発",
+      size: 1,
+      note: "C# で約 4,000 行です。",
+      roles: [
+        { name: "ルール", detail: "キャスリング・アンパッサン・昇格を含む合法手の生成" },
+        { name: "盤面表現", detail: "64 マスの配列を差分で更新し、状態のスタックで戻す" },
+        { name: "探索", detail: "反復深化 αβ、静止探索、探索延長" },
+        { name: "評価関数", detail: "駒割と、序中盤・終盤の駒位置表を補間して使う" },
+        { name: "比較の仕組み", detail: "5 つの機能を個別に ON/OFF し、到達した深さ・探索局面数・置換表の当たりを記録する" },
+        { name: "検証", detail: "合法手の総数を Stockfish と突き合わせる" },
+        { name: "UI と音", detail: "駒のドラッグ・ハイライト・矢印、手の種類ごとの効果音" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/chess-ai/arch-app.svg",
+        title: "アプリケーション構成",
+        alt: "対局の設定が手番ごとに探索を起動し、探索エンジンは盤面を指しては戻しながら評価する。盤面の変化は画面と音に通知する。Stockfish は別のプロセスで、対戦相手と合法手数の照合に使う。",
+        caption: "5 つの探索・評価の機能を個別に切り替えて、寄与を比べられる",
+      },
+    ],
     stack: ["C#", "Unity 2022.3", "Stockfish (検証用)"],
     highlights: [
       "反復深化 + αβ 枝刈り + Zobrist ハッシュによる置換表",
       "move ordering・探索延長・mop-up 評価など機能単位で ON/OFF 比較が可能",
       "Stockfish との perft（総手数）一致テストで合法手生成を検証",
-    ],
-    metrics: [
-      { value: "約2,500行", label: "C#（探索・盤面・描画）" },
-      { value: "5機能", label: "ON/OFF して寄与を比較できる探索・評価オプション" },
-      { value: "反復深化", label: "指定した探索時間まで深さを伸ばす" },
     ],
     links: [
       {
@@ -1275,7 +1486,31 @@ export const projects: Project[] = [
     summary:
       "問題の種類を問わず、1 つの最適解を精度よく速く見つける最適化手法を目指している修士研究です。現実の感染症が接触・飛沫・空気の複数経路で同時に広がることに着想を得て、性質の違う探索オペレータを地形に応じて使い分ける MC-ESO を設計・実装しました。BBOB ベンチマークで競技上位手法を含む既存 9 手法と比較し、2〜10 次元では最高精度（誤差 1e-10）への到達率で全手法を上回り、誤差の平均順位でも 5 次元・10 次元で 1 位に達しています。",
     period: "2026年4月〜",
-    role: "研究（手法設計・実装・実験基盤構築・評価・発表）",
+    team: {
+      label: "修士研究",
+      size: 1,
+      roles: [
+        { name: "手法設計", detail: "3 つの伝染チャネルと、地形に応じて配分を変える仕組みを設計し、どの版を既定にするかを決めた" },
+        { name: "実装", detail: "手法の本体（Python 約 2,900 行）。比較手法を組み込み、L-SHADE は論文どおりに移植し直した" },
+        { name: "実験基盤", detail: "実験コマンド、関数×手法の並列実行、結果の共有、結果を見る Web 画面" },
+        { name: "評価", detail: "主な指標を決め、調整に使う問題と確認に使う問題・乱数を分ける規則を置いた" },
+        { name: "発表", detail: "進捗報告 2 回と、文献 92 件を扱った輪講" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/mc-eso/arch-app.svg",
+        title: "アルゴリズム構成（1 世代の流れ）",
+        alt: "集団から親を選び、地形の検知が 3 つの伝染チャネル（接触・飛沫・空気）への配分を決める。生まれた子は宿主の競合で選別し、刻み幅 σ を適応させる。停滞すると、撒き直し・組換え・掃引の処置で集団に戻す。",
+        caption: "地形を見て、性質の違う探索オペレータに配分を割り振る",
+      },
+      {
+        src: "/images/mc-eso/arch-system.svg",
+        title: "実験基盤",
+        alt: "測定ジョブを上から順に実行し、関数×手法×試行を並列に回す。結果の数値は git で共有し、集計スクリプトが 3 つの指標と固定パネルでの順位を出す。結果は Web 画面で見る。",
+        caption: "数値はクラウドの同じ環境で測り、手元の結果は同じ実行内の比較にだけ使う",
+      },
+    ],
     stack: [
       "Python",
       "NumPy / SciPy",
@@ -1289,11 +1524,6 @@ export const projects: Project[] = [
       "接触・飛沫・空気の 3 経路を、関数の地形に応じて振り分ける探索",
       "2〜10 次元の最高精度到達率で、競技上位手法を含む既存 9 手法を上回る",
       "調整用と確認用の問題を分け、同じ条件の比較を検算できる評価基盤",
-    ],
-    metrics: [
-      { value: "1 位", label: "5D・10D の誤差の平均順位（BBOB-24・10 手法）" },
-      { value: "6.2% → 63.5%", label: "10D の最高精度到達率（7 月の発表版 → 現在）" },
-      { value: "2〜20 次元", label: "BBOB-24 と CEC2022 で評価" },
     ],
     links: [
       {
@@ -1398,18 +1628,36 @@ export const projects: Project[] = [
     summary:
       "基本的な数学演算子だけから機械学習アルゴリズムそのものを進化的に発見する AutoML-Zero を C++ でフルスクラッチ実装し、その変異操作に LLM（Gemini / GPT）を組み込みました。従来手法・進化のみ・LLM のみ・両者併用の 4 条件を、MNIST 分類と 3 種の回帰タスクで比較しています。2026 年 2 月に完了した研究です。",
     period: "2025年5月〜2026年2月",
-    role: "卒業研究（探索系のフルスクラッチ実装・LLM 連携・実験設計・評価）",
+    team: {
+      label: "卒業研究",
+      size: 1,
+      roles: [
+        { name: "手法設計", detail: "LLM に渡すプロンプトと呼び出す間隔、進化の探索設計を決めた" },
+        { name: "実装", detail: "C++ の仮想機械（35 の演算子）と、LLM の応答を命令列に戻す構文解析" },
+        { name: "実験基盤", detail: "Gemini と OpenAI を同じ関数で呼ぶ橋渡し、固定シード、世代ごとの記録" },
+        { name: "評価", detail: "4 条件 × 4 タスクの比較、探索設計 34 通りの比較、U 検定" },
+      ],
+    },
+    diagrams: [
+      {
+        src: "/images/automl-zero-llm/arch-app.svg",
+        title: "アルゴリズム構成",
+        alt: "個体は Setup・Predict・Learn の 3 つの関数と共有メモリを持つ仮想機械で、データセットで適合度を測る。進化ループが親を選んでランダムに変異させ、200 世代ごとにコードを LLM に渡して、応答を子個体に戻す。",
+        caption: "LLM はコードを読んで変異させる。ほかの世代はランダムな変異",
+      },
+      {
+        src: "/images/automl-zero-llm/arch-system.svg",
+        title: "実験基盤",
+        alt: "C++ の探索系が、入出力のテキストを介して Python の llm.py を呼び、llm.py が Gemini か OpenAI の API に問い合わせる。結果は世代ごとに記録し、収束曲線と箱ひげ図・U 検定で集計する。",
+        caption: "条件ごとに乱数を固定シードに戻し、同じ条件で比べる",
+      },
+    ],
     stack: ["C++", "Python", "Gemini API", "OpenAI API", "matplotlib"],
     highlights: [
       "Setup / Predict / Learn の 3 セクションと共有メモリを持つ仮想機械を C++ で実装",
       "コードを LLM に読ませて「論理的に」変異させる子個体生成を進化ループへ統合",
       "MNIST 分類で従来手法の 9.6%（＝当て推量と同等）から 82.0% へ",
       "分類は LLM 単独でも解けたが、回帰は進化と併用したときだけ大きく改善した",
-    ],
-    metrics: [
-      { value: "9.6% → 82.0%", label: "MNIST の正答率（従来手法 → LLM 変異）" },
-      { value: "4条件 × 4タスク", label: "従来 / EA / LLM / EA+LLM を分類 1 + 回帰 3 で比較" },
-      { value: "34通り × 20試行", label: "探索戦略・選択方式・変異範囲の総当たり" },
     ],
     links: [
       {
@@ -1490,7 +1738,17 @@ export const projects: Project[] = [
     summary:
       "9 人のチームで 5 日間のうちに C++ 製のゲームを 1 本作りきる形式でした。自分はゲームオブジェクトの実装と、当たり判定・シーン遷移の基盤づくりを担当し、全 125 コミット中 47 コミットとチーム内で最も多く変更を入れました。ビルドは Emscripten で WebAssembly にし、GitHub Actions からクラウドへ自動デプロイしています。",
     period: "2026年8月",
-    role: "チーム開発（9 名）— オブジェクト実装・当たり判定・シーン基盤・仕様書整備",
+    team: {
+      label: "チーム開発",
+      size: 9,
+      note: "期間は 5 日間です。機能ごとに Pull Request でレビューを受ける GitHub Flow で進め、全 125 コミットのうち 47 コミット（チーム内で最多）を入れました。",
+      roles: [
+        { name: "オブジェクト実装", detail: "プレイヤー・敵・ステージのギミック" },
+        { name: "当たり判定", detail: "矩形の Collider 基底クラスと、生成・破棄に合わせて登録を外すマネージャ" },
+        { name: "シーン基盤", detail: "シーン遷移の基盤と、リフレッシュレートに依存しない固定タイムステップ" },
+        { name: "仕様書整備", detail: "クラス設計書・仕様書・命名規約をチームで運用した" },
+      ],
+    },
     stack: [
       "C++17",
       "SDL2",
@@ -1504,11 +1762,6 @@ export const projects: Project[] = [
       "プレイヤー・敵オブジェクト・ステージギミックの実装と当たり判定基盤",
       "リフレッシュレートに依存しない固定タイムステップ化",
       "クラス設計書・仕様書・命名規約をチームで運用",
-    ],
-    metrics: [
-      { value: "47 / 125", label: "コミット数（チーム内最多）" },
-      { value: "5日間", label: "9 名でのチーム開発（GitHub Flow / PR レビュー）" },
-      { value: "WebAssembly", label: "ブラウザ動作 + 自動デプロイ" },
     ],
     links: [],
     note:
@@ -1554,7 +1807,21 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** 「個人開発（企画・設計…）」→「個人開発」のように体制だけを取り出す */
-export function shortRole(role: string): string {
-  return role.split(/[（(—]/)[0].trim();
+/**
+ * 体制の節の書き出し。サイトと README で同じ文にする。
+ * 生成 AI を使った作品は、それを書かずに「1 人で全部」と言うと「生成 AI の活用」の節と食い違う
+ */
+export function teamLead(project: Project): string {
+  const { team } = project;
+  const ai = project.aiUsage?.length
+    ? "実装には生成 AI を併用しました（任せた範囲は「生成 AI の活用について」）。"
+    : "";
+  return team.size === 1
+    ? `${team.label}です。人は自分 1 人で、次の役割を受け持ちました。${ai}`
+    : `${team.size} 人のチームで開発しました。自分の担当は次のとおりです。${ai}`;
+}
+
+/** 「個人開発（1 人）」の形。カード・仕様表・README で同じ書き方にそろえる */
+export function teamLabel(team: Team): string {
+  return `${team.label}（${team.size} 人）`;
 }

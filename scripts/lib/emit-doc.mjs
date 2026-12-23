@@ -30,6 +30,7 @@ export function collectImages(project) {
   };
   push(project.media?.poster);
   push(project.cover?.src);
+  for (const d of project.diagrams ?? []) push(d.src);
   for (const s of project.shots ?? []) push(s.src);
   for (const sec of project.sections ?? []) {
     push(sec.figure?.src);
@@ -113,8 +114,9 @@ function figure(media, href) {
  *
  * @param project projects.ts の 1 要素
  * @param src     sources.mjs の 1 要素（emit / copy を見る）
+ * @param wording サイトと共通の文言（projects.mjs の loadWording()）
  */
-export function renderBlock(project, src) {
+export function renderBlock(project, src, { legend, teamLead }) {
   const href = makeHref(src);
   const original = makeOriginalHref(src);
   const docsIndex =
@@ -154,11 +156,9 @@ export function renderBlock(project, src) {
   L.push("| 項目 | 内容 |");
   L.push("| --- | --- |");
   L.push(`| 期間 | ${esc(project.period)} |`);
-  L.push(`| 体制 | ${esc(project.role)} |`);
+  // 書き方は projects.ts の teamLabel() と同じ（サイトのカード・仕様表とそろえる）
+  L.push(`| 体制 | ${esc(`${project.team.label}（${project.team.size} 人）`)} |`);
   L.push(`| 使用技術 | ${esc(project.stack.join(" / "))} |`);
-  for (const m of project.metrics ?? []) {
-    L.push(`| ${esc(m.label)} | ${esc(m.value)} |`);
-  }
   L.push("");
 
   if (project.note) {
@@ -240,6 +240,38 @@ export function renderBlock(project, src) {
       );
       L.push("");
     }
+  }
+
+  /* --- 体制と構成（サイトの詳細ページと同じ順） --------------------------- */
+  const { team } = project;
+  L.push(`## ${project.kind === "research" ? "研究体制" : "開発体制"}`);
+  L.push("");
+  L.push(teamLead(project));
+  L.push("");
+  if (team.note) {
+    L.push(team.note);
+    L.push("");
+  }
+  L.push("| 役割 | 内容 |");
+  L.push("| --- | --- |");
+  for (const r of team.roles) L.push(`| ${esc(r.name)} | ${esc(r.detail)} |`);
+  L.push("");
+
+  if (project.diagrams?.length) {
+    L.push("## 構成");
+    L.push("");
+    for (const d of project.diagrams) {
+      L.push(`### ${d.title}`);
+      L.push("");
+      if (d.caption) {
+        L.push(d.caption);
+        L.push("");
+      }
+      L.push(`![${d.alt}](${href(d.src)})`);
+      L.push("");
+    }
+    L.push(`*${legend}*`);
+    L.push("");
   }
 
   /* --- 図版のみの作品（shots）------------------------------------------- */

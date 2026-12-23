@@ -219,30 +219,6 @@ export function MetaLine({
   );
 }
 
-/** 計測値の帯（罫線で仕切った計器風の並び） */
-export function MetricList({
-  metrics,
-  className = "",
-}: {
-  metrics: readonly { value: string; label: string }[];
-  className?: string;
-}) {
-  return (
-    <dl
-      className={`grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0 ${className}`}
-    >
-      {metrics.map((m) => (
-        <div key={m.label} className="flex flex-col-reverse gap-1.5 py-4 sm:px-5 sm:first:pl-0">
-          <dt className="text-micro leading-snug text-faint">{m.label}</dt>
-          <dd className="text-h2 font-semibold text-fg sm:text-h2-sm">
-            {m.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 /* ------------------------------------------------------------------
    ボタン（角丸なし）。link 用に class だけを公開する
    ------------------------------------------------------------------ */

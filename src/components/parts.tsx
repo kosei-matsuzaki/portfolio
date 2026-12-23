@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import {
   categoryMeta,
   linkMeta,
-  shortRole,
+  teamLabel,
   type Category,
   type Project,
 } from "@/data/projects";
@@ -231,7 +231,7 @@ export function ProjectRowBody({
         className="mt-4"
         items={[
           { label: "期間", value: project.period },
-          { label: "体制", value: shortRole(project.role) },
+          { label: "体制", value: teamLabel(project.team) },
         ]}
       />
 

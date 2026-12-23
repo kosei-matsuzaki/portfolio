@@ -99,7 +99,8 @@ export const sources = [
     copy: [
       { from: "docs/portfolio", to: "public/images/michishirube", except: ["hero-poster.webp"] },
     ],
-    emit: { doc: "README.md", images: "docs/portfolio" },
+    // docs/portfolio は写真の置き場（copy の元）なので、サイトで描いた構成図は別の場所へ書き出す
+    emit: { doc: "README.md", images: "docs/diagrams" },
   },
   {
     slug: "tabishiori",
@@ -123,7 +124,8 @@ export const sources = [
         ],
       },
     ],
-    emit: { doc: "README.md", images: "docs/portfolio" },
+    // docs/portfolio は写真の置き場（copy の元）なので、サイトで描いた構成図は別の場所へ書き出す
+    emit: { doc: "README.md", images: "docs/diagrams" },
   },
   {
     slug: "chess-ai",

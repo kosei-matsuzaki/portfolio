@@ -181,3 +181,53 @@ h3 {
   background: #ffffff;
   padding: 0.75rem;
 }
+
+/* ------------------------------------------------------------------
+   構成図（public/images/<slug>/arch-*.svg を Diagram.tsx が埋め込む）
+   SVG の属性に書いた色は README 用の予備。サイトではここが上書きし、
+   色はトークン、書体は本文と同じものにそろえる（docs/design.md「構成図」）
+   ------------------------------------------------------------------ */
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+  font-feature-settings: "palt";
+}
+.diagram .d-bg {
+  fill: transparent;
+}
+.diagram .d-frame {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+}
+.diagram .d-box {
+  fill: var(--color-bg);
+  stroke: var(--color-border-strong);
+}
+.diagram .d-ext {
+  fill: none;
+  stroke: var(--color-border-strong);
+}
+.diagram .d-key {
+  fill: var(--work-accent, var(--color-muted));
+}
+.diagram .d-name {
+  fill: var(--color-fg);
+  font-weight: 500;
+}
+.diagram .d-name-ext,
+.diagram .d-sub,
+.diagram .d-flow {
+  fill: var(--color-muted);
+}
+.diagram .d-tier,
+.diagram .d-frame-label {
+  fill: var(--color-faint);
+}
+.diagram .d-line {
+  stroke: var(--color-muted);
+}
+.diagram .d-head {
+  fill: var(--color-muted);
+}

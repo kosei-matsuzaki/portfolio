@@ -60,13 +60,6 @@ export const profile = {
     { title: "普通自動車第一種運転免許（AT限定）", note: "" },
   ],
 
-  /** ヒーロー下の数値サマリ */
-  stats: [
-    { value: "8", label: "個人開発作品" },
-    { value: "2", label: "研究テーマ" },
-    { value: "1", label: "チーム開発（インターン）" },
-  ],
-
   /** 自分の強み（現在サイトには表示していない。出したくなったら
    *  components/sections.tsx の AboutDetails に並べ直す） */
   strengths: [

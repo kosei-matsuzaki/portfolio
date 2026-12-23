@@ -27,7 +27,7 @@ import {
   referencedAssets,
   sha,
 } from "./lib/assets.mjs";
-import { loadProjects } from "./lib/projects.mjs";
+import { loadProjects, loadWording } from "./lib/projects.mjs";
 import { extractBlock, imagesToCopy, renderBlock } from "./lib/emit-doc.mjs";
 
 const refsOnly = process.argv.includes("--refs");
@@ -114,7 +114,7 @@ for (const src of sources) {
         ),
       );
       warnings++;
-      lines.push(c.dim("  → 本文・数値（metrics）が実態と合っているか確認してください"));
+      lines.push(c.dim("  → 本文・数値が実態と合っているか確認してください"));
       lines.push(c.dim(`     合っていれば: npm run assets:sync -- --reviewed=${src.slug}`));
     }
   }
@@ -154,6 +154,7 @@ for (const src of sources) {
 console.log(c.bold("\n■ 元リポジトリ README の作品説明ブロック（projects.ts から生成）"));
 
 const projects = new Map((await loadProjects()).map((p) => [p.slug, p]));
+const wording = await loadWording();
 let emitted = 0;
 
 for (const src of sources) {
@@ -180,7 +181,7 @@ for (const src of sources) {
   } else {
     const block = extractBlock(readFileSync(docPath, "utf8"));
     if (block == null) stale.push("portfolio:begin / portfolio:end のマーカーがありません");
-    else if (block !== renderBlock(project, src)) stale.push("本文が projects.ts と違います");
+    else if (block !== renderBlock(project, src, wording)) stale.push("本文が projects.ts と違います");
   }
   for (const sitePath of imagesToCopy(project, src)) {
     const to = join(repoDir, src.emit.images, basename(sitePath));

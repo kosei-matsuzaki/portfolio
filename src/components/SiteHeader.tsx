@@ -3,12 +3,11 @@ import { profile } from "@/data/profile";
 import { GUTTER } from "@/components/ui";
 import { MobileNav } from "@/components/MobileNav";
 
-/** 番号はトップページのセクション（§01〜）と対応させている */
+/** 番号はトップページのセクション（§01〜）と対応させている。学歴・資格・技術は番号を持たない */
 export const navItems = [
   { href: "/#works", index: "01", label: "作品" },
   { href: "/#research", index: "02", label: "研究" },
   { href: "/#internship", index: "03", label: "インターン" },
-  { href: "/#skills", index: "04", label: "技術" },
 ];
 
 export function SiteHeader() {
@@ -21,7 +20,7 @@ export function SiteHeader() {
           href="/"
           className="text-small whitespace-nowrap text-fg transition-colors hover:text-muted"
         >
-          {profile.nameEn}
+          ポートフォリオ
         </Link>
 
         <nav className="hidden items-center gap-4 md:flex lg:gap-6">

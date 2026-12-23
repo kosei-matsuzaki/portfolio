@@ -5,25 +5,26 @@ import { sizeOf } from "@/data/imageSizes";
 import { asset } from "@/lib/asset";
 import { Container, Label, btnGhost, btnPrimary } from "@/components/ui";
 
-/** ヒーロー右側の作品コラージュ（lg 以上でのみ表示） */
+/**
+ * ヒーロー右側の作品コラージュ（lg 以上でのみ表示）。
+ * 種類の違う 3 つ（AI の管理画面・3D ゲーム・スマホアプリ）を並べ、作るものの幅を 1 目で見せる。
+ * スマホの画面だけは縦長なので、端末の枠で立てる（docs/design.md「図版に動画を使う」）
+ */
 const collage = [
   {
     src: "/images/keiba-ai/race-detail.png",
     alt: "KEIBA AI のレース詳細画面",
-    plate: "PL.01",
-    className: "left-0 top-0 w-[78%]",
+    className: "left-0 top-0 w-[62%] border-border-strong",
   },
   {
-    src: "/images/fluid-lab/earth-poster.webp",
-    alt: "Fluid Lab の地球モード",
-    plate: "PL.02",
-    className: "right-0 top-[31%] w-[70%]",
+    src: "/images/tensile/hero-poster.webp",
+    alt: "TENSILE のプレイ画面",
+    className: "left-[12%] bottom-[3%] w-[60%] border-border-strong",
   },
   {
-    src: "/images/gold-rush/gameplay-poster.webp",
-    alt: "GOLD RUSH のプレイ画面",
-    plate: "PL.03",
-    className: "left-[5%] bottom-0 w-[64%]",
+    src: "/images/michishirube/today-poster.webp",
+    alt: "ツミアゲのホーム画面",
+    className: "right-[3%] top-[9%] w-[31%] rounded-[1.6rem] border-border-strong",
   },
 ];
 
@@ -35,7 +36,7 @@ function HeroCollage() {
         return (
           <div
             key={c.src}
-            className={`absolute overflow-hidden border border-border-strong bg-surface shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ${c.className}`}
+            className={`absolute overflow-hidden border bg-surface shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ${c.className}`}
             style={{ zIndex: i + 1 }}
           >
             <Image
@@ -46,9 +47,6 @@ function HeroCollage() {
               sizes="420px"
               className="h-auto w-full"
             />
-            <span className="absolute top-0 left-0 border-r border-b border-border-strong bg-bg/80 px-1.5 py-0.5 text-micro text-faint">
-              {c.plate}
-            </span>
           </div>
         );
       })}
@@ -56,15 +54,9 @@ function HeroCollage() {
   );
 }
 
-/** 氏名・所属・関心領域を仕様表のように並べる */
+/** 所属・関心領域を仕様表のように並べる（氏名は見出しに出す） */
 function SpecSheet() {
   const rows = [
-    {
-      label: "氏名",
-      value: profile.nameJa
-        ? `${profile.nameJa}（${profile.nameEn}）`
-        : profile.nameEn,
-    },
     {
       label: "所属",
       value: `${profile.affiliation}${profile.lab ? ` ${profile.lab}` : ""}`,
@@ -89,7 +81,7 @@ function SpecSheet() {
   );
 }
 
-/** ページ最上部の見せ場。About（強み・学歴・資格）と同じセクションに入る */
+/** ページ最上部の自己紹介。学歴・資格・技術（AboutDetails）と同じセクションに入る */
 export function Hero() {
   return (
     <div className="relative overflow-hidden">
@@ -99,9 +91,12 @@ export function Hero() {
       <Container className="relative pt-14 pb-14 sm:pt-20 sm:pb-20 lg:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
-            <h1 className="max-w-2xl text-display font-semibold sm:text-display-sm">
-              {profile.tagline}
+            <h1 className="text-display font-semibold sm:text-display-sm">
+              {profile.nameJa}
             </h1>
+            <p className="mt-2 text-small text-muted sm:text-small-sm">
+              {profile.nameEn}
+            </p>
 
             <SpecSheet />
 

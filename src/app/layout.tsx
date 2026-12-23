@@ -36,13 +36,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${profile.nameEn} — ポートフォリオ`,
-    template: `%s | ${profile.nameEn}`,
+    default: `${profile.nameJa}のポートフォリオ`,
+    template: `%s | ${profile.nameJa}`,
   },
   description: profile.intro,
   openGraph: {
-    title: `${profile.nameEn} — ポートフォリオ`,
-    description: profile.tagline,
+    title: `${profile.nameJa}のポートフォリオ`,
+    description: profile.intro,
     type: "website",
     locale: "ja_JP",
   },

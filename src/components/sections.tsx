@@ -16,13 +16,13 @@ import {
 import { ProjectRowBody, TechChip } from "@/components/parts";
 
 /* ------------------------------------------------------------------ About
-   学歴・資格。作品・研究・技術を見終えた人が最後に確かめる場所なので、
-   ページの末尾に置く。所属や修了予定はヒーローの仕様表と年表で出しているので、
+   学歴・資格・使える技術。ヒーローの続きとして作品の前に置く（自己紹介の一部なので
+   章番号は持たない）。所属や修了予定はヒーローの仕様表と年表で出しているので、
    ここには見出し・リード文を置かない。
    ------------------------------------------------------------------ */
 export function AboutDetails() {
   return (
-    <Container className="border-t border-border py-14 sm:py-20">
+    <Container className="border-t border-border py-10 sm:py-14">
       <div className="divide-y divide-border">
         {/* 学歴（縦線＋● の年表。古い順に上から並べる） */}
         <div
@@ -76,6 +76,36 @@ export function AboutDetails() {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* 使える技術（分類ごとにチップを並べる） */}
+        <div
+          data-reveal
+          className={`grid gap-3 py-6 ${RAIL_GRID} md:py-7`}
+        >
+          <p className="text-micro font-medium text-faint md:pt-1">
+            使える技術
+          </p>
+          <div className="space-y-5">
+            {/* 狭い画面ではチップをやめて 1 分類 1 段落の文字にする。チップのままだと
+                390px で約 930px（2 画面ぶん）を取り、作品の一覧が遠くなる */}
+            {profile.skills.map((group) => (
+              <div key={group.category}>
+                <p className="text-micro text-faint">{group.category}</p>
+                <p className="mt-1 text-small text-muted md:hidden">
+                  {group.items.join("、")}
+                </p>
+                <div className="mt-1.5 hidden flex-wrap gap-1.5 md:flex">
+                  {group.items.map((item) => (
+                    <TechChip key={item} label={item} />
+                  ))}
+                </div>
+              </div>
+            ))}
+            <p className="text-micro text-faint">
+              作品・研究で実際に使ったものだけを挙げています。
+            </p>
+          </div>
         </div>
       </div>
     </Container>
@@ -171,39 +201,6 @@ export function InternshipSection() {
             badge="チーム開発"
             cta="担当した内容を見る"
           />
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-/* ----------------------------------------------------------------- Skills */
-export function SkillsSection() {
-  return (
-    <Section
-      id="skills"
-      index="04"
-      title="使える技術"
-      lead="実際に作品・研究で使ったものだけを挙げています。"
-    >
-      <div className="divide-y divide-border">
-        {profile.skills.map((group) => (
-          <div
-            key={group.category}
-            data-reveal
-            className={`grid gap-3 py-5 ${RAIL_GRID} md:py-6`}
-          >
-            {/* 分類名は幅が要るので左段には入れず、チップの上に置く */}
-            <div className="hidden md:block" aria-hidden />
-            <div className="flex flex-wrap gap-1.5">
-              <p className="w-full text-micro font-medium text-faint">
-                {group.category}
-              </p>
-              {group.items.map((item) => (
-                <TechChip key={item} label={item} />
-              ))}
-            </div>
-          </div>
         ))}
       </div>
     </Section>

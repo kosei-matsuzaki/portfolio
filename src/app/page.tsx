@@ -4,22 +4,20 @@ import {
   AboutDetails,
   InternshipSection,
   ResearchSection,
-  SkillsSection,
 } from "@/components/sections";
 
 export default function Home() {
   return (
     <>
-      {/* 2 分しか見ない人に先に届けるのは作品。学歴・資格は読み終えた人が見る場所へ回す */}
+      {/* 自己紹介（氏名・所属・学歴・資格・技術）を先に置き、そのあと作品・研究・インターン */}
       <section id="about" className="scroll-mt-20">
         <Hero />
+        <AboutDetails />
       </section>
 
       <WorksSection />
       <ResearchSection />
       <InternshipSection />
-      <SkillsSection />
-      <AboutDetails />
     </>
   );
 }

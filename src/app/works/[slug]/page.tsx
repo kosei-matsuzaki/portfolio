@@ -180,27 +180,6 @@ function OverviewBlock({ project, no }: { project: Project; no: string }) {
   );
 }
 
-/** 画面: スクリーンショットの並び。説明は本文に書き、図版には付けない */
-function ShotsBlock({ project, no }: { project: Project; no: string }) {
-  const shots = project.shots ?? [];
-  const portrait = isPortrait(shots[0].src);
-  return (
-    <SectionShell no={no} heading="画面">
-      <div
-        className={
-          portrait
-            ? "mt-5 grid grid-cols-2 gap-4 sm:mt-6 sm:grid-cols-4 sm:gap-5"
-            : "mt-5 grid gap-6 sm:mt-6 sm:grid-cols-2"
-        }
-      >
-        {shots.map((s) => (
-          <Shot key={s.src} {...s} />
-        ))}
-      </div>
-    </SectionShell>
-  );
-}
-
 /** 生成 AI の活用。どの作品でも最後の節に置く */
 function AiBlock({ items, no }: { items: string[]; no: string }) {
   return (
@@ -228,7 +207,7 @@ function AiBlock({ items, no }: { items: string[]; no: string }) {
 
 /**
  * 節の並びは全作品で同じ（docs/design.md「余白・最大幅・レスポンシブ」）:
- * 概要 → 開発体制 → 構成 → 作品ごとの節 → 画面 → 生成 AI。無いものは飛ばして番号を詰める
+ * 概要 → 開発体制 → 構成 → 作品ごとの節 → 生成 AI。無いものは飛ばして番号を詰める
  */
 function sectionsOf(project: Project): ((no: string) => ReactNode)[] {
   const blocks: ((no: string) => ReactNode)[] = [
@@ -240,9 +219,6 @@ function sectionsOf(project: Project): ((no: string) => ReactNode)[] {
   }
   for (const s of project.sections) {
     blocks.push((no) => <SectionBlock key={s.heading} section={s} no={no} />);
-  }
-  if (project.shots?.length) {
-    blocks.push((no) => <ShotsBlock key="shots" project={project} no={no} />);
   }
   if (project.aiUsage?.length) {
     const items = project.aiUsage;
@@ -283,6 +259,21 @@ function SectionBlock({
           <source src={asset(section.video.src)} type="video/mp4" />
         </video>
       )}
+
+      {/* スクリーンショット: 本文が説明している画面を、本文（と解説動画）の後に並べる */}
+      {section.shots?.length ? (
+        <div
+          className={
+            isPortrait(section.shots[0].src)
+              ? "mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5"
+              : "mt-6 grid gap-6 sm:grid-cols-2"
+          }
+        >
+          {section.shots.map((s) => (
+            <Shot key={s.src} {...s} />
+          ))}
+        </div>
+      ) : null}
 
       {/* 図版つきの箇条書き: 図と説明を左右交互に並べる */}
       {section.bullets && hasMedia && (

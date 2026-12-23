@@ -32,9 +32,9 @@ export function collectImages(project) {
   push(project.media?.poster);
   push(project.cover?.src);
   for (const d of project.diagrams ?? []) push(d.src);
-  for (const s of project.shots ?? []) push(s.src);
   for (const sec of project.sections ?? []) {
     push(sec.figure?.src);
+    for (const s of sec.shots ?? []) push(s.src);
     for (const b of sec.bullets ?? []) push(b.media?.poster);
   }
   return out;
@@ -166,7 +166,7 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
   L.push(`| 使用技術 | ${esc(project.stack.join(" / "))} |`);
   L.push("");
 
-  /* --- 節（サイトと同じ順: 概要 → 開発体制 → 構成 → 本文 → 画面 → 生成 AI） --- */
+  /* --- 節（サイトと同じ順: 概要 → 開発体制 → 構成 → 本文 → 生成 AI） --- */
   L.push("## 概要");
   L.push("");
   L.push(project.summary);
@@ -228,6 +228,10 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
         L.push("");
       }
     }
+    for (const s of sec.shots ?? []) {
+      L.push(image(s.alt, href(s.src)));
+      L.push("");
+    }
     for (const b of sec.bullets ?? []) {
       if (b.title) {
         L.push(`### ${b.title}`);
@@ -255,15 +259,6 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
     }
     if (sec.figure) {
       L.push(image(sec.figure.alt, href(sec.figure.src)));
-      L.push("");
-    }
-  }
-
-  if (project.shots?.length) {
-    L.push("## 画面");
-    L.push("");
-    for (const s of project.shots) {
-      L.push(image(s.alt, href(s.src)));
       L.push("");
     }
   }

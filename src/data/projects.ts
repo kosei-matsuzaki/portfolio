@@ -65,6 +65,8 @@ export type Section = {
   figure?: { src: string; alt: string; light?: boolean };
   /** 操作つきで再生する解説動画（音声つき・長尺）。ループ再生の図版は bullets の media */
   video?: { src: string; poster: string; alt: string };
+  /** 本文のあとに並べるスクリーンショット。画面だけの節は作らず、その画面を説明する節に置く */
+  shots?: Shot[];
 };
 
 /**
@@ -141,7 +143,6 @@ export type Project = {
   /** 主図版。指定すると一覧カバーと詳細ページ冒頭がこれになる（cover より優先） */
   media?: Media;
   cover?: Shot;
-  shots?: Shot[];
   sections: Section[];
   aiUsage?: string[];
 };
@@ -209,25 +210,10 @@ export const projects: Project[] = [
         kind: "repo",
       },
     ],
-    note: "「画面」の 2 枚目の収支台帳は、使用中のモデルの推奨を 12 ヶ月ぶん（15,387 点）実払戻で確定させた記録で、実際に購入したものではありません。",
     cover: {
       src: "/images/keiba-ai/race-detail.png",
       alt: "レース詳細画面",
     },
-    shots: [
-      {
-        src: "/images/keiba-ai/race-list.png",
-        alt: "レース一覧画面（カレンダー）",
-      },
-      {
-        src: "/images/keiba-ai/ledger.png",
-        alt: "収支台帳画面",
-      },
-      {
-        src: "/images/keiba-ai/models.png",
-        alt: "モデル管理画面",
-      },
-    ],
     sections: [
       {
         heading: "レースを集合として扱うモデル",
@@ -302,6 +288,21 @@ export const projects: Project[] = [
           "この道具でいちばん多い操作は買い目を決めることではなく、測った値を読むこと（回収率・的中率・95% 区間・in-sample か OOS か）です。そこで地・罫線・文字は無彩色で組み、強い色は枠色 8 色と損益にだけ持たせ、アクセント 1 色は〈測れているか〉だけを指すと決めました。馬が並ぶ画面には枠色が常に 8 色出るので、地や罫線にも色を付けると、データの色と目立ち方がぶつかります。要素を箱で囲まずに罫線で区切り、数値は等幅＋tabular-nums で桁を揃えています。「今週末のレース」「過去レース」「データ取込」はどれも日付を選ぶ操作なので、カレンダー 1 画面に統合しました。",
           "この規定は `/style` の 1 画面に集約しています。そこに並ぶ数字は実際に描いた要素を `getComputedStyle` で測った値なので、文書と食い違えば実装が変わったとその場で分かります。",
           "新馬戦のように出走馬全員が初出走のレースでは、履歴系の特徴が丸ごと欠けます。出走馬の過去走ゼロ率でレース単位の情報量を測り、レース詳細に「判断材料が少ない」と明示しました。除外しても回収率は動きませんが、買う前に分かること自体に意味があると考えています。",
+          "下に並べた画面のうち、収支台帳は使用中のモデルの推奨を 12 ヶ月ぶん（15,387 点）実払戻で確定させた記録で、実際に購入したものではありません。",
+        ],
+        shots: [
+          {
+            src: "/images/keiba-ai/race-list.png",
+            alt: "レース一覧画面（カレンダー）",
+          },
+          {
+            src: "/images/keiba-ai/ledger.png",
+            alt: "収支台帳画面",
+          },
+          {
+            src: "/images/keiba-ai/models.png",
+            alt: "モデル管理画面",
+          },
         ],
       },
       {

@@ -83,8 +83,8 @@ export type Team = {
 };
 
 /**
- * 構成図。public/images/<slug>/ の SVG を手で描き、ページには文字ごと埋め込む。
- * 描き方は docs/design.md「構成図」。
+ * 構成図。SVG は scripts/diagrams/specs.json から npm run diagrams で描き（手で直さない）、
+ * ページには文字ごと埋め込む。描き方は docs/design.md「構成図」。
  */
 export type Diagram = {
   /** /images/<slug>/*.svg */
@@ -97,11 +97,23 @@ export type Diagram = {
 };
 
 /**
- * 構成図の読み方。全作品で同じなので図ごとに凡例を描かず、構成の節の末尾に 1 つだけ置く。
- * README にも同じ文言で出る（scripts/lib/emit-doc.mjs）
+ * 構成図の段の色。値は globals.css の --color-kind-*、図の生成は scripts/draw-diagrams.mjs。
+ * サイトでは色見本つきの凡例に、README では DIAGRAM_LEGEND の文に出る
  */
-export const DIAGRAM_LEGEND =
-  "実線の箱は自作、破線の箱は OS・外部のサービスやライブラリ。色の線が付いた箱がその作品の中心。矢印はデータか呼び出しの向き。";
+export const DIAGRAM_KINDS = [
+  { kind: "ui", color: "青", label: "画面・操作" },
+  { kind: "app", color: "紫", label: "処理" },
+  { kind: "data", color: "緑", label: "保存・データ" },
+  { kind: "dev", color: "橙", label: "開発・生成・検証" },
+  { kind: "ext", color: "灰", label: "外部" },
+] as const;
+
+/** 色のほかの読み方。全作品で同じなので図ごとに描かず、構成の節の末尾に 1 つだけ置く */
+export const DIAGRAM_NOTE =
+  "実線の箱は自作、破線の箱は OS・外部のサービスやライブラリ。作品の色の枠が付いた箱がその作品の中心。矢印はデータか呼び出しの向き。";
+
+/** README 用の凡例（scripts/lib/emit-doc.mjs）。色見本を出せないので、色を言葉で書く */
+export const DIAGRAM_LEGEND = `段の色は部品の種類（${DIAGRAM_KINDS.map((k) => `${k.color}: ${k.label}`).join("、")}）。${DIAGRAM_NOTE}`;
 
 export type Project = {
   slug: string;

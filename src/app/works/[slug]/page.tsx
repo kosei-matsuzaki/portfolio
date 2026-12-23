@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { notFound } from "next/navigation";
 import {
-  DIAGRAM_LEGEND,
+  DIAGRAM_KINDS,
+  DIAGRAM_NOTE,
   getProject,
   linkMeta,
   projects,
@@ -111,6 +112,15 @@ function TeamBlock({ project, no }: { project: Project; no: string }) {
   );
 }
 
+/** 凡例の色見本。Tailwind は書かれたクラス名しか出力しないので、組み立てずに全部書く */
+const SWATCH: Record<(typeof DIAGRAM_KINDS)[number]["kind"], string> = {
+  ui: "border-kind-ui bg-kind-ui/25",
+  app: "border-kind-app bg-kind-app/25",
+  data: "border-kind-data bg-kind-data/25",
+  dev: "border-kind-dev bg-kind-dev/25",
+  ext: "border-kind-ext bg-kind-ext/25",
+};
+
 /** 構成図。広い画面では 2 枚を横に並べる（1 枚は幅 360 で描いてあり、拡大すると字が大きすぎる） */
 function DiagramsBlock({ project, no }: { project: Project; no: string }) {
   const diagrams = project.diagrams ?? [];
@@ -124,7 +134,17 @@ function DiagramsBlock({ project, no }: { project: Project; no: string }) {
         ))}
       </div>
       {/* 読み方は図のあと。先に置くと、要点より先に凡例を読ませることになる */}
-      <p className="mt-6 text-micro text-faint sm:text-small">{DIAGRAM_LEGEND}</p>
+      <div className="mt-6 text-micro text-faint sm:text-small">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="段の色">
+          {DIAGRAM_KINDS.map((k) => (
+            <li key={k.kind} className="flex items-center gap-1.5">
+              <span aria-hidden className={`inline-block size-2.5 border ${SWATCH[k.kind]}`} />
+              {k.label}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2">{DIAGRAM_NOTE}</p>
+      </div>
     </SectionShell>
   );
 }

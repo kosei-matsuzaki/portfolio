@@ -16,12 +16,13 @@
  * 生成するもの:
  *   <repo>/README.md の <!-- portfolio:begin --> 〜 <!-- portfolio:end --> の内側
  *     （マーカーの外は手書き。ライセンス・クレジットなど repo 固有の記述はそこに残す）
- *   <repo>/docs/portfolio/     ブロックが参照する画像（参照が消えたファイルは削除する）
+ *   <repo>/docs/portfolio/     ブロックが参照する画像（参照が消えたファイルは削除する。
+ *                              ただし sources.mjs の copy の元＝元リポジトリが持つ画像は消さない）
  *
  * 生成物がずれていないかは `npm run check` が見る。
  */
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, readdirSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { sources } from "./sources.mjs";
 import { ROOT, WORKSPACE, c } from "./lib/assets.mjs";
 import { loadProjects } from "./lib/projects.mjs";
@@ -78,14 +79,11 @@ for (const src of sources) {
   // ここでは何も書かない。書き出しが 1 枚も無ければディレクトリごと作らない。
   const imgDir = join(repoDir, src.emit.images);
   const wanted = imagesToCopy(project, src);
-  if (!wanted.length) {
-    if (existsSync(imgDir)) {
-      rmSync(imgDir, { recursive: true, force: true });
-      console.log(`  ${c.yellow("×")} ${src.emit.images}（参照が無くなったので削除）`);
-    }
-    continue;
-  }
-  mkdirSync(imgDir, { recursive: true });
+  // copy の元は元リポジトリが自分で撮って持っている画像（ツミアゲ・タビシオリは
+  // docs/portfolio そのものが copy の元）。サイトで使っていなくても消さない
+  const owned = (src.copy ?? []).map((d) => resolve(repoDir, d.from)); // resolve は末尾の区切りを落とす
+  const isOwned = (p) => owned.some((o) => resolve(p) === o || resolve(p).startsWith(o + sep));
+  if (wanted.length) mkdirSync(imgDir, { recursive: true });
   const keep = new Set();
   for (const sitePath of wanted) {
     const from = join(ROOT, "public", sitePath.replace(/^\//, ""));
@@ -96,16 +94,25 @@ for (const src of sources) {
     const name = basename(sitePath);
     keep.add(name);
     const to = join(imgDir, name);
+    if (isOwned(to)) {
+      problems.push(`${src.title}: ${src.emit.images}/${name} は元リポジトリの写真なので上書きしません（サイト側で名前を変えてください）`);
+      continue;
+    }
     const changed =
       !existsSync(to) || !readFileSync(from).equals(readFileSync(to));
     copyFileSync(from, to);
     if (changed) console.log(`  ${c.green("↻")} ${src.emit.images}/${name}`);
   }
   // 参照が消えた画像は残さない（旧構成のスクショが残り続けるのを防ぐ）
+  if (!existsSync(imgDir) || isOwned(imgDir)) continue;
   for (const name of readdirSync(imgDir)) {
-    if (keep.has(name)) continue;
+    if (keep.has(name) || isOwned(join(imgDir, name))) continue;
     rmSync(join(imgDir, name), { recursive: true, force: true });
     console.log(`  ${c.yellow("×")} ${src.emit.images}/${name}（参照が無くなったので削除）`);
+  }
+  if (!readdirSync(imgDir).length) {
+    rmSync(imgDir, { recursive: true, force: true });
+    console.log(`  ${c.yellow("×")} ${src.emit.images}（参照が無くなったので削除）`);
   }
 }
 

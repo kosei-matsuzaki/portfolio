@@ -160,7 +160,7 @@ export function InternshipSection() {
       id="internship"
       index="03"
       title="インターンシップ"
-      lead="個人開発と違い、同じコードベースを他の人と触った記録です。"
+      lead="個人開発と違い、同じコードベースを他の人と一緒に開発した記録です。"
     >
       <div>
         {internships.map((p, i) => (

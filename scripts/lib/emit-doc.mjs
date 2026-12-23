@@ -264,7 +264,7 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
   }
 
   if (project.aiUsage?.length) {
-    L.push("## 生成 AI の活用について");
+    L.push("## 生成 AI の活用");
     L.push("");
     for (const a of project.aiUsage) L.push(`- ${a}`);
     L.push("");

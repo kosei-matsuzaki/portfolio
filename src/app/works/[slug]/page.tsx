@@ -183,10 +183,9 @@ function OverviewBlock({ project, no }: { project: Project; no: string }) {
 /** 生成 AI の活用。どの作品でも最後の節に置く */
 function AiBlock({ items, no }: { items: string[]; no: string }) {
   return (
-    <SectionShell no={no} heading="生成 AI の活用について">
+    <SectionShell no={no} heading="生成 AI の活用">
       <p className="mt-4 text-body text-muted sm:mt-5 sm:text-body-sm">
-        AI コーディングエージェント（Claude
-        Code）を併用して開発しました。利用範囲と運用の決まりは次のとおりです。
+        {"AI コーディングエージェントの Claude Code を併用して開発しました。利用範囲と運用方針は次のとおりです。"}
       </p>
       <ul className="mt-5 space-y-2.5">
         {items.map((a) => (

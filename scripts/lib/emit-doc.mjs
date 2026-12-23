@@ -12,6 +12,7 @@
  * 載せないもの:
  *   - 動かし方・依存・ライセンス … docs/ と README 手書き部の担当。二重に書かない
  *   - 動画 … mp4 は portfolio-site にしか無いので、公開ページへのリンクで代える
+ *   - 図版のキャプション … サイトと同じく付けない。伝えたいことは本文にある
  */
 import { basename, join, posix, relative } from "node:path";
 import { ROOT, WORKSPACE, expand } from "./assets.mjs";
@@ -103,11 +104,7 @@ export function imagesToCopy(project, src) {
 
 const esc = (s) => String(s).replace(/\|/g, "\\|");
 
-function figure(media, href) {
-  const lines = [`![${media.alt}](${href})`];
-  if (media.caption) lines.push("", `*${media.caption}*`);
-  return lines;
-}
+const image = (alt, href) => `![${alt}](${href})`;
 
 /**
  * 作品説明ブロック（マーカー込み）を組み立てる。
@@ -116,7 +113,7 @@ function figure(media, href) {
  * @param src     sources.mjs の 1 要素（emit / copy を見る）
  * @param wording サイトと共通の文言（projects.mjs の loadWording()）
  */
-export function renderBlock(project, src, { legend, teamLead }) {
+export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
   const href = makeHref(src);
   const original = makeOriginalHref(src);
   const docsIndex =
@@ -140,9 +137,10 @@ export function renderBlock(project, src, { legend, teamLead }) {
   const demoLink = (project.links ?? []).find((l) => l.kind === "demo");
   // 公開ページに動画があるかどうかで案内の文言を変える（静止画だけの作品に「動画つき」と書かない）
   const hasVideo = Boolean(
-    project.video ||
-      project.media?.video ||
-      (project.sections ?? []).some((sec) => (sec.bullets ?? []).some((b) => b.media?.video)),
+    project.media?.video ||
+      (project.sections ?? []).some(
+        (sec) => sec.video || (sec.bullets ?? []).some((b) => b.media?.video),
+      ),
   );
   const worksLabel = hasVideo ? "作品ページ（動画つき）" : "作品ページ";
   const nav = [];
@@ -152,97 +150,36 @@ export function renderBlock(project, src, { legend, teamLead }) {
   L.push(nav.join(" ・ "));
   L.push("");
 
-  /* --- 諸元表 ------------------------------------------------------------ */
+  /* --- 主図版と諸元表（サイトの詳細ページで節の前に置くものと同じ） ------- */
+  const main = project.media
+    ? { src: project.media.poster, alt: project.media.alt }
+    : project.cover;
+  if (main) {
+    L.push(image(main.alt, href(main.src)));
+    L.push("");
+  }
+
   L.push("| 項目 | 内容 |");
   L.push("| --- | --- |");
   L.push(`| 期間 | ${esc(project.period)} |`);
-  // 書き方は projects.ts の teamLabel() と同じ（サイトのカード・仕様表とそろえる）
-  L.push(`| 体制 | ${esc(`${project.team.label}（${project.team.size} 人）`)} |`);
+  L.push(`| 体制 | ${esc(teamLabel(project.team))} |`);
   L.push(`| 使用技術 | ${esc(project.stack.join(" / "))} |`);
   L.push("");
 
+  /* --- 節（サイトと同じ順: 概要 → 開発体制 → 構成 → 本文 → 画面 → 生成 AI） --- */
+  L.push("## 概要");
+  L.push("");
+  L.push(project.summary);
+  L.push("");
+  if (project.highlights?.length) {
+    for (const h of project.highlights) L.push(`- ${h}`);
+    L.push("");
+  }
   if (project.note) {
     L.push(`> **注記** — ${project.note}`);
     L.push("");
   }
 
-  /* --- 概要と主図版 ------------------------------------------------------ */
-  L.push(project.summary);
-  L.push("");
-
-  const cover = project.media ?? project.cover;
-  if (cover) {
-    const media = project.media ?? {
-      poster: project.cover.src,
-      alt: project.cover.alt,
-      caption: project.cover.caption,
-    };
-    L.push(...figure(media, href(media.poster)));
-    L.push("");
-  }
-
-  /* --- 解説動画 ---------------------------------------------------------- */
-  // mp4 の実体が元リポジトリにある作品（keiba-ai の manim 動画）だけ、ポスターから直接リンクする。
-  // 実体が portfolio-site にしか無い録画は、公開ページへのリンクで代える。
-  if (project.video) {
-    const mp4 = original(project.video.src);
-    const poster = original(project.video.poster);
-    if (mp4 && poster) {
-      L.push(`[![${project.video.caption}](${poster})](${mp4})`);
-      L.push("");
-      L.push(`*${project.video.caption}（サムネイルをクリックで再生・ダウンロード）*`);
-      L.push("");
-    }
-  }
-
-  if (project.highlights?.length) {
-    L.push("**見どころ**");
-    L.push("");
-    for (const h of project.highlights) L.push(`- ${h}`);
-    L.push("");
-  }
-
-  /* --- 本文 -------------------------------------------------------------- */
-  for (const sec of project.sections ?? []) {
-    L.push(`## ${sec.heading}`);
-    L.push("");
-    for (const p of sec.body ?? []) {
-      L.push(p);
-      L.push("");
-    }
-    for (const b of sec.bullets ?? []) {
-      if (b.title) {
-        L.push(`### ${b.title}`);
-        L.push("");
-      }
-      L.push(b.text);
-      L.push("");
-      if (b.media) {
-        L.push(...figure(b.media, href(b.media.poster)));
-        L.push("");
-      }
-    }
-    if (sec.table) {
-      L.push(`| ${sec.table.headers.map(esc).join(" | ")} |`);
-      L.push(`| ${sec.table.headers.map(() => "---").join(" | ")} |`);
-      for (const row of sec.table.rows) {
-        L.push(`| ${row.map(esc).join(" | ")} |`);
-      }
-      L.push("");
-      if (sec.table.caption) {
-        L.push(`*${sec.table.caption}*`);
-        L.push("");
-      }
-    }
-    if (sec.figure) {
-      L.push(
-        ...figure({ alt: sec.figure.alt, caption: sec.figure.caption }, href(sec.figure.src)),
-      );
-      L.push("");
-    }
-  }
-
-  /* --- 体制と構成（サイトの詳細ページと同じ順） --------------------------- */
   const { team } = project;
   L.push(`## ${project.kind === "research" ? "研究体制" : "開発体制"}`);
   L.push("");
@@ -267,24 +204,70 @@ export function renderBlock(project, src, { legend, teamLead }) {
         L.push(d.caption);
         L.push("");
       }
-      L.push(`![${d.alt}](${href(d.src)})`);
+      L.push(image(d.alt, href(d.src)));
       L.push("");
     }
     L.push(`*${legend}*`);
     L.push("");
   }
 
-  /* --- 図版のみの作品（shots）------------------------------------------- */
-  if (project.shots?.length) {
-    L.push("## 画面");
+  for (const sec of project.sections ?? []) {
+    L.push(`## ${sec.heading}`);
     L.push("");
-    for (const s of project.shots) {
-      L.push(...figure({ alt: s.alt, caption: s.caption }, href(s.src)));
+    for (const p of sec.body ?? []) {
+      L.push(p);
+      L.push("");
+    }
+    // 解説動画は mp4 の実体が元リポジトリにあるとき（keiba-ai の manim 動画）だけ、
+    // ポスターから直接リンクする。実体が portfolio-site にしか無いものは作品ページに任せる
+    if (sec.video) {
+      const mp4 = original(sec.video.src);
+      const poster = original(sec.video.poster);
+      if (mp4 && poster) {
+        L.push(`[${image(sec.video.alt, poster)}](${mp4})`);
+        L.push("");
+      }
+    }
+    for (const b of sec.bullets ?? []) {
+      if (b.title) {
+        L.push(`### ${b.title}`);
+        L.push("");
+      }
+      L.push(b.text);
+      L.push("");
+      if (b.media) {
+        L.push(image(b.media.alt, href(b.media.poster)));
+        L.push("");
+      }
+    }
+    if (sec.table) {
+      L.push(`| ${sec.table.headers.map(esc).join(" | ")} |`);
+      L.push(`| ${sec.table.headers.map(() => "---").join(" | ")} |`);
+      for (const row of sec.table.rows) {
+        L.push(`| ${row.map(esc).join(" | ")} |`);
+      }
+      L.push("");
+      // 表の caption は条件（試行数・単位）なので残す。図版のキャプションとは別
+      if (sec.table.caption) {
+        L.push(`*${sec.table.caption}*`);
+        L.push("");
+      }
+    }
+    if (sec.figure) {
+      L.push(image(sec.figure.alt, href(sec.figure.src)));
       L.push("");
     }
   }
 
-  /* --- AI の活用 --------------------------------------------------------- */
+  if (project.shots?.length) {
+    L.push("## 画面");
+    L.push("");
+    for (const s of project.shots) {
+      L.push(image(s.alt, href(s.src)));
+      L.push("");
+    }
+  }
+
   if (project.aiUsage?.length) {
     L.push("## 生成 AI の活用について");
     L.push("");

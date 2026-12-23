@@ -110,37 +110,22 @@ function ExternalMark() {
   );
 }
 
-/** 図版のキャプション。Shot と Figure で体裁を揃える（docs/design.md の図版の項） */
-function Caption({ children }: { children?: string }) {
-  if (!children) return null;
-  return (
-    <figcaption className="mt-3 text-small text-faint sm:text-small-sm">
-      {children}
-    </figcaption>
-  );
-}
-
-/** キャプション付きスクリーンショット（図版番号つき） */
+/** スクリーンショット。キャプションは付けない（docs/design.md「図版に動画を使う」） */
 export function Shot({
   src,
   alt,
-  caption,
-  plate,
   priority = false,
   className = "",
 }: {
   src: string;
   alt: string;
-  caption?: string;
-  /** "FIG. 02" のような図版番号 */
-  plate?: string;
   priority?: boolean;
   className?: string;
 }) {
   const { w, h } = sizeOf(src);
   return (
     <figure className={className}>
-      <div className="relative overflow-hidden border border-border bg-surface-2">
+      <div className="overflow-hidden border border-border bg-surface-2">
         <Image
           src={asset(src)}
           alt={alt}
@@ -150,13 +135,7 @@ export function Shot({
           sizes="(max-width: 768px) 100vw, 1060px"
           className="h-auto w-full"
         />
-        {plate && (
-          <span className="absolute top-0 left-0 border-r border-b border-border bg-bg/85 px-2 py-0.5 text-micro text-faint backdrop-blur-sm">
-            {plate}
-          </span>
-        )}
       </div>
-      <Caption>{caption}</Caption>
     </figure>
   );
 }
@@ -165,12 +144,10 @@ export function Shot({
 export function Figure({
   src,
   alt,
-  caption,
   light = false,
 }: {
   src: string;
   alt: string;
-  caption?: string;
   light?: boolean;
 }) {
   return (
@@ -189,7 +166,6 @@ export function Figure({
           className="mx-auto h-auto w-full max-w-2xl"
         />
       </div>
-      <Caption>{caption}</Caption>
     </figure>
   );
 }

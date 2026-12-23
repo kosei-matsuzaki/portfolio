@@ -40,5 +40,5 @@ export async function loadProjects() {
 /** README の生成で、サイトと同じ文言を出すために使うもの（構成図の読み方・体制の書き出し） */
 export async function loadWording() {
   const m = await loadModule();
-  return { legend: m.DIAGRAM_LEGEND, teamLead: m.teamLead };
+  return { legend: m.DIAGRAM_LEGEND, teamLead: m.teamLead, teamLabel: m.teamLabel };
 }

@@ -12,9 +12,11 @@
 ## 文章・数値を直す
 
 `src/data/projects.ts` を編集するだけです。1 作品が 1 オブジェクトで、
-`summary`（カードの説明）・`team`（開発体制）・`diagrams`（構成図）・`sections`（詳細ページの本文）を持ちます。
+`summary` と `highlights`（詳細ページの §01 概要。`summary` はカードにも出る）・`team`（開発体制）・
+`diagrams`（構成図）・`sections`（構成のあとに続く本文）を持ちます。節の並びは
+[design.md「本文の節の順番」](design.md#余白最大幅レスポンシブ)。
 
-`sections` は次の 4 種類を組み合わせられます。
+`sections` は次の 5 種類を組み合わせられます。
 
 ```ts
 {
@@ -22,11 +24,14 @@
   body: ["段落1", "段落2"],                       // 段落
   bullets: [{ title: "小見出し", text: "説明" }],  // 縦線＋● の箇条書き
   // bullets の各項目に media を付けると、図版と説明を左右交互に並べる形になる
-  bullets: [{ title: "...", text: "...", media: { poster, video, alt, caption } }],
-  table: { headers: [...], rows: [[...]], caption: "..." }, // 比較表（1行目が強調される）
-  figure: { src: "/images/...", alt: "...", caption: "...", light: true }, // 図版
+  bullets: [{ title: "...", text: "...", media: { poster, video, alt } }],
+  table: { headers: [...], rows: [[...]], caption: "..." }, // 比較表（1行目が強調される）。caption は表の条件
+  figure: { src: "/images/...", alt: "...", light: true }, // 図版
+  video: { src: "/video/...", poster: "/images/...", alt: "..." }, // 操作つきの解説動画
 }
 ```
+
+画像・動画にキャプションは付けません（[design.md「図版」](design.md#図版に動画を使う)）。
 
 ## 構成図を直す
 
@@ -156,7 +161,7 @@ emit: { doc: "README.md", images: "docs/portfolio" },
 
 ```markdown
 <!-- portfolio:begin -->
-（ここが生成物。タイトル・諸元表・概要・図版・見どころ・本文・AI 活用）
+（ここが生成物。タイトル・主図版・諸元表のあと、サイトと同じ順に概要・開発体制・構成・本文・画面・AI 活用）
 <!-- portfolio:end -->
 
 ## ライセンス          ← マーカーの外は手書きのまま残る
@@ -191,7 +196,7 @@ GOLD RUSH は `?debug` で有効になる `window.__medal` を使って、すご
 Mac の iOS シミュレータが要るためです。図版は元リポジトリが撮った画面写真
 （`docs/portfolio/`。撮るのは各リポジトリの `tools/make_portfolio_images.py`）を `copy` で
 取り込んでいるので、向こうで撮り直せば `npm run check` が「元の画像が変わっています」と知らせます。
-`npm run assets:sync -- <slug>` と `npm run sizes` で追いつき、キャプションが画面と合っているかを見てください。
+`npm run assets:sync -- <slug>` と `npm run sizes` で追いつき、本文と `alt` が画面と合っているかを見てください。
 `copy` はフォルダごと見ているので、向こうで写真が増えるとそれも取り込みます。本文で使わない写真は
 `sources.mjs` の `except` に足してください（足さないと CI の `npm run check -- --refs` が「使っていない素材」で止まります）。
 ブラウザ製でないアプリを録る手本が要るときは、git の履歴にある `scripts/record-michishirube.py`

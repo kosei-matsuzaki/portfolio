@@ -38,7 +38,11 @@ export const linkMeta: Record<
   store: { short: "App Store", primary: true },
 };
 
-export type Shot = { src: string; alt: string; caption: string };
+/**
+ * 画像・動画にはキャプションを付けない（docs/design.md「図版」）。
+ * 伝えたいことは本文に書き、図版は `alt` だけを持つ
+ */
+export type Shot = { src: string; alt: string };
 
 /** 図版。動画があれば静止画（poster）の上で再生し、無ければ静止画だけを出す */
 export type Media = {
@@ -47,7 +51,6 @@ export type Media = {
   /** ループ再生する無音動画（/video/... ）。省略可 */
   video?: string;
   alt: string;
-  caption?: string;
   /** スマホ画面など縦長の図版。16:10 に収めず、実寸の比率のまま高さで置く */
   portrait?: boolean;
 };
@@ -57,8 +60,11 @@ export type Section = {
   body?: string[];
   /** media を持たせると、図版と説明を交互に並べる形で描画される */
   bullets?: { title?: string; text: string; media?: Media }[];
+  /** caption は表の条件（試行数・単位など）。図版のキャプションとは別で、表の下に出す */
   table?: { headers: string[]; rows: string[][]; caption?: string };
-  figure?: { src: string; alt: string; caption: string; light?: boolean };
+  figure?: { src: string; alt: string; light?: boolean };
+  /** 操作つきで再生する解説動画（音声つき・長尺）。ループ再生の図版は bullets の media */
+  video?: { src: string; poster: string; alt: string };
 };
 
 /**
@@ -91,7 +97,7 @@ export type Diagram = {
 };
 
 /**
- * 構成図の読み方。全作品で同じなので図ごとに凡例を描かず、構成の節の頭に 1 つだけ置く。
+ * 構成図の読み方。全作品で同じなので図ごとに凡例を描かず、構成の節の末尾に 1 つだけ置く。
  * README にも同じ文言で出る（scripts/lib/emit-doc.mjs）
  */
 export const DIAGRAM_LEGEND =
@@ -103,12 +109,12 @@ export type Project = {
   category: Category;
   title: string;
   subtitle: string;
-  /** 一覧カード用の短い説明（2〜3文） */
+  /** 概要の本文（2〜4 文）。詳細ページの §01・一覧カード・meta description に同じ文が出る */
   summary: string;
   period: string;
   team: Team;
   stack: string[];
-  /** カード裏に出す短い見どころ */
+  /** 概要の箇条書き（0〜3 本）。summary と同じことを繰り返さない */
   highlights: string[];
   links: ProjectLink[];
   diagrams?: Diagram[];
@@ -118,13 +124,12 @@ export type Project = {
    * 選び方は docs/design.md「作品の色」。
    */
   accent?: string;
-  /** リポジトリ非公開などの注記 */
+  /** リポジトリ非公開などの注記。概要の末尾に出す */
   note?: string;
   /** 主図版。指定すると一覧カバーと詳細ページ冒頭がこれになる（cover より優先） */
   media?: Media;
   cover?: Shot;
   shots?: Shot[];
-  video?: { src: string; poster: string; caption: string };
   sections: Section[];
   aiUsage?: string[];
 };
@@ -140,7 +145,7 @@ export const projects: Project[] = [
     subtitle:
       "データ収集から確率推定・買い目提案・収支検証までを自作した競馬予想 AI",
     summary:
-      "回収率 100% を超える競馬 AI の作成を目指しているプロジェクトです。netkeiba からのデータ収集、確率推定、買い目提案、収支検証までを自分で作りました。特徴量・損失・モデルの種類でさまざまなアプローチを検証し、現在はレースを可変長の馬集合として扱う Set Transformer で、単勝 0.904・複勝 0.923 の回収率（out-of-sample・25 ヶ月 7,288 レース）を達成しています。",
+      "回収率 100% を超える競馬予想 AI を目指して開発しているプロジェクトです。モデルは予想の精度ではなく回収率で選び、いまのモデルの回収率は 25 ヶ月 7,288 レースの out-of-sample 検証で単勝 0.904・複勝 0.923 です。",
     period: "2026年3月〜",
     team: {
       label: "個人開発",
@@ -181,9 +186,9 @@ export const projects: Project[] = [
       "uv",
     ],
     highlights: [
-      "レースを可変長の馬集合として扱う Set Transformer + 履歴 GRU",
-      "実オッズでの資金成長率を直接最適化する decision-focused loss",
-      "買う馬を決めるモデルと、確からしさを答えるモデルのアンサンブル",
+      "レースを可変長の馬の集合として扱う Set Transformer に、GRU で符号化した各馬の過去走を組み合わせる",
+      "実オッズで賭けたときの資金の成長率を、損失関数で直接最大化する",
+      "買う馬は回収率で学習したモデルが選び、その馬の的中確率は別に学習したモデルで推定する",
     ],
     links: [
       {
@@ -192,66 +197,43 @@ export const projects: Project[] = [
         kind: "repo",
       },
     ],
+    note: "「画面」の 2 枚目の収支台帳は、使用中のモデルの推奨を 12 ヶ月ぶん（15,387 点）実払戻で確定させた記録で、実際に購入したものではありません。",
     cover: {
       src: "/images/keiba-ai/race-detail.png",
       alt: "レース詳細画面",
-      caption:
-        "レース詳細 — 予想の根拠と実績データを 1 つの表に並べ、券種ごとの条件と点数で推奨買目を出す",
-    },
-    video: {
-      src: "/video/keiba-model-explainer.mp4",
-      poster: "/images/keiba-ai/model-explainer-poster.png",
-      caption:
-        "モデルの計算過程を manim で可視化した解説動画（8 幕・2 分 34 秒）。能力ベクトルの作り方 → Set Transformer の self-attention → オッズの合成と全券種の確率 → 学習則",
     },
     shots: [
       {
         src: "/images/keiba-ai/race-list.png",
         alt: "レース一覧画面（カレンダー）",
-        caption:
-          "レース — カレンダーで日を選ぶと、その日の全場の一覧が出る。取り込みも同じ画面から",
       },
       {
         src: "/images/keiba-ai/ledger.png",
         alt: "収支台帳画面",
-        caption:
-          "収支台帳 — 回収率・的中率と、券種・格・月の内訳。図は使用中のモデルの推奨を 12 ヶ月ぶん（15,387 点）実払戻で確定させた記録で、実際に購入したものではない",
       },
       {
         src: "/images/keiba-ai/models.png",
         alt: "モデル管理画面",
-        caption:
-          "モデル — 買う馬を決めるモデルと確からしさを答えるモデルを分けて持ち、それぞれの評価期間と成績を並べる",
       },
     ],
     sections: [
-      {
-        heading: "回収率で評価できる環境",
-        body: [
-          "予想が当たったかどうかと、賭けて増えたかどうかは別物です。機械学習の一般的な指標（精度・AUC）が測るのは前者だけなので、収集から収支検証までを自作し、回収率という 1 つの指標でモデルを選べる環境を用意しました。",
-        ],
-        bullets: [
-          {
-            title: "データ",
-            text: "netkeiba から出馬表・レース結果・全馬券種の実オッズを自動収集し SQLite に蓄積",
-          },
-          {
-            title: "推定",
-            text: "各馬の勝率・複勝率に加え、馬連・三連複など連系馬券の的中確率を解析的に導出",
-          },
-          {
-            title: "意思決定",
-            text: "単勝・複勝は AI の本命（予想 1 位）を、連系は的中確率が下限を超えた買い目を、確信度で決まる点数で提示。購入記録と実オッズで収支を検証する",
-          },
-        ],
-      },
       {
         heading: "レースを集合として扱うモデル",
         body: [
           "出走馬の強さは絶対値ではなく、同じレース内の相対比較で決まります。そこで、レース = 可変長の馬集合を入力とする Set Transformer を採用し、self-attention でレース内の全馬を相互参照させました。各馬の過去走系列は GRU でエンコードして結合しています。",
           "損失は着順の順位学習に加え、実オッズでの log-growth（賭けた場合の資金成長率）を直接最適化します。モデル選択も検証期間の回収率で行うので、選ばれるのは精度の高いモデルではなく、賭けて増えるモデルです。",
+          "計算の過程は、manim で作った解説動画（8 幕・2 分 34 秒）にまとめています。",
         ],
+        video: {
+          src: "/video/keiba-model-explainer.mp4",
+          poster: "/images/keiba-ai/model-explainer-poster.png",
+          alt: "モデルの計算過程の解説動画。能力ベクトルの作り方、Set Transformer の self-attention、オッズの合成と全券種の確率、学習則の順に進む",
+        },
         bullets: [
+          {
+            title: "全券種の確率",
+            text: "各馬の勝率・複勝率から、馬連・三連複など連系馬券の的中確率を解析的に導出する。連系は、的中確率が下限を超えた買い目だけを出す",
+          },
           {
             title: "確率は別のモデルに答えさせる",
             text: "回収率を直接最適化する損失は順序を最適化するだけで、スコアの大きさに確率としての意味を持たせるようには学習されない（本命の予測確率と実際の勝敗の相関は 0.073・市場は 0.354）。買う馬は回収率で学習したモデルが選び、その馬をどれくらい信じるかは proper scoring rule（Plackett-Luce）で学習した別モデルが答える、と役割を分けた",
@@ -341,7 +323,7 @@ export const projects: Project[] = [
     title: "TENSILE",
     subtitle: "ワイヤーで近未来の街を飛び回りながら撃つ、Unity 製の一人称アクション・シューター",
     summary:
-      "速く飛ぶほど強くなる、手触りの良いワイヤーアクションを目指して開発中のゲームです。振り子のように飛ぶワイヤーの物理、直径約 500m の街の生成、敵の AI、効果音と BGM の合成まで、手で置いた素材はフォント 2 つだけで、ほかはすべてコードで作っています。13 のミッション・アリーナ・フリープレイの 3 モードとアビリティツリーまでが遊べる状態で、Windows 版として仕上げている段階です。",
+      "ダメージが速さの倍率で上がるので、止まって撃つより飛び続けたほうが強くなるゲームです。舞台は直径約 500m の近未来の街です。街・モデル・テクスチャ・効果音・BGM はコードで生成し、手で置いた素材はフォント 2 つだけです。13 のミッション・アリーナ・フリープレイの 3 モードとアビリティツリーまでが遊べる状態で、Windows 版として仕上げています。",
     period: "2026年12月〜",
     team: {
       label: "個人開発",
@@ -379,9 +361,8 @@ export const projects: Project[] = [
       "Unity Test Framework",
     ],
     highlights: [
-      "伸びないワイヤーを物理エンジンに任せず、速度の射影と位置の補正の 2 つの純関数で解く",
-      "街・モデル・テクスチャ・効果音・BGM までコードで生成し、手で置いた素材はフォント 2 つだけ",
-      "ゲームの規則を Unity から切り離した C# に置き、1,248 件の自動テストで守る",
+      "伸びないワイヤーは物理エンジンに任せず、速度の射影と位置の補正の 2 つの純関数で解く",
+      "ゲームの規則は Unity に依存しない C# に置き、1,248 件の自動テストで確かめる",
     ],
     links: [],
     note: "開発中の作品です。動画は 2026 年 12 月 14 日に実機で遊んだ録画から切り出しています。",
@@ -389,8 +370,6 @@ export const projects: Project[] = [
       poster: "/images/tensile/hero-poster.webp",
       video: "/video/tensile/hero.mp4",
       alt: "ワイヤーで街を飛び回り、ノードのバリアを割って壊す実プレイ",
-      caption:
-        "実プレイの録画（無音・ループ）。画面下の中央が速さ（m/s）と倍率で、速く飛ぶほどダメージが上がる",
     },
     sections: [
       {
@@ -406,7 +385,6 @@ export const projects: Project[] = [
               poster: "/images/tensile/swing-poster.webp",
               video: "/video/tensile/swing.mp4",
               alt: "ワイヤーで振り子のように街を飛ぶ一人称の画面",
-              caption: "アリーナの街を飛ぶ。速さの倍率が x4.0 まで上がる",
             },
           },
           {
@@ -416,17 +394,15 @@ export const projects: Project[] = [
               poster: "/images/tensile/combat-poster.webp",
               video: "/video/tensile/combat.mp4",
               alt: "ウィーバーを落としてバリアを割り、ノードを壊す画面",
-              caption: "ミッション 03「運河のウィーバー」。バリアが割れたノードを撃ち抜くと NODE DOWN",
             },
           },
           {
             title: "ミッションと成長",
-            text: "5 章 13 のミッションは、それぞれ街の範囲・敵・決まりが違う。出撃のたびに配られるスクラップを 97 マスのアビリティツリーに振り分け、クレジットで銃を強化する",
+            text: "5 章 13 のミッションは、それぞれ街の範囲・敵・決まりが違う。出撃前に銃 2 丁とパーク 2 つを選び、配られるスクラップを 7 つの扇に分かれた 97 マスのアビリティツリーに振り分け、クレジットで銃を強化する",
             media: {
               poster: "/images/tensile/build-poster.webp",
               video: "/video/tensile/build.mp4",
               alt: "ミッション一覧から出撃準備、アビリティツリーまでの画面",
-              caption: "ミッション一覧 → 出撃準備（銃 2 丁・パーク 2 つ）→ 7 つの扇のアビリティツリー",
             },
           },
         ],
@@ -475,7 +451,7 @@ export const projects: Project[] = [
     title: "Fluid Lab",
     subtitle: "インク・水 2D・水 3D・惑星の 4 モードを WebGL2 で書いた流体シミュレーション",
     summary:
-      "2D Stable Fluids・FLIP/PIC 法の水槽（2D / 3D）・球面浅水方程式による全球の海という、性質の違う 4 つの流体ソルバを実装し、1 画面で切り替えられるようにしました。外部ライブラリは使わず、GLSL を文字列で書いて WebGL2 に載せています。配るのは単一の HTML ファイル 1 つです。",
+      "性質の違う 4 つの流体シミュレーションを、ブラウザの 1 画面で切り替えて動かせる作品です。インクは 2D の Stable Fluids、水槽は FLIP/PIC 法の 2D と 3D、惑星の海は球面浅水方程式で解きます。外部ライブラリは使わずに GLSL を WebGL2 で動かし、配るのは HTML ファイル 1 つです。",
     period: "2026年8月",
     team: {
       label: "個人開発",
@@ -514,9 +490,9 @@ export const projects: Project[] = [
       "GitHub Pages",
     ],
     highlights: [
-      "格子法（Stable Fluids）と粒子・格子ハイブリッド（FLIP/PIC）の両方を、2D・3D それぞれで実装",
-      "水面はメッシュを作らず、深度 → 分離ブラー → 厚み → 屈折・Beer–Lambert の順にスクリーンスペースで合成",
-      "GLSL は `node --check` では検証できないため、シェーダを触るたびに、ヘッドレス Chromium で全モードを走らせて確かめる手順にした",
+      "水面はメッシュを作らず、深度 → 分離ブラー → 厚み → 屈折・Beer–Lambert の順にスクリーンスペースで合成する",
+      "惑星の地形は毎回手続き生成し、雨は川になって流れ下る。月と太陽の潮汐・コリオリ力・季節つき",
+      "GLSL は `node --check` では検証できないので、シェーダを書き換えるたびにヘッドレス Chromium で全モードを動かして確かめる",
     ],
     links: [
       {
@@ -535,8 +511,6 @@ export const projects: Project[] = [
       poster: "/images/fluid-lab/hero-poster.webp",
       video: "/video/fluid-lab/hero.mp4",
       alt: "インク・水2D・水3D・地球の4モードを順に映した実動作",
-      caption:
-        "4 つのモードの実動作（無音・ループ）。すべてブラウザ上でリアルタイムに解いている",
     },
     sections: [
       {
@@ -552,7 +526,6 @@ export const projects: Project[] = [
               poster: "/images/fluid-lab/ink-poster.webp",
               video: "/video/fluid-lab/ink.mp4",
               alt: "インクモード: 発光インクが渦を巻いて混ざり合う様子",
-              caption: "ドラッグ 2 回ぶんのインクが、渦を生みながら混ざっていく",
             },
           },
           {
@@ -562,7 +535,6 @@ export const projects: Project[] = [
               poster: "/images/fluid-lab/water2d-poster.webp",
               video: "/video/fluid-lab/water2d.mp4",
               alt: "水2Dモード: 崩れた水が壁を駆け上がり飛沫を飛ばす様子",
-              caption: "ダムブレイク。壁を駆け上がった水が砕けて粒に分かれる",
             },
           },
           {
@@ -572,7 +544,6 @@ export const projects: Project[] = [
               poster: "/images/fluid-lab/water3d-poster.webp",
               video: "/video/fluid-lab/water3d.mp4",
               alt: "水3Dモード: 立方体の水槽の中で球体が水をかき混ぜる様子",
-              caption: "球体が水をかき混ぜ、後ろに泡の尾を引く",
             },
           },
           {
@@ -582,7 +553,6 @@ export const projects: Project[] = [
               poster: "/images/fluid-lab/earth-poster.webp",
               video: "/video/fluid-lab/earth.mp4",
               alt: "地球モード: 手続き生成された大陸と海を持つ惑星",
-              caption: "雨を降らせた惑星。昼夜境界・大気の縁光・月がシミュレーション時刻に同期する",
             },
           },
         ],
@@ -641,7 +611,7 @@ export const projects: Project[] = [
     title: "GOLD RUSH",
     subtitle: "物理挙動まで再現した、ブラウザで動く 3D メダルプッシャー",
     summary:
-      "ゲームセンターのメダルプッシャー機を three.js + Rapier でブラウザ上に再現した作品です。プッシャーの基本ループに、モニター上のすごろく盤面と、抽選ボウル・チンチロを連鎖させています。抽選は乱数でボールや出目を誘導せず、衝突・摩擦・重力だけで結果が決まります。テクスチャも効果音も外部アセットを使わず、すべてコードで生成しています。",
+      "ゲームセンターのメダルプッシャーを、three.js と Rapier でブラウザの中に再現した作品です。メダルを押し出す基本の遊びに、すごろく・抽選ボウル・チンチロを連鎖させています。抽選の結果は乱数で誘導せず、衝突・摩擦・重力だけで決まります。",
     period: "2026年6月〜",
     team: {
       label: "個人開発",
@@ -680,9 +650,9 @@ export const projects: Project[] = [
       "Playwright",
     ],
     highlights: [
-      "抽選ボウルもチンチロもサイコロも実物理。乱数でボールや出目を誘導していない",
-      "横穴からの排出率を実測して逆算し、払い出し率 90% に設計",
-      "画像・効果音まで外部アセット 0。`npm install` だけで同じものが手元で動く",
+      "横穴から抜けるメダルの割合を実測し、そこから払い出し率を約 90% に設計した",
+      "メダルのテクスチャは Canvas、効果音は Web Audio で、コードから作る",
+      "描画を止めて物理だけを進める仕組みで、10 分超かかっていた E2E テストを十数秒にした",
     ],
     links: [
       {
@@ -695,8 +665,6 @@ export const projects: Project[] = [
       poster: "/images/gold-rush/hero-poster.webp",
       video: "/video/gold-rush/hero.mp4",
       alt: "メダル投入からすごろく・抽選ボウル・チンチロまでの実プレイ",
-      caption:
-        "実プレイの録画（無音・ループ）。メダル投入 → すごろく → 抽選ボウル → チンチロと連鎖する",
     },
     sections: [
       {
@@ -707,12 +675,11 @@ export const projects: Project[] = [
         bullets: [
           {
             title: "① メダル投入とプッシャー",
-            text: "投入したメダルは放物線を描いて奥のデッキに着地し、60Hz 固定タイムステップで往復するプッシャーに押される。投げ上げ初速は重力から逆算しているので、重力を変えても飛距離が崩れない",
+            text: "投入したメダルは放物線を描いて奥のデッキに着地し、60Hz 固定タイムステップで往復するプッシャーに押される。投げ上げ初速は重力から逆算しているので、重力を変えても飛距離が崩れない。最大 500 枚が同時に転がっても、描画は InstancedMesh 2 つで済む",
             media: {
               poster: "/images/gold-rush/gameplay-poster.webp",
               video: "/video/gold-rush/gameplay.mp4",
               alt: "メダルを連続投入してプッシャーが押し出す様子",
-              caption: "連続投入中。最大 500 枚が同時に転がっても InstancedMesh 2 枚のまま",
             },
           },
           {
@@ -722,7 +689,6 @@ export const projects: Project[] = [
               poster: "/images/gold-rush/sugoroku-poster.webp",
               video: "/video/gold-rush/sugoroku.mp4",
               alt: "サイコロを振ってモニター上のコマが進む様子",
-              caption: "1 手ぶんカメラがモニターに寄る。サイコロは演出ではなく実物理",
             },
           },
           {
@@ -732,17 +698,15 @@ export const projects: Project[] = [
               poster: "/images/gold-rush/bowl-poster.webp",
               video: "/video/gold-rush/bowl.mp4",
               alt: "漏斗状のボウルをボールが回りながら落ちていく様子",
-              caption: "物理が決めるのは「いつ落ちるか」だけで、その「いつ」が結果を決める",
             },
           },
           {
             title: "④ チンチロ",
-            text: "ボウルの結果はそのまま払い出されず、賭け金としてチンチロに載る。トレイに実物理のサイコロを 3 個投げ、役で倍率が決まる。平均倍率は約 ×1.5 なので、ボウルの配当表そのものは低めに置いてある",
+            text: "ボウルの結果はそのまま払い出されず、賭け金としてチンチロに載る。トレイに実物理のサイコロを 3 個投げ、役で倍率が決まる。役はピンゾロ ×5・ゾロ目 ×3・シゴロ ×2.5 で、ヒフミだけは ×0.5 に減る。平均倍率は約 ×1.5 なので、ボウルの配当表そのものは低めに置いてある",
             media: {
               poster: "/images/gold-rush/chinchiro-poster.webp",
               video: "/video/gold-rush/chinchiro.mp4",
               alt: "トレイに 3 個のサイコロを投げて役を決める様子",
-              caption: "ピンゾロ ×5 / ゾロ目 ×3 / シゴロ ×2.5、ヒフミだけは ×0.5 で減る",
             },
           },
         ],
@@ -816,7 +780,7 @@ export const projects: Project[] = [
     subtitle:
       "PC キーボードで弾いて楽譜をつくり、自作 AI が作曲まで引き受けるブラウザの音楽制作ソフト",
     summary:
-      "楽器がなくても曲を作り始められることを目標にしたブラウザアプリです。PC キーボードを鍵盤にして楽譜を書き、公開データセットから自分で学習させた Transformer がコード進行・メロディ・強弱を生成します。推論エンジンも依存ライブラリなしで自作し、index.html を開くだけで動きます。",
+      "楽器がなくても曲を作り始められることを目標にしたブラウザアプリです。PC のキーボードを鍵盤にして楽譜を書き、公開データセットで学習させた Transformer がコード進行・メロディ・強弱を生成します。推論エンジンもライブラリを使わずに書き、index.html を開くだけで動きます。",
     period: "2026年7月〜8月",
     team: {
       label: "個人開発",
@@ -855,9 +819,9 @@ export const projects: Project[] = [
       "PyTorch",
     ],
     highlights: [
-      "Transformer / LSTM の推論エンジンを素の JS で自作（KV キャッシュ付き自己回帰生成）",
-      "モード切り替えをやめ、楽譜づくりを中心に据えた 1 画面の制作ソフトへ再構成",
-      "デザインレビューを起点に、配色・書体・情報設計・アイコンまで全面的に作り直し",
+      "Transformer と LSTM の推論を素の JavaScript で書き、PyTorch との誤差を書き出しのたびに確かめる",
+      "4 つのモードをタブで切り替える作りをやめ、楽譜づくりを中心にした 1 画面に作り直した",
+      "デザインレビューを書いてから、配色・書体・情報設計・アイコンを作り直した",
     ],
     links: [
       {
@@ -871,12 +835,11 @@ export const projects: Project[] = [
         kind: "repo",
       },
     ],
+    note: "動画は無音です。音はデモを開いて実際に触って確かめられます。",
     media: {
       poster: "/images/piano-studio/hero-poster.webp",
       video: "/video/piano-studio/hero.mp4",
       alt: "楽譜づくり・鍵盤演奏・AI 生成・音楽 Tips の実動作",
-      caption:
-        "楽譜づくり → 弾いた和音の表示 → AI 生成 → 音楽 Tips。動画は無音で、音は上のデモから実際に触って確認できる",
     },
     sections: [
       {
@@ -892,7 +855,6 @@ export const projects: Project[] = [
               poster: "/images/piano-studio/score-poster.webp",
               video: "/video/piano-studio/score.mp4",
               alt: "コード進行を置き、パートを足し、PC キーボードでメロディを弾き入れて再生する様子",
-              caption: "進行を置いてパートを足し、メロディを弾き入れて再生。楽譜・鍵盤・プレイヘッドが同期する",
             },
           },
           {
@@ -902,7 +864,6 @@ export const projects: Project[] = [
               poster: "/images/piano-studio/play-poster.webp",
               video: "/video/piano-studio/play.mp4",
               alt: "PC キーボードで和音を弾き、右のインスペクタに和音名と構成音が出る様子",
-              caption: "C → G → Am → F を弾いたところ。和音名・構成音・度数・五線がその場で更新される",
             },
           },
           {
@@ -912,7 +873,6 @@ export const projects: Project[] = [
               poster: "/images/piano-studio/compose-poster.webp",
               video: "/video/piano-studio/compose.mp4",
               alt: "AI が 32 小節の曲を生成し、セクションごとに区切られた進行が並ぶ様子",
-              caption: "生成した 32 小節。度数・小節番号・セクションが読め、そのまま楽譜として開ける",
             },
           },
           {
@@ -922,7 +882,6 @@ export const projects: Project[] = [
               poster: "/images/piano-studio/tips-poster.webp",
               video: "/video/piano-studio/tips.mp4",
               alt: "音楽 Tips のスライドが五線譜と連動して進む様子",
-              caption: "作業中の楽譜を閉じずに開けるドロワーにした",
             },
           },
         ],
@@ -994,7 +953,7 @@ export const projects: Project[] = [
     title: "ツミアゲ",
     subtitle: "目標から逆算して毎日のノルマを決め、遅れたぶんは自動で組み直す勉強管理アプリ",
     summary:
-      "試験日と教材を登録するだけで「今日やる量」が決まり、遅れた分は自動で組み直される勉強管理アプリです。忘却曲線に沿った復習、勉強タイマーと BGM、記録の統計までを 1 つにまとめ、通信もアカウントも要らず端末の中だけで動きます。App Store で公開しており、2.0.0 で Flutter から SwiftUI へ作り直しました。",
+      "試験日と教材を登録すると今日やる量が決まり、遅れた分は残りの日に組み直される勉強管理アプリです。勉強の計画・記録・タイマーが別々のアプリに分かれていたので、1 つにまとめました。App Store で公開しており、2.0.0 で Flutter から SwiftUI へ作り直しました。",
     period: "2026年8月〜",
     team: {
       label: "個人開発",
@@ -1032,9 +991,8 @@ export const projects: Project[] = [
       "iOS 17+（iPhone）",
     ],
     highlights: [
-      "目標から逆算した今日のノルマを自動で作り、遅れたら残り日数へ組み直す",
-      "忘却曲線に沿って 1・3・7・14・30 日後に復習タスクが戻ってくる",
-      "通信なし・アカウント不要。データは端末の中だけ（JSON でバックアップ）",
+      "計画は保存せず、教材・目標・記録から開くたびに計算し直す",
+      "忘却曲線に沿って、1・3・7・14・30 日後に復習を出す",
     ],
     links: [
       {
@@ -1043,21 +1001,13 @@ export const projects: Project[] = [
         kind: "store",
       },
     ],
-    note: "リポジトリは非公開のため、画面と設計のみ紹介しています。アプリ名は 2026 年 8 月に「ミチシルベ」から改名しました（URL と素材のパスは旧名のまま）。",
+    note: "リポジトリは非公開のため、画面と設計のみ紹介しています。画面は iPhone のシミュレータで見本のデータを開いて撮影しました。アプリ名は 2026 年 8 月に「ミチシルベ」から改名しました（URL と素材のパスは旧名のまま）。",
     media: {
       poster: "/images/michishirube/today-poster.webp",
       portrait: true,
       alt: "ホーム。今週の帯と達成リングの下に、やり残し・自分の予定・目標ごとのやることが並ぶ",
-      caption:
-        "ホーム。今週の帯と達成リング、その下に今日やることを「やり残し・自分の予定・目標ごと・復習」に分けて並べる。iPhone のシミュレータで見本のデータを開いて撮影",
     },
     sections: [
-      {
-        heading: "なぜ作ったか",
-        body: [
-          "勉強の計画・記録・タイマーが別々のアプリに散らばっていたので、1 つにまとめました。個別の機能では大手アプリに勝てないので、勝ち筋は機能どうしの連動だと考え、日次計画の自動生成と、遅れたときの自動の組み直しを看板に据えています。",
-        ],
-      },
       {
         heading: "今日やる量が決まっている",
         body: [
@@ -1071,7 +1021,6 @@ export const projects: Project[] = [
               poster: "/images/michishirube/goals-poster.webp",
               portrait: true,
               alt: "目標の画面。目標ごとのカードに、教材の割合・進みのバー・進め方と量が並ぶ",
-              caption: "目標。1 枚のカードに教材の行（割合・進みのバー・進め方と量）を並べる",
             },
           },
           {
@@ -1081,7 +1030,6 @@ export const projects: Project[] = [
               poster: "/images/michishirube/plan-poster.webp",
               portrait: true,
               alt: "教材の編集画面。進め方「おまかせ」で、やる曜日と終わらせる日から 1 回の量を出している",
-              caption: "教材の編集。おまかせでは、終わらせる日までの学習日で残りを割って「33 回に分けて、1 回およそ 8 問」と出す",
             },
           },
           {
@@ -1091,7 +1039,6 @@ export const projects: Project[] = [
               poster: "/images/michishirube/schedule-poster.webp",
               portrait: true,
               alt: "カレンダー画面。月の表と、選んだ日の自分の予定・やること",
-              caption: "カレンダー。点の色で、やった日・やること・自分の予定・期限を分ける",
             },
           },
         ],
@@ -1109,7 +1056,6 @@ export const projects: Project[] = [
               poster: "/images/michishirube/timer-poster.webp",
               portrait: true,
               alt: "タイマー画面。計測する教材を選び、計測中の時間をリングで出している",
-              caption: "タイマー。計測する教材を先に選び、下のバーから BGM を開く",
             },
           },
           {
@@ -1119,7 +1065,6 @@ export const projects: Project[] = [
               poster: "/images/michishirube/stats-poster.webp",
               portrait: true,
               alt: "統計画面。今週の学習時間と、日ごとの学習時間のグラフ",
-              caption: "統計。今週の学習時間と先週との差。グラフは「週・月・3 か月」で切り替える",
             },
           },
         ],
@@ -1137,7 +1082,6 @@ export const projects: Project[] = [
               poster: "/images/michishirube/settings-poster.webp",
               portrait: true,
               alt: "設定画面。外観とカラーテーマ、通知、バックアップの書き出しと復元",
-              caption: "設定。ログインも通信もなく、バックアップは JSON ファイル 1 つ",
             },
           },
           {
@@ -1147,7 +1091,6 @@ export const projects: Project[] = [
               poster: "/images/michishirube/bgm-poster.webp",
               portrait: true,
               alt: "BGM の画面。再生中の曲と、ジャンルで絞った曲の一覧",
-              caption: "BGM。ジャンルで絞って選ぶ。雲の印の曲はダウンロードして使う",
             },
           },
         ],
@@ -1179,7 +1122,7 @@ export const projects: Project[] = [
     subtitle:
       "予定・書類・費用・場所を 1 冊にまとめ、圏外でも開ける旅行のしおりアプリ",
     summary:
-      "旅行の予定・宿の予約確認・チケット・費用・場所を 1 冊にまとめ、圏外でも開ける旅行のしおりアプリです。多通貨の費用と割り勘、暗号化した書類の保管、Apple マップでの場所探しとルート、同行者との同期までを備えています。App Store で公開しており、2.0.0 で Flutter から SwiftUI へ作り直しました。",
+      "旅行の予定・予約の確認・チケット・費用・場所を 1 冊にまとめる、旅行のしおりアプリです。しおりの中身は端末の中に置くので、圏外でも開けます。App Store で公開しており、2.0.0 で Flutter から SwiftUI へ作り直しました。",
     period: "2026年8月〜",
     team: {
       label: "個人開発",
@@ -1219,9 +1162,9 @@ export const projects: Project[] = [
       "iOS 17+（iPhone）",
     ],
     highlights: [
-      "圏外でも開ける。しおりの中身は端末の中で完結する",
-      "書類は AES-256-GCM で暗号化して保管し、同期で送る中身も、共有コードから作った鍵で暗号化する",
-      "多通貨の費用と割り勘。為替レートは費用 1 件ごとに記録時点のものを持つ",
+      "書類は AES-256-GCM で暗号化して保管し、同行者との同期で送る中身も暗号化する",
+      "多通貨の費用と割り勘。為替レートは費用 1 件ごとに記録した時点のものを持つ",
+      "地図・場所の検索・徒歩と車のルートは Apple マップを使う",
     ],
     links: [
       {
@@ -1230,22 +1173,13 @@ export const projects: Project[] = [
         kind: "store",
       },
     ],
-    note: "リポジトリは非公開のため、画面と設計のみ紹介しています。姉妹アプリの「ツミアゲ」と同じ考え方（導出できる値は保存しない）で作っています。",
+    note: "リポジトリは非公開のため、画面と設計のみ紹介しています。画面は iPhone のシミュレータで見本のしおりを開いて撮影しました。姉妹アプリの「ツミアゲ」と同じ考え方（導出できる値は保存しない）で作っています。",
     media: {
       poster: "/images/tabishiori/schedule-poster.webp",
       portrait: true,
       alt: "日程タブ。日付の帯とタイムラインに、予定ごとの場所・書類・天気が並ぶ",
-      caption:
-        "日程。予定ごとに場所・書類・天気、予定のあいだに直線距離と空き時間を出す。iPhone のシミュレータで見本のしおりを開いて撮影",
     },
     sections: [
-      {
-        heading: "なぜ作ったか",
-        body: [
-          "旅行に必要な情報は、予定・予約確認・チケット・費用と、それぞれ別の場所で管理することになります。出先で「あれどこだっけ」と探さずに済むよう、1 冊にまとめられるアプリにしました。",
-          "個別の機能では大手の旅行アプリに勝てないので、狙いは 3 つに絞りました。圏外でも開けること、書類まで持てること、多通貨の費用と割り勘です。",
-        ],
-      },
       {
         heading: "圏外でも開ける",
         body: [
@@ -1259,7 +1193,6 @@ export const projects: Project[] = [
               poster: "/images/tabishiori/trips-poster.webp",
               portrait: true,
               alt: "しおりの一覧。旅行中の台北は「3日目」、これからの京都は「あと31日」",
-              caption: "しおりの一覧。旅行中なら何日目か、これからなら出発までの日数を、その日の日付から出す",
             },
           },
           {
@@ -1281,7 +1214,6 @@ export const projects: Project[] = [
               poster: "/images/tabishiori/map-poster.webp",
               portrait: true,
               alt: "地図タブ。2 日目の場所に番号が付き、順に線で結ばれている",
-              caption: "地図。日を選ぶとその日の順路に番号と線",
             },
           },
           {
@@ -1291,7 +1223,6 @@ export const projects: Project[] = [
               poster: "/images/tabishiori/place-poster.webp",
               portrait: true,
               alt: "地図で押した店のシート。追加・ルート・電話・サイトのボタンと、Apple マップの情報",
-              caption: "地図の店や駅を押すと、そのまましおりに追加できる",
             },
           },
           {
@@ -1301,7 +1232,6 @@ export const projects: Project[] = [
               poster: "/images/tabishiori/route-poster.webp",
               portrait: true,
               alt: "ルートの画面。龍山寺から士林夜市まで、徒歩 1 時間 55 分・7.1km の線",
-              caption: "ルート。徒歩と車は Apple が道に沿って引いた線と所要時間",
             },
           },
         ],
@@ -1319,7 +1249,6 @@ export const projects: Project[] = [
               poster: "/images/tabishiori/money-poster.webp",
               portrait: true,
               alt: "費用タブ。自分が使った金額と予算の残り、カテゴリ別の内訳、日ごとの費用",
-              caption: "費用。主役は「自分が使った金額」。予算の残りと内訳",
             },
           },
           {
@@ -1349,7 +1278,6 @@ export const projects: Project[] = [
               poster: "/images/tabishiori/ticket-poster.webp",
               portrait: true,
               alt: "e チケットの詳細。伏字の予約番号、搭乗日・便名・座席・ターミナル・搭乗ゲート・預け入れ手荷物と、関連する予定",
-              caption: "書類の詳細。飛行機なら便名・座席・ターミナル。予約番号は既定で伏字",
             },
           },
         ],
@@ -1395,7 +1323,7 @@ export const projects: Project[] = [
     title: "Chess AI",
     subtitle: "反復深化 αβ 探索から評価関数まで自作した Unity 製のチェス AI",
     summary:
-      "チェスのルールと合法手生成から、反復深化 αβ 探索・置換表・move ordering・探索延長・終盤評価までをフルスクラッチで書きました。各機能は個別に ON/OFF できるので寄与を比較でき、合法手の総数を Stockfish と突き合わせるテストで正しさを確かめています。",
+      "チェスのルールと合法手の生成から、探索と評価関数までをライブラリを使わずに書いた、Unity 製のチェス AI です。探索と評価の機能は 1 つずつ ON/OFF でき、どの機能がどれだけ効いているかを対局で比べられます。",
     period: "2024年11月〜2025年1月",
     team: {
       label: "個人開発",
@@ -1408,7 +1336,7 @@ export const projects: Project[] = [
         { name: "評価関数", detail: "駒割と、序中盤・終盤の駒位置表を補間して使う" },
         { name: "比較の仕組み", detail: "5 つの機能を個別に ON/OFF し、到達した深さ・探索局面数・置換表の当たりを記録する" },
         { name: "検証", detail: "合法手の総数を Stockfish と突き合わせる" },
-        { name: "UI と音", detail: "駒のドラッグ・ハイライト・矢印、手の種類ごとの効果音" },
+        { name: "UI と音", detail: "双方の評価値の表示、駒のドラッグ・ハイライト・矢印、手の種類ごとの効果音" },
       ],
     },
     diagrams: [
@@ -1421,9 +1349,9 @@ export const projects: Project[] = [
     ],
     stack: ["C#", "Unity 2022.3", "Stockfish (検証用)"],
     highlights: [
-      "反復深化 + αβ 枝刈り + Zobrist ハッシュによる置換表",
-      "move ordering・探索延長・mop-up 評価など機能単位で ON/OFF 比較が可能",
-      "Stockfish との perft（総手数）一致テストで合法手生成を検証",
+      "反復深化の αβ 探索に、Zobrist ハッシュの置換表・move ordering・探索延長を組み合わせる",
+      "終盤への移り変わりを連続的に扱う評価と、勝勢のときに相手キングを盤端へ追い込む mop-up 評価",
+      "合法手の総数を Stockfish と突き合わせ、合法手の生成が正しいかを確かめる",
     ],
     links: [
       {
@@ -1435,8 +1363,6 @@ export const projects: Project[] = [
     cover: {
       src: "/images/chess-ai/gameplay.png",
       alt: "チェス AI の対局画面",
-      caption:
-        "対局画面 — 双方の評価値表示、移動可能マスのハイライト、矢印による盤面メモに対応",
     },
     sections: [
       {
@@ -1484,7 +1410,7 @@ export const projects: Project[] = [
     subtitle:
       "「既存手法は再生メカニズムが 1 つしかない」という観察から出発した修士研究",
     summary:
-      "問題の種類を問わず、1 つの最適解を精度よく速く見つける最適化手法を目指している修士研究です。現実の感染症が接触・飛沫・空気の複数経路で同時に広がることに着想を得て、性質の違う探索オペレータを地形に応じて使い分ける MC-ESO を設計・実装しました。BBOB ベンチマークで競技会の上位手法を含む既存 9 手法と比較し、2〜10 次元では最高精度（誤差 1e-10）への到達率で全手法を上回り、誤差の平均順位でも 5 次元・10 次元で 1 位に達しています。",
+      "1 つの最適解を、問題の種類を問わず精度よく速く見つける最適化手法を目指している修士研究です。感染症が接触・飛沫・空気の複数の経路で同時に広がることに着想を得て、性質の違う探索オペレータを関数の地形に応じて使い分ける MC-ESO を設計・実装しました。BBOB ベンチマークで競技会の上位手法を含む既存 9 手法と比べ、2〜10 次元では最高精度（誤差 1e-10）への到達率で全手法を上回り、誤差の平均順位も 5 次元・10 次元で 1 位です。",
     period: "2026年4月〜",
     team: {
       label: "修士研究",
@@ -1521,9 +1447,9 @@ export const projects: Project[] = [
       "GitHub Actions",
     ],
     highlights: [
-      "接触・飛沫・空気の 3 経路を、関数の地形に応じて振り分ける探索",
-      "2〜10 次元の最高精度到達率で、競技会の上位手法を含む既存 9 手法を上回る",
-      "調整用と確認用の問題を分け、同じ条件の比較を検算できる評価基盤",
+      "3 つの経路への配分は、集団の共分散から読み取った地形で決める",
+      "改良は調整用の問題で決め、調整に使っていない問題と別の乱数で確かめてから採る",
+      "乱数の種が同じなら結果が完全に一致するので、比較の表を別の実行で 1 セルずつ再現して検算する",
     ],
     links: [
       {
@@ -1626,7 +1552,7 @@ export const projects: Project[] = [
     subtitle:
       "機械学習アルゴリズムをゼロから進化させる探索に、LLM による変異を組み込んだ学部の卒業研究",
     summary:
-      "基本的な数学演算子だけから機械学習アルゴリズムそのものを進化的に発見する AutoML-Zero を C++ でフルスクラッチ実装し、その変異操作に LLM（Gemini / GPT）を組み込みました。従来手法・進化のみ・LLM のみ・両者併用の 4 条件を、MNIST 分類と 3 種の回帰タスクで比較しています。2026 年 2 月に完了した研究です。",
+      "基本的な数学演算子だけから機械学習アルゴリズムそのものを進化させる AutoML-Zero を C++ で実装し直し、その変異に LLM（Gemini / GPT）を組み込んだ卒業研究です。従来手法・進化のみ・LLM のみ・進化と LLM の併用の 4 条件を、MNIST の分類と 3 種の回帰で比べました。2026 年 2 月に完了しています。",
     period: "2025年5月〜2026年2月",
     team: {
       label: "卒業研究",
@@ -1654,10 +1580,8 @@ export const projects: Project[] = [
     ],
     stack: ["C++", "Python", "Gemini API", "OpenAI API", "matplotlib"],
     highlights: [
-      "Setup / Predict / Learn の 3 セクションと共有メモリを持つ仮想機械を C++ で実装",
-      "コードを LLM に読ませて「論理的に」変異させる子個体生成を進化ループへ統合",
-      "MNIST 分類で従来手法の 9.6%（＝当て推量と同等）から 82.0% へ",
-      "分類は LLM 単独でも解けたが、回帰は進化と併用したときだけ大きく改善した",
+      "MNIST の正答率は、従来手法の 9.6%（当て推量と同じ）に対し、LLM の変異を入れた 2 条件では 82% 前後になった",
+      "分類は LLM だけでも解けたが、回帰は進化と併用したときだけ大きく改善した",
     ],
     links: [
       {
@@ -1736,16 +1660,17 @@ export const projects: Project[] = [
     title: "バンダイナムコスタジオ ワークショップ型インターン",
     subtitle: "9 人チームで C++ / SDL2 のゲームを開発し、WebAssembly でデプロイまで",
     summary:
-      "9 人のチームで 5 日間のうちに C++ 製のゲームを 1 本作りきる形式でした。自分はゲームオブジェクトの実装と、当たり判定・シーン遷移の基盤づくりを担当し、全 125 コミット中 47 コミットとチーム内で最も多く変更を入れました。ビルドは Emscripten で WebAssembly にし、GitHub Actions からクラウドへ自動デプロイしています。",
+      "9 人のチームが 5 日間で C++ のゲームを 1 本作る、ワークショップ形式のインターンです。自分はゲームオブジェクトの実装と、当たり判定・シーン遷移の基盤を担当しました。ビルドは Emscripten で WebAssembly にし、GitHub Actions からクラウドへ自動でデプロイしています。",
     period: "2026年8月",
     team: {
       label: "チーム開発",
       size: 9,
       note: "期間は 5 日間です。機能ごとに Pull Request でレビューを受ける GitHub Flow で進め、全 125 コミットのうち 47 コミット（チーム内で最多）を入れました。",
       roles: [
-        { name: "オブジェクト実装", detail: "プレイヤー・敵・ステージのギミック" },
-        { name: "当たり判定", detail: "矩形の Collider 基底クラスと、生成・破棄に合わせて登録を外すマネージャ" },
-        { name: "シーン基盤", detail: "シーン遷移の基盤と、リフレッシュレートに依存しない固定タイムステップ" },
+        { name: "オブジェクト実装", detail: "プレイヤー・敵・ステージのギミックを実装した。プレイヤーの移動・アニメーション・状態遷移と、ギミックとのやり取り、それらをまとめるマネージャクラスも設計した" },
+        { name: "当たり判定", detail: "矩形を持つ Collider の基底クラスと、生成・破棄に合わせて登録を外すマネージャを作った。誰と誰が反応するかは各オブジェクトが決める" },
+        { name: "シーン基盤", detail: "タイトル → プレイ → リザルトの遷移と、シーンごとにリソースを解放する順序（テクスチャ → レンダラー → ウィンドウ）を整理した" },
+        { name: "固定タイムステップ", detail: "経過時間をためて 1/60 秒ごとに更新する方式に変え、120Hz でも 30Hz でもゲーム内の速さをそろえた。当たり判定の取りこぼしも防いだ" },
         { name: "仕様書整備", detail: "クラス設計書・仕様書・命名規約をチームで運用した" },
       ],
     },
@@ -1758,40 +1683,15 @@ export const projects: Project[] = [
       "AWS Amplify",
       "devcontainer",
     ],
-    highlights: [
-      "プレイヤー・敵オブジェクト・ステージギミックの実装と当たり判定基盤",
-      "リフレッシュレートに依存しない固定タイムステップ化",
-      "クラス設計書・仕様書・命名規約をチームで運用",
-    ],
+    highlights: [],
     links: [],
     note:
       "ワークショップの成果物のため、ゲーム画面・ソースコードは掲載していません。技術的な取り組みと自分の担当範囲のみ紹介しています。",
     sections: [
       {
-        heading: "担当したこと",
-        bullets: [
-          {
-            title: "ゲームオブジェクトの実装",
-            text: "プレイヤーの移動・アニメーション・状態遷移、ステージギミックとの相互作用、それらを束ねるマネージャクラスの設計と実装",
-          },
-          {
-            title: "当たり判定の基盤",
-            text: "矩形をコンポーネントとして持つ Collider 基底クラスと、生成・破棄に合わせて自動で登録解除されるマネージャを整備。「誰と誰が反応すべきか」の判断は各オブジェクト側の責務に寄せた",
-          },
-          {
-            title: "シーン遷移",
-            text: "タイトル → プレイ → リザルトの遷移と、シーンごとのリソース解放順序（テクスチャ → レンダラー → ウィンドウ）を整理",
-          },
-          {
-            title: "フレームレート非依存化",
-            text: "経過時間を蓄積して 1/60 秒ぶんたまるごとに更新を回す固定タイムステップへ変更。120Hz でも 30Hz でもゲーム内の速さが一定になり、当たり判定の取りこぼしも防いだ",
-          },
-        ],
-      },
-      {
         heading: "チーム開発として意識したこと",
         body: [
-          "機能ごとにブランチを切って Pull Request でレビューを受ける GitHub Flow で進めました。自分が触ったのは基盤側（当たり判定・シーン・タイムステップ）で、変更が他メンバーの実装に直接影響するため、着手前に仕様書を更新して合意を取る進め方を徹底しています。",
+          "自分が担当したのは基盤側（当たり判定・シーン・タイムステップ）で、変更がほかのメンバーの実装に直接影響します。そのため、着手前に仕様書を更新して合意を取ってから進めました。",
           "開発環境は devcontainer で統一し、main への push でビルドとクラウド配信が走るようにしました。誰でも最新版をブラウザですぐ確認できる状態を保つためです。",
         ],
       },
@@ -1808,20 +1708,28 @@ export function getProject(slug: string): Project | undefined {
 }
 
 /**
- * 体制の節の書き出し。サイトと README で同じ文にする。
- * 生成 AI を使った作品は、それを書かずに「1 人で全部」と言うと「生成 AI の活用」の節と食い違う
+ * 開発体制の節の書き出し。サイトと README で同じ文にする。
+ * 生成 AI を使った作品は、それを書かずに「1 人で開発」とだけ言うと、最後の
+ * 「生成 AI の活用について」の節と食い違う
  */
 export function teamLead(project: Project): string {
   const { team } = project;
   const ai = project.aiUsage?.length
-    ? "実装には生成 AI を併用しました（任せた範囲は「生成 AI の活用について」）。"
+    ? "実装には生成 AI を併用しました（任せた範囲は最後の「生成 AI の活用について」）。"
     : "";
-  return team.size === 1
-    ? `${team.label}です。人は自分 1 人で、次の役割を受け持ちました。${ai}`
-    : `${team.size} 人のチームで開発しました。自分の担当は次のとおりです。${ai}`;
+  if (team.size > 1) {
+    return `${team.size} 人のチームで開発しました。自分の担当は次のとおりです。${ai}`;
+  }
+  if (project.kind === "research") {
+    // 期間が「〜」で終わるものは継続中（docs/design.md「期間の書き方」）
+    return project.period.endsWith("〜")
+      ? `1 人で進めている研究です。受け持っている役割は次のとおりです。${ai}`
+      : `1 人で行った研究です。受け持った役割は次のとおりです。${ai}`;
+  }
+  return `1 人で開発しました。受け持った役割は次のとおりです。${ai}`;
 }
 
-/** 「個人開発（1 人）」の形。カード・仕様表・README で同じ書き方にそろえる */
+/** 仕様表・カード・README の「体制」。1 人なら呼び方だけ、チームなら人数を添える */
 export function teamLabel(team: Team): string {
-  return `${team.label}（${team.size} 人）`;
+  return team.size > 1 ? `${team.label}（${team.size} 人）` : team.label;
 }

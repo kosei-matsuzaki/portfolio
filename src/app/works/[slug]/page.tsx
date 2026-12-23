@@ -129,6 +129,108 @@ function DiagramsBlock({ project, no }: { project: Project; no: string }) {
   );
 }
 
+/** 概要: 作品の要点。本文の書き出し・見どころ・注記をこの 1 節にまとめる */
+function OverviewBlock({ project, no }: { project: Project; no: string }) {
+  return (
+    <SectionShell no={no} heading="概要">
+      <p className="mt-4 text-body text-fg sm:mt-5 sm:text-body-sm">
+        <RichText>{project.summary}</RichText>
+      </p>
+      {project.highlights.length > 0 && (
+        <ul className="mt-5 space-y-2.5">
+          {project.highlights.map((h) => (
+            <li
+              key={h}
+              className="flex gap-2.5 text-small text-muted sm:text-small-sm"
+            >
+              <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--work-accent)]" />
+              <span>
+                <RichText>{h}</RichText>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {project.note && (
+        <p className="mt-6 border-l-2 border-border-strong bg-surface px-4 py-3 text-micro text-faint sm:text-small">
+          <RichText>{project.note}</RichText>
+        </p>
+      )}
+    </SectionShell>
+  );
+}
+
+/** 画面: スクリーンショットの並び。説明は本文に書き、図版には付けない */
+function ShotsBlock({ project, no }: { project: Project; no: string }) {
+  const shots = project.shots ?? [];
+  const portrait = isPortrait(shots[0].src);
+  return (
+    <SectionShell no={no} heading="画面">
+      <div
+        className={
+          portrait
+            ? "mt-5 grid grid-cols-2 gap-4 sm:mt-6 sm:grid-cols-4 sm:gap-5"
+            : "mt-5 grid gap-6 sm:mt-6 sm:grid-cols-2"
+        }
+      >
+        {shots.map((s) => (
+          <Shot key={s.src} {...s} />
+        ))}
+      </div>
+    </SectionShell>
+  );
+}
+
+/** 生成 AI の活用。どの作品でも最後の節に置く */
+function AiBlock({ items, no }: { items: string[]; no: string }) {
+  return (
+    <SectionShell no={no} heading="生成 AI の活用について">
+      <p className="mt-4 text-body text-muted sm:mt-5 sm:text-body-sm">
+        AI コーディングエージェント（Claude
+        Code）を併用して開発しました。役割分担と、任せきりにしないための仕組みは次のとおりです。
+      </p>
+      <ul className="mt-5 space-y-2.5">
+        {items.map((a) => (
+          <li
+            key={a}
+            className="flex gap-2.5 text-small text-muted sm:text-small-sm"
+          >
+            <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--work-accent)]" />
+            <span>
+              <RichText>{a}</RichText>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </SectionShell>
+  );
+}
+
+/**
+ * 節の並びは全作品で同じ（docs/design.md「余白・最大幅・レスポンシブ」）:
+ * 概要 → 開発体制 → 構成 → 作品ごとの節 → 画面 → 生成 AI。無いものは飛ばして番号を詰める
+ */
+function sectionsOf(project: Project): ((no: string) => ReactNode)[] {
+  const blocks: ((no: string) => ReactNode)[] = [
+    (no) => <OverviewBlock key="overview" project={project} no={no} />,
+    (no) => <TeamBlock key="team" project={project} no={no} />,
+  ];
+  if (project.diagrams?.length) {
+    blocks.push((no) => <DiagramsBlock key="diagrams" project={project} no={no} />);
+  }
+  for (const s of project.sections) {
+    blocks.push((no) => <SectionBlock key={s.heading} section={s} no={no} />);
+  }
+  if (project.shots?.length) {
+    blocks.push((no) => <ShotsBlock key="shots" project={project} no={no} />);
+  }
+  if (project.aiUsage?.length) {
+    const items = project.aiUsage;
+    blocks.push((no) => <AiBlock key="ai" items={items} no={no} />);
+  }
+  return blocks;
+}
+
 function SectionBlock({
   section,
   no,
@@ -148,6 +250,19 @@ function SectionBlock({
           <RichText>{p}</RichText>
         </p>
       ))}
+
+      {/* 解説動画は操作つきで置く（音声つき・長尺なので自動再生しない） */}
+      {section.video && (
+        <video
+          controls
+          preload="none"
+          poster={asset(section.video.poster)}
+          aria-label={section.video.alt}
+          className="mt-6 w-full border border-border bg-black"
+        >
+          <source src={asset(section.video.src)} type="video/mp4" />
+        </video>
+      )}
 
       {/* 図版つきの箇条書き: 図と説明を左右交互に並べる */}
       {section.bullets && hasMedia && (
@@ -176,11 +291,6 @@ function SectionBlock({
                       b.media.portrait ? "aspect-[390/844] w-full" : "aspect-[16/10] w-full"
                     }
                   />
-                  {b.media.caption && (
-                    <figcaption className="mt-2.5 text-micro text-faint">
-                      {b.media.caption}
-                    </figcaption>
-                  )}
                 </figure>
               )}
               <div className={i % 2 === 1 ? "sm:order-1" : undefined}>
@@ -237,7 +347,7 @@ function SectionBlock({
                     {section.table.headers.map((h, i) => (
                       <th
                         key={h}
-                        className={`px-3 py-2.5 text-micro font-medium text-faint ${
+                        className={`px-3 py-2.5 text-micro font-medium whitespace-nowrap text-faint ${
                           i === 0 ? "text-left" : "text-right"
                         }`}
                       >
@@ -300,14 +410,8 @@ export default async function WorkPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  // 節の番号: 本文 → 体制 → 構成（あれば）→ 生成 AI の順に通す
-  const hasDiagrams = (project.diagrams?.length ?? 0) > 0;
-  const n = project.sections.length;
-  const no = (i: number) => String(i + 1).padStart(2, "0");
-
-  const portraitShots = project.shots?.length
-    ? isPortrait(project.shots[0].src)
-    : false;
+  const blocks = sectionsOf(project);
+  const hasMain = Boolean(project.media || project.cover);
 
   return (
     <article
@@ -366,38 +470,30 @@ export default async function WorkPage({
 
       {/* ------------------------------------------------ 本文（左右の余白は全ブロック共通） */}
       <Container className="pt-8 sm:pt-12">
-        {/* 広い画面では主図版とメタ・概要を横に並べる（縦に積むと導入だけで 1 画面使う） */}
-        <div className="lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start lg:gap-x-12">
-        {/* 主図版は本文より先に置く（何が動くのかを最初に見せる） */}
-        {project.media?.portrait ? (
-          /* スマホの縦長画面は、方眼の台に端末を立てて説明を横に添える
-             （16:10 に収めると中身が読めず、そのまま置くと横が空きすぎるため） */
-          /* 説明は端末の下。導入は 2 段組みなので、横に添えると入る幅が無い */
-          <figure>
-            <Plate className="px-6 py-8 sm:px-10 sm:py-10">
-              <div className="flex flex-col items-center gap-7">
-                <Clip
-                  poster={project.media.poster}
-                  video={project.media.video}
-                  alt={project.media.alt}
-                  priority
-                  shape="device"
-                  sizes="300px"
-                  className="aspect-[390/844] w-[min(100%,290px)] shrink-0"
-                />
-                <figcaption className="max-w-[24rem] border-t border-border pt-5 text-center">
-                  <Label className="text-faint">Fig. 01</Label>
-                  {project.media.caption && (
-                    <p className="mt-2 text-small text-muted sm:text-small-sm">
-                      {project.media.caption}
-                    </p>
-                  )}
-                </figcaption>
-              </div>
+        {/* 節の前に置くのは主図版と仕様表だけ。広い画面では横に並べる
+            （縦に積むと導入だけで 1 画面使う） */}
+        <div
+          className={
+            hasMain
+              ? "lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start lg:gap-x-12"
+              : "max-w-2xl"
+          }
+        >
+          {project.media?.portrait ? (
+            /* スマホの縦長画面は、方眼の台に端末を立てる
+               （16:10 に収めると中身が読めず、そのまま置くと横が空きすぎるため） */
+            <Plate className="flex justify-center px-6 py-8 sm:px-10 sm:py-10">
+              <Clip
+                poster={project.media.poster}
+                video={project.media.video}
+                alt={project.media.alt}
+                priority
+                shape="device"
+                sizes="300px"
+                className="aspect-[390/844] w-[min(100%,290px)] shrink-0"
+              />
             </Plate>
-          </figure>
-        ) : project.media ? (
-          <figure>
+          ) : project.media ? (
             <Clip
               poster={project.media.poster}
               video={project.media.video}
@@ -405,156 +501,54 @@ export default async function WorkPage({
               priority
               className="aspect-[16/10] w-full"
             />
-            {project.media.caption && (
-              <figcaption className="mt-3 text-small text-faint sm:text-small-sm">
-                {project.media.caption}
-              </figcaption>
-            )}
-          </figure>
-        ) : (
-          project.cover && <Shot {...project.cover} plate="FIG. 01" priority />
-        )}
+          ) : (
+            project.cover && <Shot {...project.cover} priority />
+          )}
 
-        <div className="lg:[&>*:first-child]:mt-0">
-        {project.note && (
-          <p className="mt-6 border-l-2 border-border-strong bg-surface px-4 py-3 text-micro text-faint sm:text-small">
-            <RichText>{project.note}</RichText>
-          </p>
-        )}
-
-        {/* 期間・体制・使用技術の仕様表 */}
-        <dl className="mt-8 divide-y divide-border sm:mt-10">
-          <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-            <dt>
-              <Label>期間</Label>
-            </dt>
-            <dd className="text-small text-fg sm:text-small-sm">{project.period}</dd>
-          </div>
-          <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-            <dt>
-              <Label>体制</Label>
-            </dt>
-            <dd className="text-small text-fg sm:text-small-sm">
-              {teamLabel(project.team)}
-            </dd>
-          </div>
-          <div className="grid gap-2 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-            <dt>
-              <Label>技術</Label>
-            </dt>
-            <dd>
-              <TechChips items={project.stack} />
-            </dd>
-          </div>
-          {updatedAt[project.slug] && (
+          {/* 期間・体制・使用技術の仕様表 */}
+          <dl
+            className={`divide-y divide-border ${hasMain ? "mt-8 sm:mt-10 lg:mt-0" : ""}`}
+          >
             <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
               <dt>
-                <Label>最終更新</Label>
+                <Label>期間</Label>
+              </dt>
+              <dd className="text-small text-fg sm:text-small-sm">{project.period}</dd>
+            </div>
+            <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+              <dt>
+                <Label>体制</Label>
               </dt>
               <dd className="text-small text-fg sm:text-small-sm">
-                <time dateTime={updatedAt[project.slug]}>
-                  {jpDate(updatedAt[project.slug])}
-                </time>
+                {teamLabel(project.team)}
               </dd>
             </div>
-          )}
-        </dl>
-
-        <p className="mt-8 text-body text-fg sm:mt-10 sm:text-body-sm">
-          <RichText>{project.summary}</RichText>
-        </p>
-
-        <ul className="mt-6 space-y-2.5">
-          {project.highlights.map((h) => (
-            <li
-              key={h}
-              className="flex gap-2.5 text-small text-muted sm:text-small-sm"
-            >
-              <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--work-accent)]" />
-              <span>
-                <RichText>{h}</RichText>
-              </span>
-            </li>
-          ))}
-        </ul>
+            <div className="grid gap-2 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+              <dt>
+                <Label>技術</Label>
+              </dt>
+              <dd>
+                <TechChips items={project.stack} />
+              </dd>
+            </div>
+            {updatedAt[project.slug] && (
+              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+                <dt>
+                  <Label>最終更新</Label>
+                </dt>
+                <dd className="text-small text-fg sm:text-small-sm">
+                  <time dateTime={updatedAt[project.slug]}>
+                    {jpDate(updatedAt[project.slug])}
+                  </time>
+                </dd>
+              </div>
+            )}
+          </dl>
         </div>
-        </div>
-
-        {project.video && (
-          <figure className="mt-10 sm:mt-12">
-            <video
-              controls
-              preload="none"
-              poster={asset(project.video.poster)}
-              className="w-full border border-border bg-black"
-            >
-              <source src={asset(project.video.src)} type="video/mp4" />
-            </video>
-            <figcaption className="mt-3 text-micro text-faint sm:text-small">
-              {project.video.caption}
-            </figcaption>
-          </figure>
-        )}
 
         <div className="mt-12 sm:mt-16">
-          {project.sections.map((s, i) => (
-            <SectionBlock key={s.heading} section={s} no={no(i)} />
-          ))}
-
-          <TeamBlock project={project} no={no(n)} />
-          {hasDiagrams && <DiagramsBlock project={project} no={no(n + 1)} />}
-
-          {project.aiUsage && (
-            <SectionShell
-              no={no(n + (hasDiagrams ? 2 : 1))}
-              heading="生成 AI の活用について"
-            >
-              <p className="mt-4 text-body text-muted sm:mt-5 sm:text-body-sm">
-                AI コーディングエージェント（Claude
-                Code）を併用して開発しました。役割分担と、任せきりにしないための仕組みは次のとおりです。
-              </p>
-              <ul className="mt-5 space-y-2.5">
-                {project.aiUsage.map((a) => (
-                  <li
-                    key={a}
-                    className="flex gap-2.5 text-small text-muted sm:text-small-sm"
-                  >
-                    <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--work-accent)]" />
-                    <span>
-                      <RichText>{a}</RichText>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </SectionShell>
-          )}
+          {blocks.map((render, i) => render(String(i + 1).padStart(2, "0")))}
         </div>
-
-        {project.shots && project.shots.length > 0 && (
-          <div className="border-t border-border pt-9 sm:pt-12">
-            <div className="flex items-baseline gap-3">
-              <IndexNo>Fig</IndexNo>
-              <h2 className="text-h2 font-semibold sm:text-h2-sm">
-                画面
-              </h2>
-            </div>
-            <div
-              className={
-                portraitShots
-                  ? "mt-6 grid grid-cols-2 gap-4 sm:mt-8 sm:grid-cols-4 sm:gap-5"
-                  : "mt-6 grid gap-8 sm:mt-8 sm:grid-cols-2"
-              }
-            >
-              {project.shots.map((s, i) => (
-                <Shot
-                  key={s.src}
-                  {...s}
-                  plate={`FIG. ${String(i + (project.cover ? 2 : 1)).padStart(2, "0")}`}
-                />
-              ))}
-            </div>
-          </div>
-        )}
 
         <div className="mt-12 border-t border-border pt-7 sm:mt-16">
           <Link

@@ -47,5 +47,6 @@ npm run docs:emit      # 元リポジトリ README の作品説明を projects.t
 
 ## 文書と文章
 
-- 見た目の規定と文章の書き方は `docs/design.md`、更新・録画・書き戻し・掲載方針は `docs/operations.md`
+- 見た目の規定と文章の書き方は `docs/design.md`、更新・録画・書き戻し・掲載方針は `docs/operations.md`。
+  語の選び方と文の組み立ては `.claude/nihongo-style.md` が正で、`docs/design.md` と食い違えば design.md を直す
 - 日本語の文書や画面の文言を直すときは `/nihongo <範囲>` を使う

@@ -6,8 +6,8 @@
    方向は「日本語で読ませる作品ノート。色は作品自身から借りる」。
    規定の全文は docs/design.md。
    ・面ではなく罫線で区切る
-   ・角丸は使わない（例外は箇条書きの ● と、スマホ端末の図版枠だけ）
-   ・色は作品の識別だけに使う。リンクは色ではなく下線
+   ・角丸は使わない（例外は箇条書きの ●、スマホ端末の図版枠、構成図の中だけ）
+   ・色は作品の識別だけに使う（例外は構成図の段の色 --color-kind-*）。リンクは色ではなく下線
    ・等幅はインラインコードだけ。ラベルにも数値にも使わない
    =========================================================== */
 @theme {
@@ -19,6 +19,13 @@
   --color-fg: #e9ecf1;
   --color-muted: #9aa2b0;
   --color-faint: #6b7382;
+
+  /* 構成図の段の種類（docs/design.md「構成図」）。scripts/draw-diagrams.mjs がここを読んで SVG に書き込む */
+  --color-kind-ui: #5b9cf5;
+  --color-kind-app: #a283f0;
+  --color-kind-data: #4fbf87;
+  --color-kind-dev: #e39a4b;
+  --color-kind-ext: #8b93a3;
 
   /* --font-*-src は next/font（layout.tsx）が定義する */
   --font-sans: var(--font-sans-src), "Hiragino Kaku Gothic ProN",
@@ -183,9 +190,8 @@ h3 {
 }
 
 /* ------------------------------------------------------------------
-   構成図（public/images/<slug>/arch-*.svg を Diagram.tsx が埋め込む）
-   SVG の属性に書いた色は README 用の予備。サイトではここが上書きし、
-   色はトークン、書体は本文と同じものにそろえる（docs/design.md「構成図」）
+   構成図（scripts/draw-diagrams.mjs が描き、Diagram.tsx が埋め込む）
+   色は生成時に @theme から SVG へ書き込む。ここで直すのは書体と地だけ（docs/design.md「構成図」）
    ------------------------------------------------------------------ */
 .diagram svg {
   display: block;
@@ -195,39 +201,6 @@ h3 {
   font-feature-settings: "palt";
 }
 .diagram .d-bg {
+  /* 色は SVG に書き込んである（README と同じ見た目）。サイトでは地だけ透明にしてページの面に載せる */
   fill: transparent;
-}
-.diagram .d-frame {
-  fill: var(--color-surface);
-  stroke: var(--color-border-strong);
-}
-.diagram .d-box {
-  fill: var(--color-bg);
-  stroke: var(--color-border-strong);
-}
-.diagram .d-ext {
-  fill: none;
-  stroke: var(--color-border-strong);
-}
-.diagram .d-key {
-  fill: var(--work-accent, var(--color-muted));
-}
-.diagram .d-name {
-  fill: var(--color-fg);
-  font-weight: 500;
-}
-.diagram .d-name-ext,
-.diagram .d-sub,
-.diagram .d-flow {
-  fill: var(--color-muted);
-}
-.diagram .d-tier,
-.diagram .d-frame-label {
-  fill: var(--color-faint);
-}
-.diagram .d-line {
-  stroke: var(--color-muted);
-}
-.diagram .d-head {
-  fill: var(--color-muted);
 }

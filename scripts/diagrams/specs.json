@@ -1,0 +1,2200 @@
+[
+ {
+  "slug": "keiba-ai",
+  "file": "arch-system",
+  "title": "KEIBA AI のシステム構成",
+  "tiers": [
+   {
+    "name": "取得元（外部）",
+    "boxes": [
+     {
+      "name": "db.netkeiba.com",
+      "sub": "結果・馬・血統",
+      "ext": true,
+      "icon": "globe"
+     },
+     {
+      "name": "race.netkeiba.com",
+      "sub": "全券種のオッズ",
+      "ext": true,
+      "icon": "globe"
+     }
+    ],
+    "kind": "ext"
+   },
+   {
+    "flow": {
+     "label": "HTML・オッズ JSON"
+    }
+   },
+   {
+    "frame": "自分の PC（外へは送らない）",
+    "open": true
+   },
+   {
+    "name": "取り込み（Python）",
+    "boxes": [
+     {
+      "name": "NetkeibaClient",
+      "sub": "直列・3 秒以上あける",
+      "icon": "download"
+     },
+     {
+      "name": "取り込みジョブ",
+      "sub": "画面か CLI から起動",
+      "icon": "job"
+     },
+     {
+      "name": "capture_odds",
+      "sub": "発走前のオッズを毎朝",
+      "icon": "clock"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "保存・追記"
+    }
+   },
+   {
+    "name": "保存（data/）",
+    "boxes": [
+     {
+      "name": "keiba.db",
+      "sub": "レース・払戻・買い目",
+      "icon": "db"
+     },
+     {
+      "name": "odds.db",
+      "sub": "確定・発走前オッズ",
+      "icon": "db"
+     },
+     {
+      "name": "HTML キャッシュ",
+      "sub": "取り直しを防ぐ",
+      "icon": "folder"
+     },
+     {
+      "name": "学習済みモデル",
+      "sub": "重み・前処理・温度",
+      "icon": "chip"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "flow": {
+     "label": "特徴量・重み・記録",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "API サーバ（127.0.0.1 のみ）",
+    "boxes": [
+     {
+      "name": "FastAPI",
+      "sub": "12 のルーター",
+      "icon": "si:fastapi"
+     },
+     {
+      "name": "AI 推論",
+      "sub": "確率と買い目",
+      "key": true,
+      "icon": "chip"
+     },
+     {
+      "name": "ジョブ管理",
+      "sub": "学習と取り込みを裏で",
+      "icon": "job"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "JSON",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "ブラウザ",
+    "boxes": [
+     {
+      "name": "React 管理画面",
+      "sub": "Vite・TanStack Query",
+      "icon": "si:react"
+     }
+    ],
+    "kind": "ui"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "keiba-ai",
+  "file": "arch-app",
+  "title": "KEIBA AI のアプリケーション構成（バックエンド）",
+  "tiers": [
+   {
+    "name": "入口",
+    "boxes": [
+     {
+      "name": "api",
+      "sub": "処理を持たない窓口",
+      "icon": "code"
+     },
+     {
+      "name": "jobs",
+      "sub": "取り込み・運用の CLI",
+      "icon": "job"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "呼び出し"
+    }
+   },
+   {
+    "name": "ドメインと取得",
+    "boxes": [
+     {
+      "name": "ai",
+      "sub": "学習・推論・買い目",
+      "key": true,
+      "icon": "chip"
+     },
+     {
+      "name": "features",
+      "sub": "当日より前だけを見る",
+      "icon": "table"
+     },
+     {
+      "name": "services",
+      "sub": "精算・回収率の集計",
+      "icon": "chart"
+     },
+     {
+      "name": "scraper",
+      "sub": "AI のことを知らない",
+      "icon": "download"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "ORM で読み書き"
+    }
+   },
+   {
+    "name": "db",
+    "boxes": [
+     {
+      "name": "SQLAlchemy",
+      "sub": "テーブル定義とセッション",
+      "icon": "si:sqlalchemy"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "flow": {
+     "label": "設定・券種の定義"
+    }
+   },
+   {
+    "name": "core（どの層からも使う）",
+    "boxes": [
+     {
+      "name": "core",
+      "sub": "設定・パス・券種",
+      "icon": "sliders"
+     }
+    ],
+    "kind": "app"
+   }
+  ]
+ },
+ {
+  "slug": "tensile",
+  "file": "arch-app",
+  "title": "TENSILE のアプリケーション構成",
+  "tiers": [
+   {
+    "name": "エディタで生成（ビルドには入らない）",
+    "boxes": [
+     {
+      "name": "ArenaBuilder",
+      "sub": "シーンを空から組む",
+      "icon": "cube"
+     },
+     {
+      "name": "GunModelBuilder",
+      "sub": "武器のメッシュを作る",
+      "icon": "cube"
+     },
+     {
+      "name": "CityKitBuilder",
+      "sub": "街のテクスチャを描く",
+      "icon": "cube"
+     },
+     {
+      "name": "ScreenshotTool",
+      "sub": "決まった視点で撮る",
+      "icon": "camera"
+     }
+    ],
+    "kind": "dev"
+   },
+   {
+    "flow": {
+     "label": "シーン・生成物"
+    }
+   },
+   {
+    "frame": "Tensile.exe",
+    "open": true
+   },
+   {
+    "name": "進行",
+    "boxes": [
+     {
+      "name": "RunDirector",
+      "sub": "1 回のプレイの窓口",
+      "icon": "job"
+     },
+     {
+      "name": "ModeDirector",
+      "sub": "ミッション・アリーナ等",
+      "icon": "job"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "部品を動かす"
+    }
+   },
+   {
+    "name": "シーンの部品（MonoBehaviour）",
+    "boxes": [
+     {
+      "name": "GrappleHook",
+      "sub": "ワイヤーと移動",
+      "icon": "cube"
+     },
+     {
+      "name": "EnemyMind",
+      "sub": "敵の知覚と行動選択",
+      "icon": "chip"
+     },
+     {
+      "name": "CityGenerator",
+      "sub": "起動ごとに街を組む",
+      "icon": "cube"
+     },
+     {
+      "name": "MusicSystem",
+      "sub": "BGM と効果音を合成",
+      "icon": "sound"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "規則と式を呼ぶ"
+    }
+   },
+   {
+    "name": "規則（Unity に依存しない C#）",
+    "boxes": [
+     {
+      "name": "RopeMath",
+      "sub": "伸びないワイヤー",
+      "key": true,
+      "icon": "cube"
+     },
+     {
+      "name": "UtilityReasoner",
+      "sub": "効用で行動を選ぶ",
+      "icon": "chip"
+     },
+     {
+      "name": "AbilityTree",
+      "sub": "能力ツリーの表",
+      "icon": "route"
+     },
+     {
+      "name": "StageCatalog",
+      "sub": "ミッションと敵の表",
+      "icon": "table"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "tensile",
+  "file": "arch-system",
+  "title": "TENSILE のシステム構成（作り方と保存）",
+  "tiers": [
+   {
+    "frame": "開発 PC",
+    "open": true
+   },
+   {
+    "name": "Unity のバッチ実行",
+    "boxes": [
+     {
+      "name": "シーン生成",
+      "sub": "ArenaBuilder を実行",
+      "icon": "job"
+     },
+     {
+      "name": "テスト",
+      "sub": "EditMode・PlayMode",
+      "icon": "check"
+     },
+     {
+      "name": "撮影",
+      "sub": "ScreenshotTool",
+      "icon": "camera"
+     },
+     {
+      "name": "ビルド",
+      "sub": "BuildScript",
+      "icon": "job"
+     }
+    ],
+    "kind": "dev"
+   },
+   {
+    "flow": {
+     "label": "生成物・結果"
+    }
+   },
+   {
+    "name": "生成物",
+    "boxes": [
+     {
+      "name": "Arena_Test",
+      "sub": "シーンはこの 1 つだけ",
+      "icon": "file"
+     },
+     {
+      "name": "Generated/",
+      "sub": "メッシュ・テクスチャ",
+      "icon": "folder"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "Windows ビルド"
+    }
+   },
+   {
+    "frame": "遊ぶ人の PC",
+    "open": true
+   },
+   {
+    "name": "実行ファイル",
+    "boxes": [
+     {
+      "name": "Tensile.exe",
+      "sub": "Builds/Windows",
+      "key": true,
+      "icon": "si:unity"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "読み書き",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "PC に残る記録",
+    "boxes": [
+     {
+      "name": "meta.json",
+      "sub": "進み具合・版の移行",
+      "icon": "file"
+     },
+     {
+      "name": "PlayerPrefs",
+      "sub": "設定・自己ベスト",
+      "icon": "file"
+     },
+     {
+      "name": "runs/*.json",
+      "sub": "1 回のプレイの記録",
+      "icon": "folder"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "fluid-lab",
+  "file": "arch-app",
+  "title": "Fluid Lab のアプリケーション構成",
+  "tiers": [
+   {
+    "frame": "ブラウザの中",
+    "open": true
+   },
+   {
+    "name": "操作",
+    "boxes": [
+     {
+      "name": "サイドバー",
+      "sub": "モード切替・スライダー",
+      "icon": "window"
+     },
+     {
+      "name": "キー・ポインタ",
+      "sub": "1〜4・Space・ドラッグ",
+      "icon": "keyboard"
+     }
+    ],
+    "kind": "ui"
+   },
+   {
+    "flow": {
+     "label": "操作・毎フレーム"
+    }
+   },
+   {
+    "name": "ソルバ（4 モード）",
+    "boxes": [
+     {
+      "name": "Stable Fluids",
+      "sub": "インク 2D・GPU で解く",
+      "icon": "wave"
+     },
+     {
+      "name": "FLIP/PIC 2D",
+      "sub": "水 2D・JS で解く",
+      "icon": "wave"
+     },
+     {
+      "name": "FLIP/PIC 3D",
+      "sub": "水 3D・JS で解く",
+      "icon": "wave"
+     },
+     {
+      "name": "球面浅水方程式",
+      "sub": "地球・GPU で解く",
+      "key": true,
+      "icon": "wave"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "粒子・格子"
+    }
+   },
+   {
+    "name": "描画パス",
+    "boxes": [
+     {
+      "name": "メタボール",
+      "sub": "水 2D の水面",
+      "icon": "layers"
+     },
+     {
+      "name": "SSFR",
+      "sub": "深度・ぼかし・厚み",
+      "icon": "layers"
+     },
+     {
+      "name": "レイマーチ",
+      "sub": "地形と海面を球で描く",
+      "icon": "layers"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "GLSL（文字列）"
+    }
+   },
+   {
+    "name": "GPU",
+    "boxes": [
+     {
+      "name": "WebGL2 / GLSL",
+      "sub": "浮動小数のテクスチャ",
+      "ext": true,
+      "icon": "si:webgl"
+     },
+     {
+      "name": "WebGL1",
+      "sub": "使えないときの予備",
+      "ext": true,
+      "icon": "si:webgl"
+     }
+    ],
+    "kind": "ext"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "fluid-lab",
+  "file": "arch-system",
+  "title": "Fluid Lab のシステム構成（ビルドと配信）",
+  "tiers": [
+   {
+    "name": "ソース",
+    "boxes": [
+     {
+      "name": "src/",
+      "sub": "JS 5・CSS・HTML の骨格",
+      "icon": "folder"
+     },
+     {
+      "name": "Chakra Petch",
+      "sub": "data URI で埋め込む",
+      "ext": true,
+      "icon": "si:googlefonts"
+     }
+    ],
+    "kind": "dev"
+   },
+   {
+    "flow": {
+     "label": "build.js で連結（依存 0）"
+    }
+   },
+   {
+    "name": "成果物",
+    "boxes": [
+     {
+      "name": "fluid-lab.html",
+      "sub": "単一の HTML・219KB",
+      "key": true,
+      "icon": "file"
+     },
+     {
+      "name": "index.html",
+      "sub": "紹介ページ・OGP",
+      "icon": "file"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "flow": {
+     "label": "git push"
+    }
+   },
+   {
+    "name": "配信",
+    "boxes": [
+     {
+      "name": "GitHub Pages",
+      "sub": "main をそのまま配信",
+      "ext": true,
+      "icon": "si:githubpages"
+     },
+     {
+      "name": "Claude Artifact",
+      "sub": "外部の読み込みを禁止",
+      "ext": true,
+      "icon": "si:claude"
+     }
+    ],
+    "kind": "ext"
+   },
+   {
+    "flow": {
+     "label": "HTML 1 枚"
+    }
+   },
+   {
+    "name": "ブラウザ",
+    "boxes": [
+     {
+      "name": "WebGL2",
+      "sub": "計算と描画のすべて。保存も通信もしない",
+      "ext": true,
+      "icon": "si:webgl"
+     }
+    ],
+    "kind": "ui"
+   }
+  ]
+ },
+ {
+  "slug": "gold-rush",
+  "file": "arch-app",
+  "title": "GOLD RUSH のアプリケーション構成",
+  "tiers": [
+   {
+    "frame": "ブラウザの中",
+    "open": true
+   },
+   {
+    "name": "入力・表示",
+    "boxes": [
+     {
+      "name": "InputManager",
+      "sub": "クリック・カメラ操作",
+      "icon": "keyboard"
+     },
+     {
+      "name": "HUD",
+      "sub": "クレジットの表示",
+      "icon": "window"
+     },
+     {
+      "name": "MonitorUI",
+      "sub": "筐体のモニター画面",
+      "icon": "window"
+     },
+     {
+      "name": "AudioManager",
+      "sub": "効果音を合成",
+      "icon": "sound"
+     }
+    ],
+    "kind": "ui"
+   },
+   {
+    "flow": {
+     "label": "EventBus（型つき）",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "ゲーム状態",
+    "boxes": [
+     {
+      "name": "GameStateMachine",
+      "sub": "進行と演出の切替",
+      "icon": "job"
+     },
+     {
+      "name": "Economy",
+      "sub": "クレジット・JP 積立",
+      "icon": "chart"
+     },
+     {
+      "name": "Board",
+      "sub": "すごろく 50 マス",
+      "icon": "grid"
+     },
+     {
+      "name": "ミニゲーム",
+      "sub": "抽選ボウル・チンチロ",
+      "icon": "dice"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "60Hz 固定ステップ・落下の通知",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "物理（Rapier）",
+    "boxes": [
+     {
+      "name": "PhysicsWorld",
+      "sub": "Rapier（WASM）",
+      "key": true,
+      "icon": "cube"
+     },
+     {
+      "name": "筐体・プッシャー",
+      "sub": "往復と横穴の寸法",
+      "icon": "cube"
+     },
+     {
+      "name": "DiceTray",
+      "sub": "サイコロも実物理",
+      "icon": "dice"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "剛体の座標（描画は写すだけ）"
+    }
+   },
+   {
+    "name": "描画（three.js）",
+    "boxes": [
+     {
+      "name": "WebGLRenderer",
+      "sub": "three.js",
+      "icon": "si:webgl"
+     },
+     {
+      "name": "MedalPool",
+      "sub": "InstancedMesh",
+      "icon": "si:threedotjs"
+     },
+     {
+      "name": "PostFX",
+      "sub": "AO→Bloom→SMAA",
+      "icon": "layers"
+     },
+     {
+      "name": "生成テクスチャ",
+      "sub": "Canvas で描くメダル",
+      "icon": "image"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "gold-rush",
+  "file": "arch-system",
+  "title": "GOLD RUSH のシステム構成（開発と検証）",
+  "tiers": [
+   {
+    "name": "開発",
+    "boxes": [
+     {
+      "name": "tsc --noEmit",
+      "sub": "型を通してからビルド",
+      "icon": "si:typescript"
+     },
+     {
+      "name": "Vite",
+      "sub": "開発サーバ・ビルド",
+      "ext": true,
+      "icon": "si:vite"
+     }
+    ],
+    "kind": "dev"
+   },
+   {
+    "flow": {
+     "label": "静的ファイル（dist/）"
+    }
+   },
+   {
+    "frame": "ブラウザ",
+    "open": true
+   },
+   {
+    "name": "実行",
+    "boxes": [
+     {
+      "name": "ゲーム本体",
+      "sub": "three.js + Rapier",
+      "icon": "window"
+     },
+     {
+      "name": "localStorage",
+      "sub": "セーブ・版の移行",
+      "ext": true,
+      "icon": "db"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "?debug のときだけ開く API",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "検証（Playwright）",
+    "boxes": [
+     {
+      "name": "E2E 8 本",
+      "sub": "遷移・排出率・負荷",
+      "key": true,
+      "icon": "check"
+     },
+     {
+      "name": "turbo",
+      "sub": "描画せず物理を進める",
+      "icon": "job"
+     }
+    ],
+    "kind": "dev"
+   }
+  ]
+ },
+ {
+  "slug": "piano-studio",
+  "file": "arch-system",
+  "title": "Piano Studio のシステム構成",
+  "tiers": [
+   {
+    "name": "公開データセット",
+    "boxes": [
+     {
+      "name": "9 データセット",
+      "sub": "POP909 ほか",
+      "ext": true,
+      "icon": "table"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "flow": {
+     "label": "MIDI・コード注釈"
+    }
+   },
+   {
+    "frame": "開発 PC（学習はここで済ませる）",
+    "open": true
+   },
+   {
+    "name": "前処理・学習（Python）",
+    "boxes": [
+     {
+      "name": "prepare_*.py",
+      "sub": "共通のコーパスへ変換",
+      "icon": "si:python"
+     },
+     {
+      "name": "PyTorch",
+      "sub": "Transformer・LSTM",
+      "icon": "si:pytorch"
+     }
+    ],
+    "kind": "dev"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "学習済みの重み"
+    }
+   },
+   {
+    "name": "配布物（静的ファイル）",
+    "boxes": [
+     {
+      "name": "index.html",
+      "sub": "開くだけで起動",
+      "icon": "file"
+     },
+     {
+      "name": "model.js",
+      "sub": "重み 12MB",
+      "icon": "file"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "flow": {
+     "label": "HTML・JS・重み"
+    }
+   },
+   {
+    "frame": "ブラウザの中",
+    "open": true
+   },
+   {
+    "name": "実行",
+    "boxes": [
+     {
+      "name": "neural.js",
+      "sub": "自作の推論エンジン",
+      "key": true,
+      "icon": "chip"
+     },
+     {
+      "name": "Tone.js",
+      "sub": "17 の楽器で鳴らす",
+      "ext": true,
+      "icon": "sound"
+     },
+     {
+      "name": "VexFlow",
+      "sub": "五線譜を描く",
+      "ext": true,
+      "icon": "music"
+     },
+     {
+      "name": "localStorage",
+      "sub": "曲を保存",
+      "ext": true,
+      "icon": "db"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "ライブラリ・音源",
+     "dir": "up"
+    }
+   },
+   {
+    "name": "CDN（外部）",
+    "boxes": [
+     {
+      "name": "cdnjs / jsDelivr",
+      "sub": "Tone.js・VexFlow",
+      "ext": true,
+      "icon": "si:jsdelivr"
+     },
+     {
+      "name": "音源サンプル",
+      "sub": "Salamander・GM",
+      "ext": true,
+      "icon": "sound"
+     }
+    ],
+    "kind": "ext"
+   }
+  ]
+ },
+ {
+  "slug": "piano-studio",
+  "file": "arch-app",
+  "title": "Piano Studio のアプリケーション構成",
+  "tiers": [
+   {
+    "frame": "ブラウザの中（script の順が依存の順）",
+    "open": true
+   },
+   {
+    "name": "入口",
+    "boxes": [
+     {
+      "name": "main.js",
+      "sub": "組み立て・鍵盤の入力",
+      "icon": "file"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "初期化・入力"
+    }
+   },
+   {
+    "name": "機能",
+    "boxes": [
+     {
+      "name": "editor.js",
+      "sub": "曲の保存・パート",
+      "icon": "music"
+     },
+     {
+      "name": "arrange・rolledit",
+      "sub": "全体とロールの編集",
+      "icon": "music"
+     },
+     {
+      "name": "compose.js",
+      "sub": "AI 生成・伴奏づけ",
+      "icon": "chip"
+     },
+     {
+      "name": "playback.js",
+      "sub": "先読みして再生",
+      "icon": "sound"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "発音・描画・生成"
+    }
+   },
+   {
+    "name": "エンジン・描画・データ",
+    "boxes": [
+     {
+      "name": "piano.js",
+      "sub": "音色と発音",
+      "icon": "sound"
+     },
+     {
+      "name": "neural.js",
+      "sub": "Transformer / LSTM",
+      "key": true,
+      "icon": "chip"
+     },
+     {
+      "name": "visuals.js",
+      "sub": "五線と 8va/8vb",
+      "icon": "file"
+     },
+     {
+      "name": "curriculum.js",
+      "sub": "Tips 52 パート",
+      "icon": "file"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "音名・コードの定義"
+    }
+   },
+   {
+    "name": "基礎",
+    "boxes": [
+     {
+      "name": "music.js",
+      "sub": "コード理論と判定",
+      "icon": "file"
+     },
+     {
+      "name": "roll.js",
+      "sub": "ロールを記譜に変換",
+      "icon": "file"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "chess-ai",
+  "file": "arch-app",
+  "title": "Chess AI のアプリケーション構成",
+  "tiers": [
+   {
+    "frame": "Unity の中",
+    "open": true
+   },
+   {
+    "name": "対局の設定",
+    "boxes": [
+     {
+      "name": "GameSetting",
+      "sub": "人・AI・Stockfish",
+      "icon": "sliders"
+     },
+     {
+      "name": "AISetting",
+      "sub": "5 機能の ON/OFF",
+      "icon": "sliders"
+     }
+    ],
+    "kind": "ui"
+   },
+   {
+    "flow": {
+     "label": "手番で起動"
+    }
+   },
+   {
+    "name": "探索の実行",
+    "boxes": [
+     {
+      "name": "AIExecutor",
+      "sub": "時間で打ち切る",
+      "icon": "job"
+     },
+     {
+      "name": "Test",
+      "sub": "perft で手数を照合",
+      "icon": "check"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "探索を依頼"
+    }
+   },
+   {
+    "name": "探索エンジン",
+    "boxes": [
+     {
+      "name": "MyAI",
+      "sub": "αβ・反復深化",
+      "key": true,
+      "icon": "chip"
+     },
+     {
+      "name": "Evaluation",
+      "sub": "駒割・PST・終盤",
+      "icon": "chart"
+     },
+     {
+      "name": "MoveOrderer",
+      "sub": "有望な手を先に",
+      "icon": "route"
+     },
+     {
+      "name": "置換表",
+      "sub": "Zobrist・64MB",
+      "icon": "db"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "指す・戻す",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "盤面とルール",
+    "boxes": [
+     {
+      "name": "Board",
+      "sub": "mailbox・差分で更新",
+      "icon": "grid"
+     },
+     {
+      "name": "MoveGenerator",
+      "sub": "合法手の生成",
+      "icon": "route"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "変化を通知"
+    }
+   },
+   {
+    "name": "画面と音",
+    "boxes": [
+     {
+      "name": "BoardRenderer",
+      "sub": "盤・マウス入力",
+      "icon": "window"
+     },
+     {
+      "name": "Sound",
+      "sub": "手の種類ごとの音",
+      "icon": "sound"
+     }
+    ],
+    "kind": "ui"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "UCI（FEN・コマンド）",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "外部プロセス",
+    "boxes": [
+     {
+      "name": "stockfish.exe",
+      "sub": "対戦相手と perft の照合",
+      "ext": true,
+      "icon": "cpu"
+     }
+    ],
+    "kind": "ext"
+   }
+  ]
+ },
+ {
+  "slug": "mc-eso",
+  "file": "arch-app",
+  "title": "MC-ESO のアルゴリズム構成（1 世代の流れ）",
+  "tiers": [
+   {
+    "frame": "1 世代のループ",
+    "open": true
+   },
+   {
+    "name": "集団の状態",
+    "boxes": [
+     {
+      "name": "宿主集団",
+      "sub": "位置と評価値",
+      "icon": "users"
+     },
+     {
+      "name": "系統の共存",
+      "sub": "離れた最大 6 系統",
+      "icon": "users"
+     },
+     {
+      "name": "学習した共分散",
+      "sub": "成功した一歩から",
+      "icon": "spark"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "親を選ぶ"
+    }
+   },
+   {
+    "name": "地形の検知",
+    "boxes": [
+     {
+      "name": "チャネルルーター",
+      "sub": "悪条件・軸整列・間隙",
+      "icon": "route"
+     },
+     {
+      "name": "次元ゲート",
+      "sub": "2D で 0、10D で 1",
+      "icon": "route"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "配分の比率"
+    }
+   },
+   {
+    "name": "3 つの伝染チャネル",
+    "cols": 3,
+    "boxes": [
+     {
+      "name": "接触",
+      "sub": "近くを精密に",
+      "key": true,
+      "icon": "users"
+     },
+     {
+      "name": "飛沫",
+      "sub": "差分と交叉",
+      "icon": "users"
+     },
+     {
+      "name": "空気",
+      "sub": "遠くへ散布",
+      "icon": "users"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "子個体"
+    }
+   },
+   {
+    "name": "宿主の競合と σ の適応",
+    "boxes": [
+     {
+      "name": "淘汰と復元",
+      "sub": "下位 25% を入れ替え",
+      "icon": "users"
+     },
+     {
+      "name": "予報の子",
+      "sub": "谷底を 2 次式で予報",
+      "icon": "users"
+     },
+     {
+      "name": "σ の適応",
+      "sub": "改善で広げ停滞で狭める",
+      "icon": "spark"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "停滞したら"
+    }
+   },
+   {
+    "name": "停滞時の処置（集団に戻す）",
+    "boxes": [
+     {
+      "name": "スピルオーバー",
+      "sub": "上位を残して撒き直す",
+      "icon": "users"
+     },
+     {
+      "name": "組換えの波",
+      "sub": "CMA-ES で谷を詰める",
+      "ext": true,
+      "icon": "spark"
+     },
+     {
+      "name": "再集合の掃引",
+      "sub": "変数の分離を調べて走査",
+      "icon": "users"
+     }
+    ],
+    "kind": "app"
+   }
+  ]
+ },
+ {
+  "slug": "mc-eso",
+  "file": "arch-system",
+  "title": "MC-ESO の実験基盤",
+  "tiers": [
+   {
+    "name": "測定の指示",
+    "boxes": [
+     {
+      "name": "方針",
+      "sub": "採否と次の方針を決める",
+      "icon": "job"
+     },
+     {
+      "name": "測定ジョブ",
+      "sub": "コマンドと集計を明記",
+      "icon": "job"
+     }
+    ],
+    "kind": "dev"
+   },
+   {
+    "flow": {
+     "label": "上から順に実行"
+    }
+   },
+   {
+    "frame": "クラウドの正規環境",
+    "open": true
+   },
+   {
+    "name": "実行",
+    "boxes": [
+     {
+      "name": "run.sh",
+      "sub": "9 つの実験コマンド",
+      "icon": "job"
+     },
+     {
+      "name": "quick_check.py",
+      "sub": "関数×手法を並列に",
+      "icon": "si:python"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "関数×手法×試行"
+    }
+   },
+   {
+    "name": "手法とベンチマーク",
+    "boxes": [
+     {
+      "name": "MC-ESO",
+      "sub": "提案手法",
+      "key": true,
+      "icon": "spark"
+     },
+     {
+      "name": "比較手法",
+      "sub": "競技上位の手法ほか",
+      "ext": true,
+      "icon": "table"
+     },
+     {
+      "name": "BBOB-24",
+      "sub": "IOH 経由・2〜20 次元",
+      "ext": true,
+      "icon": "table"
+     },
+     {
+      "name": "CEC2022",
+      "sub": "10D・20D の検証用",
+      "ext": true,
+      "icon": "table"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "結果（数値）"
+    }
+   },
+   {
+    "name": "保存",
+    "boxes": [
+     {
+      "name": "runs/",
+      "sub": "git で共有・数値だけ",
+      "icon": "folder"
+     },
+     {
+      "name": "results/",
+      "sub": "PC ごと・図つき",
+      "icon": "folder"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "flow": {
+     "label": "CSV"
+    }
+   },
+   {
+    "name": "集計と公開",
+    "boxes": [
+     {
+      "name": "analyze_quick",
+      "sub": "3 指標と関数別の増減",
+      "icon": "chart"
+     },
+     {
+      "name": "cec_panel",
+      "sub": "固定パネルで順位",
+      "icon": "chart"
+     },
+     {
+      "name": "Results UI",
+      "sub": "Flask で結果を見る",
+      "icon": "si:flask"
+     },
+     {
+      "name": "docs/",
+      "sub": "確定値と現況の記録",
+      "icon": "folder"
+     }
+    ],
+    "kind": "dev"
+   }
+  ]
+ },
+ {
+  "slug": "automl-zero-llm",
+  "file": "arch-app",
+  "title": "AutoML-Zero × LLM のアルゴリズム構成",
+  "tiers": [
+   {
+    "name": "データセット",
+    "boxes": [
+     {
+      "name": "MNIST",
+      "sub": "11×11 入力・10 クラス",
+      "icon": "table"
+     },
+     {
+      "name": "回帰 3 種",
+      "sub": "二次・sin cos・減衰",
+      "icon": "table"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "flow": {
+     "label": "入力と正解"
+    }
+   },
+   {
+    "frame": "C++ の探索系",
+    "open": true
+   },
+   {
+    "name": "個体（仮想機械）",
+    "cols": 3,
+    "boxes": [
+     {
+      "name": "Setup",
+      "sub": "初期化",
+      "icon": "code"
+     },
+     {
+      "name": "Predict",
+      "sub": "予測",
+      "icon": "code"
+     },
+     {
+      "name": "Learn",
+      "sub": "誤差で更新",
+      "icon": "code"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "name": "",
+    "boxes": [
+     {
+      "name": "共有メモリ",
+      "sub": "スカラ・ベクトル・行列と 61 の演算子",
+      "icon": "db"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "適合度"
+    }
+   },
+   {
+    "name": "進化ループ",
+    "boxes": [
+     {
+      "name": "親の選択",
+      "sub": "トーナメント・順位",
+      "icon": "spark"
+     },
+     {
+      "name": "ランダム変異",
+      "sub": "命令の追加・削除・書換",
+      "icon": "spark"
+     },
+     {
+      "name": "世代交代",
+      "sub": "RE・(μ+λ)・(μ,λ)",
+      "icon": "spark"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "200 世代ごとにコードを渡す",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "LLM による変異",
+    "boxes": [
+     {
+      "name": "プロンプト生成",
+      "sub": "演算子・規約・データ",
+      "icon": "chip"
+     },
+     {
+      "name": "llm_mutate",
+      "sub": "応答を子個体に戻す",
+      "key": true,
+      "icon": "chip"
+     }
+    ],
+    "kind": "app"
+   }
+  ]
+ },
+ {
+  "slug": "automl-zero-llm",
+  "file": "arch-system",
+  "title": "AutoML-Zero × LLM の実験基盤",
+  "tiers": [
+   {
+    "name": "外部の LLM API",
+    "boxes": [
+     {
+      "name": "Gemini API",
+      "sub": "Flash 系",
+      "ext": true,
+      "icon": "si:googlegemini"
+     },
+     {
+      "name": "OpenAI API",
+      "sub": "gpt-5-mini ほか",
+      "ext": true,
+      "icon": "chip"
+     }
+    ],
+    "kind": "ext"
+   },
+   {
+    "flow": {
+     "label": "プロンプト・変異案",
+     "dir": "both"
+    }
+   },
+   {
+    "frame": "自分の PC",
+    "open": true
+   },
+   {
+    "name": "LLM 連携（Python）",
+    "boxes": [
+     {
+      "name": "llm.py",
+      "sub": "モデル名で呼び先を切替",
+      "icon": "si:python"
+     },
+     {
+      "name": "入出力の txt",
+      "sub": "C++ とのやり取り",
+      "icon": "file"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "コード・子個体",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "探索系（C++）",
+    "boxes": [
+     {
+      "name": "実験条件",
+      "sub": "4 条件を順に実行",
+      "icon": "job"
+     },
+     {
+      "name": "進化ループ",
+      "sub": "世代ごとに評価・保存",
+      "key": true,
+      "icon": "spark"
+     },
+     {
+      "name": "固定シード",
+      "sub": "条件ごとに乱数を戻す",
+      "icon": "check"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "履歴と最良個体"
+    }
+   },
+   {
+    "name": "結果と集計",
+    "boxes": [
+     {
+      "name": "record/",
+      "sub": "世代ごとの記録・CSV",
+      "icon": "folder"
+     },
+     {
+      "name": "plot_graph.py",
+      "sub": "収束曲線と予測",
+      "icon": "si:python"
+     },
+     {
+      "name": "analyze_results",
+      "sub": "箱ひげ図・U 検定",
+      "icon": "chart"
+     }
+    ],
+    "kind": "dev"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "michishirube",
+  "file": "arch-app",
+  "title": "ツミアゲのアプリケーション構成",
+  "tiers": [
+   {
+    "frame": "iPhone の中",
+    "open": true
+   },
+   {
+    "name": "画面（SwiftUI）",
+    "boxes": [
+     {
+      "name": "5 つのタブ",
+      "sub": "今日・目標・統計ほか",
+      "icon": "window"
+     },
+     {
+      "name": "Swift Charts",
+      "sub": "統計のグラフ",
+      "ext": true,
+      "icon": "si:swift"
+     }
+    ],
+    "kind": "ui"
+   },
+   {
+    "flow": {
+     "label": "操作・再描画",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "状態とサービス",
+    "boxes": [
+     {
+      "name": "AppModel",
+      "sub": "@Observable で一元化",
+      "icon": "code"
+     },
+     {
+      "name": "StudyTimer",
+      "sub": "開始時刻から計測",
+      "icon": "clock"
+     },
+     {
+      "name": "BgmPlayer",
+      "sub": "再生とダウンロード",
+      "icon": "sound"
+     },
+     {
+      "name": "Notifications",
+      "sub": "通知を組み直す",
+      "icon": "bell"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "スナップショット・書き込み",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "TsumiageCore（Swift Package）",
+    "boxes": [
+     {
+      "name": "Scheduler",
+      "sub": "ノルマを毎回計算",
+      "key": true,
+      "icon": "job"
+     },
+     {
+      "name": "Derived",
+      "sub": "集計と見通し",
+      "icon": "chart"
+     },
+     {
+      "name": "AppDatabase",
+      "sub": "GRDB で読み書き",
+      "icon": "db"
+     },
+     {
+      "name": "Backup",
+      "sub": "JSON の書き出し・復元",
+      "icon": "file"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "SQL",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "端末の保存先",
+    "boxes": [
+     {
+      "name": "SQLite",
+      "sub": "記録と設定のすべて（計画は保存しない）",
+      "icon": "si:sqlite"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "michishirube",
+  "file": "arch-system",
+  "title": "ツミアゲのシステム構成",
+  "tiers": [
+   {
+    "frame": "iPhone の中",
+    "open": true
+   },
+   {
+    "name": "iOS の機能",
+    "boxes": [
+     {
+      "name": "ローカル通知",
+      "sub": "毎日・学習時刻・予定",
+      "ext": true,
+      "icon": "bell"
+     },
+     {
+      "name": "AVFoundation",
+      "sub": "画面を消しても再生",
+      "ext": true,
+      "icon": "sound"
+     }
+    ],
+    "kind": "ext"
+   },
+   {
+    "flow": {
+     "label": "予約・再生",
+     "dir": "up"
+    }
+   },
+   {
+    "name": "アプリ",
+    "boxes": [
+     {
+      "name": "ツミアゲ",
+      "sub": "SwiftUI・iOS 17 以上",
+      "key": true,
+      "icon": "phone"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "読み書き",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "端末の保存先",
+    "boxes": [
+     {
+      "name": "SQLite",
+      "sub": "記録・設定のすべて",
+      "icon": "si:sqlite"
+     },
+     {
+      "name": "BGM ファイル",
+      "sub": "同梱 12 曲と取得済み",
+      "icon": "sound"
+     },
+     {
+      "name": "JSON バックアップ",
+      "sub": "共有シートで渡す",
+      "icon": "file"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "close": true
+   },
+   {
+    "flow": {
+     "label": "曲を選んだときだけ取得",
+     "dir": "up"
+    }
+   },
+   {
+    "name": "ネットの先",
+    "boxes": [
+     {
+      "name": "GitHub Releases",
+      "sub": "追加 BGM の配布",
+      "ext": true,
+      "icon": "si:github"
+     },
+     {
+      "name": "incompetech",
+      "sub": "予備の取得元",
+      "ext": true,
+      "icon": "globe"
+     }
+    ],
+    "kind": "ext"
+   }
+  ]
+ },
+ {
+  "slug": "tabishiori",
+  "file": "arch-app",
+  "title": "タビシオリのアプリケーション構成",
+  "tiers": [
+   {
+    "frame": "iPhone の中",
+    "open": true
+   },
+   {
+    "name": "画面（SwiftUI）",
+    "boxes": [
+     {
+      "name": "しおりのタブ",
+      "sub": "日程・地図・費用ほか",
+      "icon": "window"
+     },
+     {
+      "name": "MapKit",
+      "sub": "地図・検索・ルート",
+      "ext": true,
+      "icon": "si:apple"
+     }
+    ],
+    "kind": "ui"
+   },
+   {
+    "flow": {
+     "label": "操作・観測",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "状態とサービス",
+    "boxes": [
+     {
+      "name": "AppModel",
+      "sub": "DB と保管庫を持つ",
+      "icon": "code"
+     },
+     {
+      "name": "同期の係",
+      "sub": "開く・直す・戻るとき",
+      "icon": "route"
+     },
+     {
+      "name": "為替・天気",
+      "sub": "URLSession で取得",
+      "icon": "cloud"
+     },
+     {
+      "name": "AppLock",
+      "sub": "Face ID で施錠",
+      "icon": "lock"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "書き込み・観測",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "TabishioriCore（Swift Package）",
+    "boxes": [
+     {
+      "name": "計算",
+      "sub": "日程・金額・地域",
+      "icon": "chart"
+     },
+     {
+      "name": "Store 群",
+      "sub": "しおり単位で観測",
+      "icon": "db"
+     },
+     {
+      "name": "TripSync",
+      "sub": "受信→取り込み→送信",
+      "icon": "route"
+     },
+     {
+      "name": "CryptoVault",
+      "sub": "添付の暗号化",
+      "key": true,
+      "icon": "lock"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "読み書き",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "端末の保存先",
+    "cols": 3,
+    "boxes": [
+     {
+      "name": "SQLite",
+      "sub": "しおり全体",
+      "icon": "si:sqlite"
+     },
+     {
+      "name": "vault/",
+      "sub": "暗号化添付",
+      "icon": "lock"
+     },
+     {
+      "name": "Keychain",
+      "sub": "保管庫の鍵",
+      "ext": true,
+      "icon": "lock"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "close": true
+   }
+  ]
+ },
+ {
+  "slug": "tabishiori",
+  "file": "arch-system",
+  "title": "タビシオリのシステム構成",
+  "tiers": [
+   {
+    "name": "ネットの先",
+    "boxes": [
+     {
+      "name": "Supabase",
+      "sub": "共有したしおりの同期",
+      "ext": true,
+      "icon": "si:supabase"
+     },
+     {
+      "name": "Apple MapKit",
+      "sub": "地図・検索・ルート",
+      "ext": true,
+      "icon": "si:apple"
+     },
+     {
+      "name": "Open-Meteo",
+      "sub": "予定の日の天気",
+      "ext": true,
+      "icon": "globe"
+     },
+     {
+      "name": "Frankfurter",
+      "sub": "主な通貨のレート",
+      "ext": true,
+      "icon": "globe"
+     }
+    ],
+    "kind": "ext"
+   },
+   {
+    "flow": {
+     "label": "暗号化した行・座標・通貨",
+     "dir": "both"
+    }
+   },
+   {
+    "frame": "iPhone の中",
+    "open": true
+   },
+   {
+    "name": "アプリ",
+    "boxes": [
+     {
+      "name": "タビシオリ",
+      "sub": "SwiftUI・iOS 17 以上",
+      "icon": "phone"
+     },
+     {
+      "name": "SyncCrypto",
+      "sub": "共有コードから鍵を作る",
+      "key": true,
+      "icon": "lock"
+     },
+     {
+      "name": "CryptoVault",
+      "sub": "添付を暗号化",
+      "icon": "lock"
+     },
+     {
+      "name": "位置・本人確認",
+      "sub": "位置情報・Face ID",
+      "ext": true,
+      "icon": "lock"
+     }
+    ],
+    "kind": "app"
+   },
+   {
+    "flow": {
+     "label": "暗号化して保存",
+     "dir": "both"
+    }
+   },
+   {
+    "name": "端末の保存先",
+    "boxes": [
+     {
+      "name": "SQLite",
+      "sub": "しおりの中身すべて",
+      "icon": "si:sqlite"
+     },
+     {
+      "name": "vault/",
+      "sub": "AES-256-GCM で保存",
+      "icon": "lock"
+     },
+     {
+      "name": "Keychain",
+      "sub": "保管庫の鍵",
+      "ext": true,
+      "icon": "lock"
+     },
+     {
+      "name": "一時ファイル",
+      "sub": "見ている間だけ平文",
+      "icon": "folder"
+     }
+    ],
+    "kind": "data"
+   },
+   {
+    "close": true
+   }
+  ]
+ }
+]

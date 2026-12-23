@@ -1,57 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 538" width="360" height="538" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 690" width="360" height="690" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
 <title>タビシオリのアプリケーション構成</title>
-<defs><marker id="tabishiori-arch-app-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
-<rect class="d-bg" width="360" height="538" fill="#0f1116"/>
-<rect class="d-frame" x="8" y="10" width="344" height="512" fill="#0a0b0e" stroke="#232733"/>
-<text class="d-frame-label" x="342" y="25" text-anchor="end" font-size="12" fill="#6b7382">iPhone の中</text>
-<text class="d-tier" x="20" y="44" font-size="12" fill="#6b7382">画面（SwiftUI）</text>
-<rect class="d-box" x="20.0" y="52" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="71" font-size="13" fill="#e9ecf1">しおりのタブ</text>
-<text class="d-sub" x="31.0" y="88" font-size="12" fill="#9aa2b0">日程・地図・費用ほか</text>
-<rect class="d-ext" x="184.0" y="52" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="195.0" y="71" font-size="13" fill="#9aa2b0">MapKit</text>
-<text class="d-sub" x="195.0" y="88" font-size="12" fill="#9aa2b0">地図・検索・ルート</text>
-<line class="d-line" x1="60" y1="103" x2="60" y2="129" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#tabishiori-arch-app-ah)" marker-end="url(#tabishiori-arch-app-ah)"/>
-<text class="d-flow" x="72" y="120.0" font-size="12" fill="#9aa2b0">操作・観測</text>
-<text class="d-tier" x="20" y="146" font-size="12" fill="#6b7382">状態とサービス</text>
-<rect class="d-box" x="20.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="173" font-size="13" fill="#e9ecf1">AppModel</text>
-<text class="d-sub" x="31.0" y="190" font-size="12" fill="#9aa2b0">DB と保管庫を持つ</text>
-<rect class="d-box" x="184.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="173" font-size="13" fill="#e9ecf1">同期の係</text>
-<text class="d-sub" x="195.0" y="190" font-size="12" fill="#9aa2b0">開く・直す・戻るとき</text>
-<rect class="d-box" x="20.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="227" font-size="13" fill="#e9ecf1">為替・天気</text>
-<text class="d-sub" x="31.0" y="244" font-size="12" fill="#9aa2b0">URLSession で取得</text>
-<rect class="d-box" x="184.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="227" font-size="13" fill="#e9ecf1">AppLock</text>
-<text class="d-sub" x="195.0" y="244" font-size="12" fill="#9aa2b0">Face ID で施錠</text>
-<line class="d-line" x1="60" y1="259" x2="60" y2="285" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#tabishiori-arch-app-ah)" marker-end="url(#tabishiori-arch-app-ah)"/>
-<text class="d-flow" x="72" y="276.0" font-size="12" fill="#9aa2b0">書き込み・観測</text>
-<text class="d-tier" x="20" y="302" font-size="12" fill="#6b7382">TabishioriCore（Swift Package）</text>
-<rect class="d-box" x="20.0" y="310" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="329" font-size="13" fill="#e9ecf1">計算</text>
-<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">日程・金額・地域</text>
-<rect class="d-box" x="184.0" y="310" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="329" font-size="13" fill="#e9ecf1">Store 群</text>
-<text class="d-sub" x="195.0" y="346" font-size="12" fill="#9aa2b0">しおり単位で観測</text>
-<rect class="d-box" x="20.0" y="364" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="383" font-size="13" fill="#e9ecf1">TripSync</text>
-<text class="d-sub" x="31.0" y="400" font-size="12" fill="#9aa2b0">受信→取り込み→送信</text>
-<rect class="d-box" x="184.0" y="364" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<rect class="d-key" x="184.0" y="364" width="3" height="46" fill="#5a89df"/>
-<text class="d-name" x="195.0" y="383" font-size="13" fill="#e9ecf1">CryptoVault</text>
-<text class="d-sub" x="195.0" y="400" font-size="12" fill="#9aa2b0">添付の暗号化</text>
-<line class="d-line" x1="60" y1="415" x2="60" y2="441" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#tabishiori-arch-app-ah)" marker-end="url(#tabishiori-arch-app-ah)"/>
-<text class="d-flow" x="72" y="432.0" font-size="12" fill="#9aa2b0">読み書き</text>
-<text class="d-tier" x="20" y="458" font-size="12" fill="#6b7382">端末の保存先</text>
-<rect class="d-box" x="20.0" y="466" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="485" font-size="13" fill="#e9ecf1">SQLite</text>
-<text class="d-sub" x="31.0" y="502" font-size="12" fill="#9aa2b0">しおり全体</text>
-<rect class="d-box" x="129.3" y="466" width="101.3" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="140.3" y="485" font-size="13" fill="#e9ecf1">vault/</text>
-<text class="d-sub" x="140.3" y="502" font-size="12" fill="#9aa2b0">暗号化添付</text>
-<rect class="d-ext" x="238.7" y="466" width="101.3" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="249.7" y="485" font-size="13" fill="#9aa2b0">Keychain</text>
-<text class="d-sub" x="249.7" y="502" font-size="12" fill="#9aa2b0">保管庫の鍵</text>
+<defs><marker id="tabishiori-arch-app-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="690" fill="#0f1116"/>
+<rect x="6" y="6" width="348" height="674" rx="10" fill="#e9ecf1" fill-opacity="0.035" stroke="#363c4b"/>
+<path transform="translate(15 12) scale(0.625)" d="M7.5 2.5h9v19h-9zM11 18.5h2" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="24" font-size="12" font-weight="600" fill="#9aa2b0">iPhone の中</text>
+<rect x="14" y="34" width="332" height="92" rx="8" fill="#5b9cf5" fill-opacity="0.09" stroke="#5b9cf5" stroke-opacity="0.55"/>
+<text x="24" y="49" font-size="12" font-weight="600" fill="#5b9cf5">画面（SwiftUI）</text>
+<rect x="22" y="56" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="65" width="26" height="26" rx="6" fill="#5b9cf5" fill-opacity="0.18"/>
+<path transform="translate(35 70) scale(0.667)" d="M3 4.5h18v14H3zM3 8.5h18M6 6.5h1M8.5 6.5h1" fill="none" stroke="#5b9cf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="75" font-size="13" font-weight="500" fill="#e9ecf1">しおりのタブ</text>
+<text x="62" y="92" font-size="12" fill="#9aa2b0">日程・地図・</text>
+<text x="62" y="106" font-size="12" fill="#9aa2b0">費用ほか</text>
+<rect x="183" y="56" width="155" height="62" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="191" y="65" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(196 70) scale(0.667)" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" fill="#e9ecf1"/>
+<text x="223" y="75" font-size="13" font-weight="500" fill="#9aa2b0">MapKit</text>
+<text x="223" y="92" font-size="12" fill="#9aa2b0">地図・検索・ルート</text>
+<line x1="180" y1="129" x2="180" y2="159" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#tabishiori-arch-app-ah)" marker-end="url(#tabishiori-arch-app-ah)"/>
+<rect x="142" y="134" width="76" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="148" text-anchor="middle" font-size="12" fill="#9aa2b0">操作・観測</text>
+<rect x="14" y="162" width="332" height="160" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="177" font-size="12" font-weight="600" fill="#a283f0">状態とサービス</text>
+<rect x="22" y="184" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="193" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 198) scale(0.667)" d="M8 7 3 12l5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="203" font-size="13" font-weight="500" fill="#e9ecf1">AppModel</text>
+<text x="62" y="220" font-size="12" fill="#9aa2b0">DB と保管庫を持つ</text>
+<rect x="183" y="184" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="193" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 198) scale(0.667)" d="M3 12h6M9 12l6-6h6M9 12l6 6h6M9 12h12" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="203" font-size="13" font-weight="500" fill="#e9ecf1">同期の係</text>
+<text x="223" y="220" font-size="12" fill="#9aa2b0">開く・直す・</text>
+<text x="223" y="234" font-size="12" fill="#9aa2b0">戻るとき</text>
+<rect x="22" y="252" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="261" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 266) scale(0.667)" d="M7 18.5h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5-1A4.5 4.5 0 0 0 7 18.5z" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="271" font-size="13" font-weight="500" fill="#e9ecf1">為替・天気</text>
+<text x="62" y="288" font-size="12" fill="#9aa2b0">URLSession</text>
+<text x="62" y="302" font-size="12" fill="#9aa2b0">で取得</text>
+<rect x="183" y="252" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="261" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 266) scale(0.667)" d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="271" font-size="13" font-weight="500" fill="#e9ecf1">AppLock</text>
+<text x="223" y="288" font-size="12" fill="#9aa2b0">Face ID で施錠</text>
+<line x1="180" y1="325" x2="180" y2="355" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#tabishiori-arch-app-ah)" marker-end="url(#tabishiori-arch-app-ah)"/>
+<rect x="130" y="330" width="100" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="344" text-anchor="middle" font-size="12" fill="#9aa2b0">書き込み・観測</text>
+<rect x="14" y="358" width="332" height="146" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="373" font-size="12" font-weight="600" fill="#a283f0">TabishioriCore（Swift Package）</text>
+<rect x="22" y="380" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="389" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 394) scale(0.667)" d="M4 3.5v16.5h16.5M8 16v-5M12 16V7M16 16v-7" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="399" font-size="13" font-weight="500" fill="#e9ecf1">計算</text>
+<text x="62" y="416" font-size="12" fill="#9aa2b0">日程・金額・地域</text>
+<rect x="183" y="380" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="389" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 394) scale(0.667)" d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="399" font-size="13" font-weight="500" fill="#e9ecf1">Store 群</text>
+<text x="223" y="416" font-size="12" fill="#9aa2b0">しおり単位で観測</text>
+<rect x="22" y="434" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="443" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 448) scale(0.667)" d="M3 12h6M9 12l6-6h6M9 12l6 6h6M9 12h12" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="453" font-size="13" font-weight="500" fill="#e9ecf1">TripSync</text>
+<text x="62" y="470" font-size="12" fill="#9aa2b0">受信→</text>
+<text x="62" y="484" font-size="12" fill="#9aa2b0">取り込み→送信</text>
+<rect x="183" y="434" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#5a89df" stroke-width="1.6"/>
+<rect x="191" y="443" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 448) scale(0.667)" d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="453" font-size="13" font-weight="500" fill="#e9ecf1">CryptoVault</text>
+<text x="223" y="470" font-size="12" fill="#9aa2b0">添付の暗号化</text>
+<line x1="180" y1="507" x2="180" y2="537" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#tabishiori-arch-app-ah)" marker-end="url(#tabishiori-arch-app-ah)"/>
+<rect x="148" y="512" width="64" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="526" text-anchor="middle" font-size="12" fill="#9aa2b0">読み書き</text>
+<rect x="14" y="540" width="332" height="132" rx="8" fill="#4fbf87" fill-opacity="0.09" stroke="#4fbf87" stroke-opacity="0.55"/>
+<text x="24" y="555" font-size="12" font-weight="600" fill="#4fbf87">端末の保存先</text>
+<rect x="22" y="562" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="571" width="26" height="26" rx="6" fill="#4fbf87" fill-opacity="0.18"/>
+<path transform="translate(35 576) scale(0.667)" d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z" fill="#e9ecf1"/>
+<text x="62" y="581" font-size="13" font-weight="500" fill="#e9ecf1">SQLite</text>
+<text x="62" y="598" font-size="12" fill="#9aa2b0">しおり全体</text>
+<rect x="183" y="562" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="571" width="26" height="26" rx="6" fill="#4fbf87" fill-opacity="0.18"/>
+<path transform="translate(196 576) scale(0.667)" d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2" fill="none" stroke="#4fbf87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="581" font-size="13" font-weight="500" fill="#e9ecf1">vault/</text>
+<text x="223" y="598" font-size="12" fill="#9aa2b0">暗号化添付</text>
+<rect x="22" y="616" width="316" height="48" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="30" y="625" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(35 630) scale(0.667)" d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="635" font-size="13" font-weight="500" fill="#9aa2b0">Keychain</text>
+<text x="62" y="652" font-size="12" fill="#9aa2b0">保管庫の鍵</text>
 </svg>

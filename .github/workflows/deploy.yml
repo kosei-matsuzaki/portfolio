@@ -36,6 +36,10 @@ jobs:
       - name: Check asset references
         run: npm run check -- --refs
 
+      # 構成図の SVG が specs.json・@theme の色・projects.ts の作品の色から描き直してあるか
+      - name: Check diagrams
+        run: npm run diagrams -- --check
+
       - name: Build (static export)
         run: npm run build
         env:

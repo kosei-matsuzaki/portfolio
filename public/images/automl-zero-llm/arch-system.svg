@@ -1,48 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 538" width="360" height="538" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 662" width="360" height="662" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
 <title>AutoML-Zero × LLM の実験基盤</title>
-<defs><marker id="automl-zero-llm-arch-system-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
-<rect class="d-bg" width="360" height="538" fill="#0f1116"/>
-<rect class="d-frame" x="8" y="112" width="344" height="410" fill="#0a0b0e" stroke="#232733"/>
-<text class="d-frame-label" x="342" y="127" text-anchor="end" font-size="12" fill="#6b7382">自分の PC</text>
-<text class="d-tier" x="10" y="22" font-size="12" fill="#6b7382">外部の LLM API</text>
-<rect class="d-ext" x="10.0" y="30" width="166.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="21.0" y="49" font-size="13" fill="#9aa2b0">Gemini API</text>
-<text class="d-sub" x="21.0" y="66" font-size="12" fill="#9aa2b0">Flash 系</text>
-<rect class="d-ext" x="184.0" y="30" width="166.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="195.0" y="49" font-size="13" fill="#9aa2b0">OpenAI API</text>
-<text class="d-sub" x="195.0" y="66" font-size="12" fill="#9aa2b0">gpt-5-mini ほか</text>
-<line class="d-line" x1="60" y1="81" x2="60" y2="107" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#automl-zero-llm-arch-system-ah)" marker-end="url(#automl-zero-llm-arch-system-ah)"/>
-<text class="d-flow" x="72" y="98.0" font-size="12" fill="#9aa2b0">プロンプト・変異案</text>
-<text class="d-tier" x="20" y="146" font-size="12" fill="#6b7382">LLM 連携（Python）</text>
-<rect class="d-box" x="20.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="173" font-size="13" fill="#e9ecf1">llm.py</text>
-<text class="d-sub" x="31.0" y="190" font-size="12" fill="#9aa2b0">モデル名で呼び先を切替</text>
-<rect class="d-box" x="184.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="173" font-size="13" fill="#e9ecf1">入出力の txt</text>
-<text class="d-sub" x="195.0" y="190" font-size="12" fill="#9aa2b0">C++ とのやり取り</text>
-<line class="d-line" x1="60" y1="205" x2="60" y2="231" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#automl-zero-llm-arch-system-ah)" marker-end="url(#automl-zero-llm-arch-system-ah)"/>
-<text class="d-flow" x="72" y="222.0" font-size="12" fill="#9aa2b0">コード・子個体</text>
-<text class="d-tier" x="20" y="248" font-size="12" fill="#6b7382">探索系（C++）</text>
-<rect class="d-box" x="20.0" y="256" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="275" font-size="13" fill="#e9ecf1">実験条件</text>
-<text class="d-sub" x="31.0" y="292" font-size="12" fill="#9aa2b0">4 条件を順に実行</text>
-<rect class="d-box" x="184.0" y="256" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<rect class="d-key" x="184.0" y="256" width="3" height="46" fill="#9aa2b0"/>
-<text class="d-name" x="195.0" y="275" font-size="13" fill="#e9ecf1">進化ループ</text>
-<text class="d-sub" x="195.0" y="292" font-size="12" fill="#9aa2b0">世代ごとに評価・保存</text>
-<rect class="d-box" x="20.0" y="310" width="320" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="329" font-size="13" fill="#e9ecf1">固定シード</text>
-<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">条件ごとに乱数を戻す</text>
-<line class="d-line" x1="60" y1="361" x2="60" y2="387" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#automl-zero-llm-arch-system-ah)"/>
-<text class="d-flow" x="72" y="378.0" font-size="12" fill="#9aa2b0">履歴と最良個体</text>
-<text class="d-tier" x="20" y="404" font-size="12" fill="#6b7382">結果と集計</text>
-<rect class="d-box" x="20.0" y="412" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="431" font-size="13" fill="#e9ecf1">record/</text>
-<text class="d-sub" x="31.0" y="448" font-size="12" fill="#9aa2b0">世代ごとの記録・CSV</text>
-<rect class="d-box" x="184.0" y="412" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="431" font-size="13" fill="#e9ecf1">plot_graph.py</text>
-<text class="d-sub" x="195.0" y="448" font-size="12" fill="#9aa2b0">収束曲線と予測</text>
-<rect class="d-box" x="20.0" y="466" width="320" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="485" font-size="13" fill="#e9ecf1">analyze_results</text>
-<text class="d-sub" x="31.0" y="502" font-size="12" fill="#9aa2b0">箱ひげ図・U 検定</text>
+<defs><marker id="automl-zero-llm-arch-system-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="662" fill="#0f1116"/>
+<rect x="6" y="120" width="348" height="532" rx="10" fill="#e9ecf1" fill-opacity="0.035" stroke="#363c4b"/>
+<path transform="translate(15 126) scale(0.625)" d="M5 5h14v10H5zM2.5 19h19l-2-4h-15z" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="138" font-size="12" font-weight="600" fill="#9aa2b0">自分の PC</text>
+<rect x="6" y="6" width="348" height="78" rx="8" fill="#8b93a3" fill-opacity="0.09" stroke="#8b93a3" stroke-opacity="0.55"/>
+<text x="16" y="21" font-size="12" font-weight="600" fill="#8b93a3">外部の LLM API</text>
+<rect x="14" y="28" width="163" height="48" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="22" y="37" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(27 42) scale(0.667)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="#8E75B2"/>
+<text x="54" y="47" font-size="13" font-weight="500" fill="#9aa2b0">Gemini API</text>
+<text x="54" y="64" font-size="12" fill="#9aa2b0">Flash 系</text>
+<rect x="183" y="28" width="163" height="48" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="191" y="37" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(196 42) scale(0.667)" d="M7 7h10v10H7zM10 10h4v4h-4zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="47" font-size="13" font-weight="500" fill="#9aa2b0">OpenAI API</text>
+<text x="223" y="64" font-size="12" fill="#9aa2b0">gpt-5-mini ほか</text>
+<line x1="180" y1="87" x2="180" y2="117" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#automl-zero-llm-arch-system-ah)" marker-end="url(#automl-zero-llm-arch-system-ah)"/>
+<rect x="118" y="92" width="124" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="106" text-anchor="middle" font-size="12" fill="#9aa2b0">プロンプト・変異案</text>
+<rect x="14" y="148" width="332" height="92" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="163" font-size="12" font-weight="600" fill="#a283f0">LLM 連携（Python）</text>
+<rect x="22" y="170" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="179" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 184) scale(0.667)" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" fill="#3776AB"/>
+<text x="62" y="189" font-size="13" font-weight="500" fill="#e9ecf1">llm.py</text>
+<text x="62" y="206" font-size="12" fill="#9aa2b0">モデル名で</text>
+<text x="62" y="220" font-size="12" fill="#9aa2b0">呼び先を切替</text>
+<rect x="183" y="170" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="179" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 184) scale(0.667)" d="M6 2.5h8l5 5V21.5H6zM14 2.5v5h5M9 13h7M9 17h5" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="189" font-size="13" font-weight="500" fill="#e9ecf1">入出力の txt</text>
+<text x="223" y="206" font-size="12" fill="#9aa2b0">C++ とのやり取り</text>
+<line x1="180" y1="243" x2="180" y2="273" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#automl-zero-llm-arch-system-ah)" marker-end="url(#automl-zero-llm-arch-system-ah)"/>
+<rect x="130" y="248" width="100" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="262" text-anchor="middle" font-size="12" fill="#9aa2b0">コード・子個体</text>
+<rect x="14" y="276" width="332" height="146" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="291" font-size="12" font-weight="600" fill="#a283f0">探索系（C++）</text>
+<rect x="22" y="298" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="307" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 312) scale(0.667)" d="M3 4.5h18v15H3zM7 9.5l3 2.5-3 2.5M12.5 15h4.5" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="317" font-size="13" font-weight="500" fill="#e9ecf1">実験条件</text>
+<text x="62" y="334" font-size="12" fill="#9aa2b0">4 条件を順に実行</text>
+<rect x="183" y="298" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#e9ecf1" stroke-width="1.6"/>
+<rect x="191" y="307" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 312) scale(0.667)" d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9zM18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="317" font-size="13" font-weight="500" fill="#e9ecf1">進化ループ</text>
+<text x="223" y="334" font-size="12" fill="#9aa2b0">世代ごとに</text>
+<text x="223" y="348" font-size="12" fill="#9aa2b0">評価・保存</text>
+<rect x="22" y="366" width="316" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="375" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 380) scale(0.667)" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 12.2l2.8 2.8L16.2 9.5" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="385" font-size="13" font-weight="500" fill="#e9ecf1">固定シード</text>
+<text x="62" y="402" font-size="12" fill="#9aa2b0">条件ごとに乱数を戻す</text>
+<line x1="180" y1="425" x2="180" y2="455" stroke="#9aa2b0" stroke-width="1.3" marker-end="url(#automl-zero-llm-arch-system-ah)"/>
+<rect x="130" y="430" width="100" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="444" text-anchor="middle" font-size="12" fill="#9aa2b0">履歴と最良個体</text>
+<rect x="14" y="458" width="332" height="186" rx="8" fill="#e39a4b" fill-opacity="0.09" stroke="#e39a4b" stroke-opacity="0.55"/>
+<text x="24" y="473" font-size="12" font-weight="600" fill="#e39a4b">結果と集計</text>
+<rect x="22" y="480" width="316" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="489" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(35 494) scale(0.667)" d="M3 6.5h6l2 2.5h10v10.5H3z" fill="none" stroke="#e39a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="499" font-size="13" font-weight="500" fill="#e9ecf1">record/</text>
+<text x="62" y="516" font-size="12" fill="#9aa2b0">世代ごとの記録・CSV</text>
+<rect x="22" y="534" width="316" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="543" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(35 548) scale(0.667)" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" fill="#3776AB"/>
+<text x="62" y="553" font-size="13" font-weight="500" fill="#e9ecf1">plot_graph.py</text>
+<text x="62" y="570" font-size="12" fill="#9aa2b0">収束曲線と予測</text>
+<rect x="22" y="588" width="316" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="597" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(35 602) scale(0.667)" d="M4 3.5v16.5h16.5M8 16v-5M12 16V7M16 16v-7" fill="none" stroke="#e39a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="607" font-size="13" font-weight="500" fill="#e9ecf1">analyze_results</text>
+<text x="62" y="624" font-size="12" fill="#9aa2b0">箱ひげ図・U 検定</text>
 </svg>

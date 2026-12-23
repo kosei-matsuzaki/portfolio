@@ -1,63 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 764" width="360" height="764" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
 <title>MC-ESO の実験基盤</title>
-<defs><marker id="mc-eso-arch-system-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
-<rect class="d-bg" width="360" height="640" fill="#0f1116"/>
-<rect class="d-frame" x="8" y="112" width="344" height="254" fill="#0a0b0e" stroke="#232733"/>
-<text class="d-frame-label" x="342" y="127" text-anchor="end" font-size="12" fill="#6b7382">クラウドの正規環境</text>
-<text class="d-tier" x="10" y="22" font-size="12" fill="#6b7382">測定の指示</text>
-<rect class="d-box" x="10.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="21.0" y="49" font-size="13" fill="#e9ecf1">方針</text>
-<text class="d-sub" x="21.0" y="66" font-size="12" fill="#9aa2b0">採否と次の方針を決める</text>
-<rect class="d-box" x="184.0" y="30" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="49" font-size="13" fill="#e9ecf1">測定ジョブ</text>
-<text class="d-sub" x="195.0" y="66" font-size="12" fill="#9aa2b0">コマンドと集計を明記</text>
-<line class="d-line" x1="60" y1="81" x2="60" y2="107" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
-<text class="d-flow" x="72" y="98.0" font-size="12" fill="#9aa2b0">上から順に実行</text>
-<text class="d-tier" x="20" y="146" font-size="12" fill="#6b7382">実行</text>
-<rect class="d-box" x="20.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="173" font-size="13" fill="#e9ecf1">run.sh</text>
-<text class="d-sub" x="31.0" y="190" font-size="12" fill="#9aa2b0">9 つの実験コマンド</text>
-<rect class="d-box" x="184.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="173" font-size="13" fill="#e9ecf1">quick_check.py</text>
-<text class="d-sub" x="195.0" y="190" font-size="12" fill="#9aa2b0">関数×手法を並列に</text>
-<line class="d-line" x1="60" y1="205" x2="60" y2="231" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
-<text class="d-flow" x="72" y="222.0" font-size="12" fill="#9aa2b0">関数×手法×試行</text>
-<text class="d-tier" x="20" y="248" font-size="12" fill="#6b7382">手法とベンチマーク</text>
-<rect class="d-box" x="20.0" y="256" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<rect class="d-key" x="20.0" y="256" width="3" height="46" fill="#9aa2b0"/>
-<text class="d-name" x="31.0" y="275" font-size="13" fill="#e9ecf1">MC-ESO</text>
-<text class="d-sub" x="31.0" y="292" font-size="12" fill="#9aa2b0">提案手法</text>
-<rect class="d-ext" x="184.0" y="256" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="195.0" y="275" font-size="13" fill="#9aa2b0">比較手法</text>
-<text class="d-sub" x="195.0" y="292" font-size="12" fill="#9aa2b0">競技上位の手法ほか</text>
-<rect class="d-ext" x="20.0" y="310" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="31.0" y="329" font-size="13" fill="#9aa2b0">BBOB-24</text>
-<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">IOH 経由・2〜20 次元</text>
-<rect class="d-ext" x="184.0" y="310" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="195.0" y="329" font-size="13" fill="#9aa2b0">CEC2022</text>
-<text class="d-sub" x="195.0" y="346" font-size="12" fill="#9aa2b0">10D・20D の検証用</text>
-<line class="d-line" x1="60" y1="377" x2="60" y2="403" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
-<text class="d-flow" x="72" y="394.0" font-size="12" fill="#9aa2b0">結果（数値）</text>
-<text class="d-tier" x="10" y="420" font-size="12" fill="#6b7382">保存</text>
-<rect class="d-box" x="10.0" y="428" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="21.0" y="447" font-size="13" fill="#e9ecf1">runs/</text>
-<text class="d-sub" x="21.0" y="464" font-size="12" fill="#9aa2b0">git で共有・数値だけ</text>
-<rect class="d-box" x="184.0" y="428" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="447" font-size="13" fill="#e9ecf1">results/</text>
-<text class="d-sub" x="195.0" y="464" font-size="12" fill="#9aa2b0">PC ごと・図つき</text>
-<line class="d-line" x1="60" y1="479" x2="60" y2="505" stroke="#9aa2b0" stroke-width="1.25" marker-end="url(#mc-eso-arch-system-ah)"/>
-<text class="d-flow" x="72" y="496.0" font-size="12" fill="#9aa2b0">CSV</text>
-<text class="d-tier" x="10" y="522" font-size="12" fill="#6b7382">集計と公開</text>
-<rect class="d-box" x="10.0" y="530" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="21.0" y="549" font-size="13" fill="#e9ecf1">analyze_quick</text>
-<text class="d-sub" x="21.0" y="566" font-size="12" fill="#9aa2b0">3 指標と関数別の増減</text>
-<rect class="d-box" x="184.0" y="530" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="549" font-size="13" fill="#e9ecf1">cec_panel</text>
-<text class="d-sub" x="195.0" y="566" font-size="12" fill="#9aa2b0">固定パネルで順位</text>
-<rect class="d-box" x="10.0" y="584" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="21.0" y="603" font-size="13" fill="#e9ecf1">Results UI</text>
-<text class="d-sub" x="21.0" y="620" font-size="12" fill="#9aa2b0">Flask で結果を見る</text>
-<rect class="d-box" x="184.0" y="584" width="166.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="603" font-size="13" fill="#e9ecf1">docs/</text>
-<text class="d-sub" x="195.0" y="620" font-size="12" fill="#9aa2b0">確定値と現況の記録</text>
+<defs><marker id="mc-eso-arch-system-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="764" fill="#0f1116"/>
+<rect x="6" y="134" width="348" height="310" rx="10" fill="#e9ecf1" fill-opacity="0.035" stroke="#363c4b"/>
+<path transform="translate(15 140) scale(0.625)" d="M7 18.5h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.5-1A4.5 4.5 0 0 0 7 18.5z" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="152" font-size="12" font-weight="600" fill="#9aa2b0">クラウドの正規環境</text>
+<rect x="6" y="6" width="348" height="92" rx="8" fill="#e39a4b" fill-opacity="0.09" stroke="#e39a4b" stroke-opacity="0.55"/>
+<text x="16" y="21" font-size="12" font-weight="600" fill="#e39a4b">測定の指示</text>
+<rect x="14" y="28" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="22" y="37" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(27 42) scale(0.667)" d="M3 4.5h18v15H3zM7 9.5l3 2.5-3 2.5M12.5 15h4.5" fill="none" stroke="#e39a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="47" font-size="13" font-weight="500" fill="#e9ecf1">方針</text>
+<text x="54" y="64" font-size="12" fill="#9aa2b0">採否と次の方針を</text>
+<text x="54" y="78" font-size="12" fill="#9aa2b0">決める</text>
+<rect x="183" y="28" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="37" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(196 42) scale(0.667)" d="M3 4.5h18v15H3zM7 9.5l3 2.5-3 2.5M12.5 15h4.5" fill="none" stroke="#e39a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="47" font-size="13" font-weight="500" fill="#e9ecf1">測定ジョブ</text>
+<text x="223" y="64" font-size="12" fill="#9aa2b0">コマンドと</text>
+<text x="223" y="78" font-size="12" fill="#9aa2b0">集計を明記</text>
+<line x1="180" y1="101" x2="180" y2="131" stroke="#9aa2b0" stroke-width="1.3" marker-end="url(#mc-eso-arch-system-ah)"/>
+<rect x="130" y="106" width="100" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="120" text-anchor="middle" font-size="12" fill="#9aa2b0">上から順に実行</text>
+<rect x="14" y="162" width="332" height="92" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="177" font-size="12" font-weight="600" fill="#a283f0">実行</text>
+<rect x="22" y="184" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="193" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 198) scale(0.667)" d="M3 4.5h18v15H3zM7 9.5l3 2.5-3 2.5M12.5 15h4.5" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="203" font-size="13" font-weight="500" fill="#e9ecf1">run.sh</text>
+<text x="62" y="220" font-size="12" fill="#9aa2b0">9 つの</text>
+<text x="62" y="234" font-size="12" fill="#9aa2b0">実験コマンド</text>
+<rect x="183" y="184" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="193" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 198) scale(0.667)" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" fill="#3776AB"/>
+<text x="223" y="203" font-size="13" font-weight="500" fill="#e9ecf1">quick_check.py</text>
+<text x="223" y="220" font-size="12" fill="#9aa2b0">関数×手法を並列に</text>
+<line x1="180" y1="257" x2="180" y2="287" stroke="#9aa2b0" stroke-width="1.3" marker-end="url(#mc-eso-arch-system-ah)"/>
+<rect x="129" y="262" width="101.9" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="276" text-anchor="middle" font-size="12" fill="#9aa2b0">関数×手法×試行</text>
+<rect x="14" y="290" width="332" height="146" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="305" font-size="12" font-weight="600" fill="#a283f0">手法とベンチマーク</text>
+<rect x="22" y="312" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#e9ecf1" stroke-width="1.6"/>
+<rect x="30" y="321" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 326) scale(0.667)" d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9zM18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="331" font-size="13" font-weight="500" fill="#e9ecf1">MC-ESO</text>
+<text x="62" y="348" font-size="12" fill="#9aa2b0">提案手法</text>
+<rect x="183" y="312" width="155" height="48" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="191" y="321" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(196 326) scale(0.667)" d="M3 4.5h18v15H3zM3 9.5h18M3 14.5h18M9 4.5v15" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="331" font-size="13" font-weight="500" fill="#9aa2b0">比較手法</text>
+<text x="223" y="348" font-size="12" fill="#9aa2b0">競技上位の手法ほか</text>
+<rect x="22" y="366" width="155" height="62" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="30" y="375" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(35 380) scale(0.667)" d="M3 4.5h18v15H3zM3 9.5h18M3 14.5h18M9 4.5v15" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="385" font-size="13" font-weight="500" fill="#9aa2b0">BBOB-24</text>
+<text x="62" y="402" font-size="12" fill="#9aa2b0">IOH 経由・</text>
+<text x="62" y="416" font-size="12" fill="#9aa2b0">2〜20 次元</text>
+<rect x="183" y="366" width="155" height="62" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="191" y="375" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(196 380) scale(0.667)" d="M3 4.5h18v15H3zM3 9.5h18M3 14.5h18M9 4.5v15" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="385" font-size="13" font-weight="500" fill="#9aa2b0">CEC2022</text>
+<text x="223" y="402" font-size="12" fill="#9aa2b0">10D・20D の検証用</text>
+<line x1="180" y1="451" x2="180" y2="481" stroke="#9aa2b0" stroke-width="1.3" marker-end="url(#mc-eso-arch-system-ah)"/>
+<rect x="136" y="456" width="88" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="470" text-anchor="middle" font-size="12" fill="#9aa2b0">結果（数値）</text>
+<rect x="6" y="484" width="348" height="92" rx="8" fill="#4fbf87" fill-opacity="0.09" stroke="#4fbf87" stroke-opacity="0.55"/>
+<text x="16" y="499" font-size="12" font-weight="600" fill="#4fbf87">保存</text>
+<rect x="14" y="506" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="22" y="515" width="26" height="26" rx="6" fill="#4fbf87" fill-opacity="0.18"/>
+<path transform="translate(27 520) scale(0.667)" d="M3 6.5h6l2 2.5h10v10.5H3z" fill="none" stroke="#4fbf87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="525" font-size="13" font-weight="500" fill="#e9ecf1">runs/</text>
+<text x="54" y="542" font-size="12" fill="#9aa2b0">git で共有・</text>
+<text x="54" y="556" font-size="12" fill="#9aa2b0">数値だけ</text>
+<rect x="183" y="506" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="515" width="26" height="26" rx="6" fill="#4fbf87" fill-opacity="0.18"/>
+<path transform="translate(196 520) scale(0.667)" d="M3 6.5h6l2 2.5h10v10.5H3z" fill="none" stroke="#4fbf87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="525" font-size="13" font-weight="500" fill="#e9ecf1">results/</text>
+<text x="223" y="542" font-size="12" fill="#9aa2b0">PC ごと・図つき</text>
+<line x1="180" y1="579" x2="180" y2="609" stroke="#9aa2b0" stroke-width="1.3" marker-end="url(#mc-eso-arch-system-ah)"/>
+<rect x="161.6" y="584" width="36.9" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="598" text-anchor="middle" font-size="12" fill="#9aa2b0">CSV</text>
+<rect x="6" y="612" width="348" height="146" rx="8" fill="#e39a4b" fill-opacity="0.09" stroke="#e39a4b" stroke-opacity="0.55"/>
+<text x="16" y="627" font-size="12" font-weight="600" fill="#e39a4b">集計と公開</text>
+<rect x="14" y="634" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="22" y="643" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(27 648) scale(0.667)" d="M4 3.5v16.5h16.5M8 16v-5M12 16V7M16 16v-7" fill="none" stroke="#e39a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="653" font-size="13" font-weight="500" fill="#e9ecf1">analyze_quick</text>
+<text x="54" y="670" font-size="12" fill="#9aa2b0">3 指標と</text>
+<text x="54" y="684" font-size="12" fill="#9aa2b0">関数別の増減</text>
+<rect x="183" y="634" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="643" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(196 648) scale(0.667)" d="M4 3.5v16.5h16.5M8 16v-5M12 16V7M16 16v-7" fill="none" stroke="#e39a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="653" font-size="13" font-weight="500" fill="#e9ecf1">cec_panel</text>
+<text x="223" y="670" font-size="12" fill="#9aa2b0">固定パネルで順位</text>
+<rect x="14" y="702" width="163" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="22" y="711" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(27 716) scale(0.667)" d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z" fill="#3BABC3"/>
+<text x="54" y="721" font-size="13" font-weight="500" fill="#e9ecf1">Results UI</text>
+<text x="54" y="738" font-size="12" fill="#9aa2b0">Flask で結果を見る</text>
+<rect x="183" y="702" width="163" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="711" width="26" height="26" rx="6" fill="#e39a4b" fill-opacity="0.18"/>
+<path transform="translate(196 716) scale(0.667)" d="M3 6.5h6l2 2.5h10v10.5H3z" fill="none" stroke="#e39a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="721" font-size="13" font-weight="500" fill="#e9ecf1">docs/</text>
+<text x="223" y="738" font-size="12" fill="#9aa2b0">確定値と現況の記録</text>
 </svg>

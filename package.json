@@ -13,7 +13,8 @@
     "check": "node scripts/check-updates.mjs",
     "assets:sync": "node scripts/sync-assets.mjs",
     "docs:emit": "node scripts/emit-docs.mjs",
-    "icons": "node scripts/gen-tech-icons.mjs"
+    "icons": "node scripts/gen-tech-icons.mjs",
+    "diagrams": "node scripts/draw-diagrams.mjs"
   },
   "dependencies": {
     "next": "16.3.1",

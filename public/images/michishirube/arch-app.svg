@@ -1,51 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 538" width="360" height="538" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 622" width="360" height="622" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
 <title>ツミアゲのアプリケーション構成</title>
-<defs><marker id="michishirube-arch-app-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-head" d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
-<rect class="d-bg" width="360" height="538" fill="#0f1116"/>
-<rect class="d-frame" x="8" y="10" width="344" height="512" fill="#0a0b0e" stroke="#232733"/>
-<text class="d-frame-label" x="342" y="25" text-anchor="end" font-size="12" fill="#6b7382">iPhone の中</text>
-<text class="d-tier" x="20" y="44" font-size="12" fill="#6b7382">画面（SwiftUI）</text>
-<rect class="d-box" x="20.0" y="52" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="71" font-size="13" fill="#e9ecf1">5 つのタブ</text>
-<text class="d-sub" x="31.0" y="88" font-size="12" fill="#9aa2b0">今日・目標・統計ほか</text>
-<rect class="d-ext" x="184.0" y="52" width="156.0" height="46" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
-<text class="d-name-ext" x="195.0" y="71" font-size="13" fill="#9aa2b0">Swift Charts</text>
-<text class="d-sub" x="195.0" y="88" font-size="12" fill="#9aa2b0">統計のグラフ</text>
-<line class="d-line" x1="60" y1="103" x2="60" y2="129" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#michishirube-arch-app-ah)" marker-end="url(#michishirube-arch-app-ah)"/>
-<text class="d-flow" x="72" y="120.0" font-size="12" fill="#9aa2b0">操作・再描画</text>
-<text class="d-tier" x="20" y="146" font-size="12" fill="#6b7382">状態とサービス</text>
-<rect class="d-box" x="20.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="173" font-size="13" fill="#e9ecf1">AppModel</text>
-<text class="d-sub" x="31.0" y="190" font-size="12" fill="#9aa2b0">@Observable で一元化</text>
-<rect class="d-box" x="184.0" y="154" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="173" font-size="13" fill="#e9ecf1">StudyTimer</text>
-<text class="d-sub" x="195.0" y="190" font-size="12" fill="#9aa2b0">開始時刻から計測</text>
-<rect class="d-box" x="20.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="227" font-size="13" fill="#e9ecf1">BgmPlayer</text>
-<text class="d-sub" x="31.0" y="244" font-size="12" fill="#9aa2b0">再生とダウンロード</text>
-<rect class="d-box" x="184.0" y="208" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="227" font-size="13" fill="#e9ecf1">Notifications</text>
-<text class="d-sub" x="195.0" y="244" font-size="12" fill="#9aa2b0">通知を組み直す</text>
-<line class="d-line" x1="60" y1="259" x2="60" y2="285" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#michishirube-arch-app-ah)" marker-end="url(#michishirube-arch-app-ah)"/>
-<text class="d-flow" x="72" y="276.0" font-size="12" fill="#9aa2b0">スナップショット・書き込み</text>
-<text class="d-tier" x="20" y="302" font-size="12" fill="#6b7382">TsumiageCore（Swift Package）</text>
-<rect class="d-box" x="20.0" y="310" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<rect class="d-key" x="20.0" y="310" width="3" height="46" fill="#6799d5"/>
-<text class="d-name" x="31.0" y="329" font-size="13" fill="#e9ecf1">Scheduler</text>
-<text class="d-sub" x="31.0" y="346" font-size="12" fill="#9aa2b0">ノルマを毎回計算</text>
-<rect class="d-box" x="184.0" y="310" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="329" font-size="13" fill="#e9ecf1">Derived</text>
-<text class="d-sub" x="195.0" y="346" font-size="12" fill="#9aa2b0">集計と見通し</text>
-<rect class="d-box" x="20.0" y="364" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="383" font-size="13" fill="#e9ecf1">AppDatabase</text>
-<text class="d-sub" x="31.0" y="400" font-size="12" fill="#9aa2b0">GRDB で読み書き</text>
-<rect class="d-box" x="184.0" y="364" width="156.0" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="195.0" y="383" font-size="13" fill="#e9ecf1">Backup</text>
-<text class="d-sub" x="195.0" y="400" font-size="12" fill="#9aa2b0">JSON の書き出し・復元</text>
-<line class="d-line" x1="60" y1="415" x2="60" y2="441" stroke="#9aa2b0" stroke-width="1.25" marker-start="url(#michishirube-arch-app-ah)" marker-end="url(#michishirube-arch-app-ah)"/>
-<text class="d-flow" x="72" y="432.0" font-size="12" fill="#9aa2b0">SQL</text>
-<text class="d-tier" x="20" y="458" font-size="12" fill="#6b7382">端末の保存先</text>
-<rect class="d-box" x="20.0" y="466" width="320" height="46" fill="#151820" stroke="#363c4b"/>
-<text class="d-name" x="31.0" y="485" font-size="13" fill="#e9ecf1">SQLite</text>
-<text class="d-sub" x="31.0" y="502" font-size="12" fill="#9aa2b0">記録と設定のすべて（計画は保存しない）</text>
+<defs><marker id="michishirube-arch-app-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 z" fill="#9aa2b0"/></marker></defs>
+<rect class="d-bg" width="360" height="622" fill="#0f1116"/>
+<rect x="6" y="6" width="348" height="606" rx="10" fill="#e9ecf1" fill-opacity="0.035" stroke="#363c4b"/>
+<path transform="translate(15 12) scale(0.625)" d="M7.5 2.5h9v19h-9zM11 18.5h2" fill="none" stroke="#9aa2b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="24" font-size="12" font-weight="600" fill="#9aa2b0">iPhone の中</text>
+<rect x="14" y="34" width="332" height="92" rx="8" fill="#5b9cf5" fill-opacity="0.09" stroke="#5b9cf5" stroke-opacity="0.55"/>
+<text x="24" y="49" font-size="12" font-weight="600" fill="#5b9cf5">画面（SwiftUI）</text>
+<rect x="22" y="56" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="65" width="26" height="26" rx="6" fill="#5b9cf5" fill-opacity="0.18"/>
+<path transform="translate(35 70) scale(0.667)" d="M3 4.5h18v14H3zM3 8.5h18M6 6.5h1M8.5 6.5h1" fill="none" stroke="#5b9cf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="75" font-size="13" font-weight="500" fill="#e9ecf1">5 つのタブ</text>
+<text x="62" y="92" font-size="12" fill="#9aa2b0">今日・目標・</text>
+<text x="62" y="106" font-size="12" fill="#9aa2b0">統計ほか</text>
+<rect x="183" y="56" width="155" height="62" rx="6" fill="none" stroke="#363c4b" stroke-dasharray="4 3"/>
+<rect x="191" y="65" width="26" height="26" rx="6" fill="#9aa2b0" fill-opacity="0.12"/>
+<path transform="translate(196 70) scale(0.667)" d="M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z" fill="#F05138"/>
+<text x="223" y="75" font-size="13" font-weight="500" fill="#9aa2b0">Swift Charts</text>
+<text x="223" y="92" font-size="12" fill="#9aa2b0">統計のグラフ</text>
+<line x1="180" y1="129" x2="180" y2="159" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#michishirube-arch-app-ah)" marker-end="url(#michishirube-arch-app-ah)"/>
+<rect x="136" y="134" width="88" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="148" text-anchor="middle" font-size="12" fill="#9aa2b0">操作・再描画</text>
+<rect x="14" y="162" width="332" height="146" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="177" font-size="12" font-weight="600" fill="#a283f0">状態とサービス</text>
+<rect x="22" y="184" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="193" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 198) scale(0.667)" d="M8 7 3 12l5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="203" font-size="13" font-weight="500" fill="#e9ecf1">AppModel</text>
+<text x="62" y="220" font-size="12" fill="#9aa2b0">@Observable で</text>
+<text x="62" y="234" font-size="12" fill="#9aa2b0">一元化</text>
+<rect x="183" y="184" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="193" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 198) scale(0.667)" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 7v5l3.5 2" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="203" font-size="13" font-weight="500" fill="#e9ecf1">StudyTimer</text>
+<text x="223" y="220" font-size="12" fill="#9aa2b0">開始時刻から計測</text>
+<rect x="22" y="252" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="261" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 266) scale(0.667)" d="M4 9h4l5-4v14l-5-4H4zM16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="271" font-size="13" font-weight="500" fill="#e9ecf1">BgmPlayer</text>
+<text x="62" y="288" font-size="12" fill="#9aa2b0">再生とダウンロード</text>
+<rect x="183" y="252" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="261" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 266) scale(0.667)" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="271" font-size="13" font-weight="500" fill="#e9ecf1">Notifications</text>
+<text x="223" y="288" font-size="12" fill="#9aa2b0">通知を組み直す</text>
+<line x1="180" y1="311" x2="180" y2="341" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#michishirube-arch-app-ah)" marker-end="url(#michishirube-arch-app-ah)"/>
+<rect x="94" y="316" width="172" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="330" text-anchor="middle" font-size="12" fill="#9aa2b0">スナップショット・書き込み</text>
+<rect x="14" y="344" width="332" height="146" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
+<text x="24" y="359" font-size="12" font-weight="600" fill="#a283f0">TsumiageCore（Swift Package）</text>
+<rect x="22" y="366" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#6799d5" stroke-width="1.6"/>
+<rect x="30" y="375" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 380) scale(0.667)" d="M3 4.5h18v15H3zM7 9.5l3 2.5-3 2.5M12.5 15h4.5" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="385" font-size="13" font-weight="500" fill="#e9ecf1">Scheduler</text>
+<text x="62" y="402" font-size="12" fill="#9aa2b0">ノルマを毎回計算</text>
+<rect x="183" y="366" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="375" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 380) scale(0.667)" d="M4 3.5v16.5h16.5M8 16v-5M12 16V7M16 16v-7" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="385" font-size="13" font-weight="500" fill="#e9ecf1">Derived</text>
+<text x="223" y="402" font-size="12" fill="#9aa2b0">集計と見通し</text>
+<rect x="22" y="420" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="429" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(35 434) scale(0.667)" d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="439" font-size="13" font-weight="500" fill="#e9ecf1">AppDatabase</text>
+<text x="62" y="456" font-size="12" fill="#9aa2b0">GRDB で読み書き</text>
+<rect x="183" y="420" width="155" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="191" y="429" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
+<path transform="translate(196 434) scale(0.667)" d="M6 2.5h8l5 5V21.5H6zM14 2.5v5h5M9 13h7M9 17h5" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223" y="439" font-size="13" font-weight="500" fill="#e9ecf1">Backup</text>
+<text x="223" y="456" font-size="12" fill="#9aa2b0">JSON の</text>
+<text x="223" y="470" font-size="12" fill="#9aa2b0">書き出し・復元</text>
+<line x1="180" y1="493" x2="180" y2="523" stroke="#9aa2b0" stroke-width="1.3" marker-start="url(#michishirube-arch-app-ah)" marker-end="url(#michishirube-arch-app-ah)"/>
+<rect x="161.6" y="498" width="36.9" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="512" text-anchor="middle" font-size="12" fill="#9aa2b0">SQL</text>
+<rect x="14" y="526" width="332" height="78" rx="8" fill="#4fbf87" fill-opacity="0.09" stroke="#4fbf87" stroke-opacity="0.55"/>
+<text x="24" y="541" font-size="12" font-weight="600" fill="#4fbf87">端末の保存先</text>
+<rect x="22" y="548" width="316" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
+<rect x="30" y="557" width="26" height="26" rx="6" fill="#4fbf87" fill-opacity="0.18"/>
+<path transform="translate(35 562) scale(0.667)" d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z" fill="#e9ecf1"/>
+<text x="62" y="567" font-size="13" font-weight="500" fill="#e9ecf1">SQLite</text>
+<text x="62" y="584" font-size="12" fill="#9aa2b0">記録と設定のすべて（計画は保存しない）</text>
 </svg>

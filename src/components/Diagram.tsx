@@ -1,13 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Diagram as DiagramData } from "@/data/projects";
-import { Plate } from "@/components/ui";
 
 /**
  * 構成図の SVG を、<img> ではなく文字ごとページに埋め込む。
- * <img> だとページの書体も色のトークンも SVG の中に届かず、README 用の予備の色と
- * 端末の標準書体で描かれてしまう。読むのはビルド時だけ（静的書き出し）なので、
- * basePath も関係しない。
+ * <img> だとページの書体が SVG の中に届かず、端末の標準書体で描かれてしまう
+ * （色は生成時に SVG へ書き込んであるので、どちらでも同じ）。読むのはビルド時だけ
+ * （静的書き出し）なので、basePath も関係しない。
  */
 function inlineSvg(src: string): string {
   const svg = readFileSync(join(process.cwd(), "public", src), "utf8");
@@ -33,14 +32,13 @@ export function Diagram({ diagram }: { diagram: DiagramData }) {
           </p>
         )}
       </figcaption>
-      <Plate className="py-2 sm:px-5 sm:py-6">
-        <div
-          role="img"
-          aria-label={diagram.alt}
-          className="diagram w-full max-w-[400px]"
-          dangerouslySetInnerHTML={{ __html: inlineSvg(diagram.src) }}
-        />
-      </Plate>
+      {/* 図そのものが境界と段の囲みを持つので、方眼の台には載せない */}
+      <div
+        role="img"
+        aria-label={diagram.alt}
+        className="diagram w-full max-w-[420px]"
+        dangerouslySetInnerHTML={{ __html: inlineSvg(diagram.src) }}
+      />
     </figure>
   );
 }

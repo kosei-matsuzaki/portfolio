@@ -56,8 +56,7 @@ portfolio-site/
 │   ├── record-fluid-lab.mjs      Fluid Lab の実動作を録画（任意）
 │   ├── record-gold-rush.mjs      GOLD RUSH の実プレイを録画（任意）
 │   ├── record-piano-studio.mjs   Piano Studio の 4 本を録画（任意）
-│   ├── record-michishirube.py    ツミアゲ（Flutter）を録画（任意・X11）
-│   └── record-tabishiori.py      タビシオリ（Flutter）を録画（任意・X11）
+│   └── cut-tensile.sh            TENSILE の実機録画から切り出す（任意・WSL）
 ├── docs/                         見た目の規定・更新手順・残作業（docs/README.md が索引）
 └── .github/workflows/deploy.yml  GitHub Pages への自動デプロイ
 ```

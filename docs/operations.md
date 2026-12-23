@@ -87,7 +87,7 @@ npm run docs:emit      # 元リポジトリ README の作品説明を projects.t
 
 ```bash
 npm run assets:sync -- fluid-lab                 # その作品の素材だけ取り込む
-npm run assets:sync -- --recorded=michishirube   # 録り直した → 録画時点を進める
+npm run assets:sync -- --recorded=fluid-lab      # 録り直した → 録画時点を進める
 npm run assets:sync -- --reviewed=keiba-ai       # 本文・数値を実態に合わせた → 確認時点を進める
 ```
 
@@ -177,18 +177,15 @@ GOLD RUSH は `?debug` で有効になる `window.__medal` を使って、すご
 直接起動しています。Piano Studio だけは 1600×1000 で撮って 1280×800 に縮めます
 （アプリが幅 1280px 以下でインスペクタを自分から畳むため。縦横比は同じなので歪みません）。
 
-Flutter 製の 2 本はブラウザ製ではないので専用のスクリプトを使います。
-ツミアゲ（旧名ミチシルベ。slug と素材のパスは旧名のまま）は `scripts/record-michishirube.py`、
-タビシオリは `scripts/record-tabishiori.py` です。
-どちらも Flutter の **Linux デスクトップ版**を WSLg 上で起動し、X の GetImage で
-ウィンドウから直接フレームを吸い出して ffmpeg に流し込みます
-（WSLg はルートウィンドウに中身を描かないので `x11grab` では真っ黒になります）。
-操作は XTEST、ツミアゲの起動タブは環境変数 `TSUMIAGE_TAB` で選びます。
-
-**ビルドの種類はアプリごとに違います。**タビシオリは `flutter build linux --debug`。
-`--release` にすると install 先が `/usr/local` になり、sudo の無い端末では
-Permission denied で止まります（録画に使うのは見た目だけなので debug で足ります）。
-各スクリプト冒頭の前提を必ず読んでください。
+スマホアプリの 2 本（ツミアゲ・タビシオリ）は動画を持ちません。SwiftUI 製で、動かすには
+Mac の iOS シミュレータが要るためです。図版は元リポジトリが撮った画面写真
+（`docs/portfolio/`。撮るのは各リポジトリの `tools/make_portfolio_images.py`）を `copy` で
+取り込んでいるので、向こうで撮り直せば `npm run check` が「元の画像が変わっています」と知らせます。
+`npm run assets:sync -- <slug>` と `npm run sizes` で追いつき、キャプションが画面と合っているかを見てください。
+`copy` はフォルダごと見ているので、向こうで写真が増えるとそれも取り込みます。本文で使わない写真は
+`sources.mjs` の `except` に足してください（足さないと CI の `npm run check -- --refs` が「使っていない素材」で止まります）。
+ブラウザ製でないアプリを録る手本が要るときは、git の履歴にある `scripts/record-michishirube.py`
+（Flutter の Linux デスクトップ版を WSLg で動かし、X の GetImage と XTEST で撮る）を見てください。
 
 TENSILE（Windows の Unity 製）はこのリポジトリから操作して録れません。作者が実機で録った
 1920×1080 の録画（`artifacts/game/_local/film/rec/`、git の外）から `scripts/cut-tensile.sh` で

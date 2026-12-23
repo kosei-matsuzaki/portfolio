@@ -4,7 +4,7 @@
  *
  *   npm run assets:sync                              # 全作品の素材を取り込む
  *   npm run assets:sync -- fluid-lab                 # 指定した作品だけ
- *   npm run assets:sync -- --recorded=michishirube   # 録り直した → 録画時点を進める
+ *   npm run assets:sync -- --recorded=fluid-lab      # 録り直した → 録画時点を進める
  *   npm run assets:sync -- --reviewed=keiba-ai       # 本文・数値を確かめた → 確認時点を進める
  *
  * 記録した状態は `npm run check` が「元が更新されたのに取り残されている」ことを
@@ -46,7 +46,7 @@ for (const arg of process.argv.slice(2)) {
     fail(c.red(`知らないフラグです: ${arg}`), c.dim(`  使えるのは ${FLAGS.map((f) => `--${f}=<作品>`).join(" / ")}`));
   }
   if (!value) {
-    fail(c.red(`--${name} は作品を指定してください（例: --${name}=michishirube）`));
+    fail(c.red(`--${name} は作品を指定してください（例: --${name}=fluid-lab）`));
   }
   for (const s of value.split(",")) if (s) flag[name].add(s);
 }

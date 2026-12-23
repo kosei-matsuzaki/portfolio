@@ -1,9 +1,7 @@
-@AGENTS.md
-
-# portfolio-site
-
 就職活動用の自己紹介・作品紹介サイト。Next.js（App Router）を静的に書き出し、GitHub Pages の
 `/portfolio/` に公開する。詳しくは README.md、文書の索引は docs/README.md。
+
+@AGENTS.md
 
 ## 動かす
 
@@ -15,10 +13,7 @@ npm run check          # 元リポジトリ（../artifacts/** など）とのず
 npm run check -- --refs  # 参照の整合性だけ。元リポジトリが無くても通る（CI もこれ）
 npm run diagrams -- --check  # 構成図の SVG が specs.json と合っているか（CI もこれ）
 npm run assets:sync    # 元リポジトリから画像・動画を取り込む
-npm run sizes          # 画像サイズ表を再生成
 npm run docs:emit      # 元リポジトリ README の作品説明を projects.ts から生成
-npm run icons          # 技術アイコンを再生成
-npm run diagrams       # 構成図の SVG を scripts/diagrams/specs.json から再生成
 ```
 
 変えたら必ず: `npx tsc --noEmit && npm run lint && npm run build && npm run check`

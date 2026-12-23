@@ -332,6 +332,7 @@ bullets: [{ title: "...", text: "...", media: { poster, video, alt } }],
 |---|---|---|
 | `summary` ・ `body` ・ `note` ・ `team.note` | です・ます | 「…モデルを選べる環境を用意しました。」 |
 | `bullets` の `text` ・ `team.roles` の `detail`（ラベルの下で文として読ませる説明） | です・ます | 「…を自動で収集し、SQLite に蓄積しています。」 |
+| `diagrams` の `alt` ・動画の `alt` ・構成図の凡例（`DIAGRAM_NOTE`・`DIAGRAM_LEGEND`）（文で読ませる説明） | です・ます | 「…を SQLite に保存します。」 |
 | `highlights` ・ `aiUsage` ・ `table` の `caption` ・ `diagrams` の `caption`（短い要点） | 言い切り・体言止め | 「…自動収集し SQLite に蓄積」 |
 | `title` ・ `subtitle` ・ `heading` ・ `bullets` の `title` | 体言止め | 「回収率で評価できる環境」 |
 

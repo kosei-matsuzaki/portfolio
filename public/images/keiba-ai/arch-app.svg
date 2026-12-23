@@ -8,8 +8,8 @@
 <rect x="22" y="37" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
 <path transform="translate(27 42) scale(0.667)" d="M8 7 3 12l5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="54" y="47" font-size="13" font-weight="500" fill="#e9ecf1">api</text>
-<text x="54" y="64" font-size="12" fill="#9aa2b0">受け付けて下の層へ</text>
-<text x="54" y="78" font-size="12" fill="#9aa2b0">渡すのみ</text>
+<text x="54" y="64" font-size="12" fill="#9aa2b0">リクエストを下の</text>
+<text x="54" y="78" font-size="12" fill="#9aa2b0">層へ渡すのみ</text>
 <rect x="183" y="28" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
 <rect x="191" y="37" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
 <path transform="translate(196 42) scale(0.667)" d="M3 4.5h18v15H3zM7 9.5l3 2.5-3 2.5M12.5 15h4.5" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -20,7 +20,7 @@
 <rect x="148" y="106" width="64" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
 <text x="180" y="120" text-anchor="middle" font-size="12" fill="#9aa2b0">呼び出し</text>
 <rect x="6" y="134" width="348" height="146" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
-<text x="16" y="149" font-size="12" font-weight="600" fill="#a283f0">ドメインと取得</text>
+<text x="16" y="149" font-size="12" font-weight="600" fill="#a283f0">ドメインとデータ取得</text>
 <rect x="14" y="156" width="163" height="62" rx="6" fill="#0a0b0e" stroke="#4abdcf" stroke-width="1.6"/>
 <rect x="22" y="165" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
 <path transform="translate(27 170) scale(0.667)" d="M7 7h10v10H7zM10 10h4v4h-4zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

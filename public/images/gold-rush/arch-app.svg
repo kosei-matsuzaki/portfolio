@@ -42,7 +42,7 @@
 <rect x="30" y="301" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
 <path transform="translate(35 306) scale(0.667)" d="M4 3.5v16.5h16.5M8 16v-5M12 16V7M16 16v-7" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="62" y="311" font-size="13" font-weight="500" fill="#e9ecf1">Economy</text>
-<text x="62" y="328" font-size="12" fill="#9aa2b0">クレジット・JP 積立</text>
+<text x="62" y="328" font-size="12" fill="#9aa2b0">クレジット・ジャックポット積立</text>
 <rect x="22" y="346" width="316" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
 <rect x="30" y="355" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
 <path transform="translate(35 360) scale(0.667)" d="M4 4h16v16H4zM4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -72,10 +72,10 @@
 <rect x="30" y="577" width="26" height="26" rx="6" fill="#a283f0" fill-opacity="0.18"/>
 <path transform="translate(35 582) scale(0.667)" d="M4 4h16v16H4zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="62" y="587" font-size="13" font-weight="500" fill="#e9ecf1">DiceTray</text>
-<text x="62" y="604" font-size="12" fill="#9aa2b0">サイコロも実物理</text>
+<text x="62" y="604" font-size="12" fill="#9aa2b0">サイコロも物理演算</text>
 <line x1="180" y1="627" x2="180" y2="657" stroke="#9aa2b0" stroke-width="1.3" marker-end="url(#gold-rush-arch-app-ah)"/>
-<rect x="88" y="632" width="184" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
-<text x="180" y="646" text-anchor="middle" font-size="12" fill="#9aa2b0">剛体の座標（描画は写すだけ）</text>
+<rect x="106" y="632" width="148" height="20" rx="10" fill="#151820" stroke="#363c4b"/>
+<text x="180" y="646" text-anchor="middle" font-size="12" fill="#9aa2b0">剛体の座標（反映のみ）</text>
 <rect x="14" y="660" width="332" height="146" rx="8" fill="#a283f0" fill-opacity="0.09" stroke="#a283f0" stroke-opacity="0.55"/>
 <text x="24" y="675" font-size="12" font-weight="600" fill="#a283f0">描画（three.js）</text>
 <rect x="22" y="682" width="155" height="48" rx="6" fill="#0a0b0e" stroke="#363c4b"/>
@@ -98,5 +98,5 @@
 <path transform="translate(196 750) scale(0.667)" d="M3 4.5h18v15H3zM3 16l5-5 4 4 3-3 6 6M15.5 8.5h.01" fill="none" stroke="#a283f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="223" y="755" font-size="13" font-weight="500" fill="#e9ecf1">生成テクスチャ</text>
 <text x="223" y="772" font-size="12" fill="#9aa2b0">Canvas で</text>
-<text x="223" y="786" font-size="12" fill="#9aa2b0">描くメダル</text>
+<text x="223" y="786" font-size="12" fill="#9aa2b0">描画したメダル</text>
 </svg>

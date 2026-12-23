@@ -9,7 +9,7 @@
     "boxes": [
      {
       "name": "db.netkeiba.com",
-      "sub": "結果・馬・血統",
+      "sub": "レース結果・競走馬・血統",
       "ext": true,
       "icon": "globe"
      },
@@ -77,7 +77,7 @@
      },
      {
       "name": "学習済みモデル",
-      "sub": "重み・前処理・温度",
+      "sub": "重み・前処理器・温度スケーラ",
       "icon": "chip"
      }
     ],
@@ -85,7 +85,7 @@
    },
    {
     "flow": {
-     "label": "特徴量・重み・記録",
+     "label": "特徴量・重み・学習記録",
      "dir": "both"
     }
    },
@@ -143,7 +143,7 @@
     "boxes": [
      {
       "name": "api",
-      "sub": "受け付けて下の層へ渡すのみ",
+      "sub": "リクエストを下の層へ渡すのみ",
       "icon": "code"
      },
      {
@@ -160,7 +160,7 @@
     }
    },
    {
-    "name": "ドメインと取得",
+    "name": "ドメインとデータ取得",
     "boxes": [
      {
       "name": "ai",
@@ -226,26 +226,26 @@
   "title": "TENSILE のアプリケーション構成",
   "tiers": [
    {
-    "name": "エディタで生成（ビルドには入らない）",
+    "name": "エディタで生成（ビルドに含めない）",
     "boxes": [
      {
       "name": "ArenaBuilder",
-      "sub": "シーンを空から組む",
+      "sub": "シーンを一から構築",
       "icon": "cube"
      },
      {
       "name": "GunModelBuilder",
-      "sub": "武器のメッシュを作る",
+      "sub": "武器のメッシュを生成",
       "icon": "cube"
      },
      {
       "name": "CityKitBuilder",
-      "sub": "街のテクスチャを描く",
+      "sub": "街のテクスチャを生成",
       "icon": "cube"
      },
      {
       "name": "ScreenshotTool",
-      "sub": "決まった視点で撮る",
+      "sub": "固定視点で撮影",
       "icon": "camera"
      }
     ],
@@ -265,7 +265,7 @@
     "boxes": [
      {
       "name": "RunDirector",
-      "sub": "1 回のプレイの窓口",
+      "sub": "1 回のプレイの進行管理",
       "icon": "job"
      },
      {
@@ -278,11 +278,11 @@
    },
    {
     "flow": {
-     "label": "部品を動かす"
+     "label": "コンポーネントを制御"
     }
    },
    {
-    "name": "シーンの部品（MonoBehaviour）",
+    "name": "シーンのコンポーネント（MonoBehaviour）",
     "boxes": [
      {
       "name": "GrappleHook",
@@ -296,7 +296,7 @@
      },
      {
       "name": "CityGenerator",
-      "sub": "起動ごとに街を組む",
+      "sub": "起動ごとに街を生成",
       "icon": "cube"
      },
      {
@@ -309,31 +309,31 @@
    },
    {
     "flow": {
-     "label": "規則と式を呼ぶ"
+     "label": "ロジックを呼び出す"
     }
    },
    {
-    "name": "規則（Unity に依存しない C#）",
+    "name": "ゲームロジック（Unity に依存しない C#）",
     "boxes": [
      {
       "name": "RopeMath",
-      "sub": "伸びないワイヤー",
+      "sub": "伸びないワイヤーの計算",
       "key": true,
       "icon": "cube"
      },
      {
       "name": "UtilityReasoner",
-      "sub": "効用で行動を選ぶ",
+      "sub": "効用で行動を選択",
       "icon": "chip"
      },
      {
       "name": "AbilityTree",
-      "sub": "能力ツリーの表",
+      "sub": "アビリティツリーの定義",
       "icon": "route"
      },
      {
       "name": "StageCatalog",
-      "sub": "ミッションと敵の表",
+      "sub": "ミッションと敵の定義",
       "icon": "table"
      }
     ],
@@ -347,7 +347,7 @@
  {
   "slug": "tensile",
   "file": "arch-system",
-  "title": "TENSILE のシステム構成（作り方と保存）",
+  "title": "TENSILE のシステム構成（開発工程とデータ保存）",
   "tiers": [
    {
     "frame": "開発 PC",
@@ -389,7 +389,7 @@
     "boxes": [
      {
       "name": "Arena_Test",
-      "sub": "シーンはこの 1 つだけ",
+      "sub": "シーンはこの 1 つのみ",
       "icon": "file"
      },
      {
@@ -409,7 +409,7 @@
     }
    },
    {
-    "frame": "遊ぶ人の PC",
+    "frame": "プレイヤーの PC",
     "open": true
    },
    {
@@ -431,11 +431,11 @@
     }
    },
    {
-    "name": "PC に残る記録",
+    "name": "PC に保存するデータ",
     "boxes": [
      {
       "name": "meta.json",
-      "sub": "進み具合・版の移行",
+      "sub": "進行状況・バージョン移行",
       "icon": "file"
      },
      {
@@ -445,7 +445,7 @@
      },
      {
       "name": "runs/*.json",
-      "sub": "1 回のプレイの記録",
+      "sub": "1 回ごとのプレイ記録",
       "icon": "folder"
      }
     ],
@@ -532,8 +532,8 @@
       "icon": "layers"
      },
      {
-      "name": "レイマーチ",
-      "sub": "地形と海面を球で描く",
+      "name": "レイマーチング",
+      "sub": "球面上の地形と海面",
       "icon": "layers"
      }
     ],
@@ -549,13 +549,13 @@
     "boxes": [
      {
       "name": "WebGL2 / GLSL",
-      "sub": "浮動小数のテクスチャ",
+      "sub": "浮動小数点テクスチャ",
       "ext": true,
       "icon": "si:webgl"
      },
      {
       "name": "WebGL1",
-      "sub": "使えないときの予備",
+      "sub": "WebGL2 非対応時の代替",
       "ext": true,
       "icon": "si:webgl"
      }
@@ -591,7 +591,7 @@
    },
    {
     "flow": {
-     "label": "build.js で連結（依存 0）"
+     "label": "build.js で連結（依存なし）"
     }
    },
    {
@@ -621,7 +621,7 @@
     "boxes": [
      {
       "name": "GitHub Pages",
-      "sub": "main をそのまま配信",
+      "sub": "main ブランチを配信",
       "ext": true,
       "icon": "si:githubpages"
      },
@@ -636,7 +636,7 @@
    },
    {
     "flow": {
-     "label": "HTML 1 枚"
+     "label": "単一の HTML"
     }
    },
    {
@@ -644,7 +644,7 @@
     "boxes": [
      {
       "name": "WebGL2",
-      "sub": "計算と描画のすべて。保存も通信もしない",
+      "sub": "計算と描画をすべて実行。保存・通信はしない",
       "ext": true,
       "icon": "si:webgl"
      }
@@ -704,7 +704,7 @@
      },
      {
       "name": "Economy",
-      "sub": "クレジット・JP 積立",
+      "sub": "クレジット・ジャックポット積立",
       "icon": "chart"
      },
      {
@@ -742,7 +742,7 @@
      },
      {
       "name": "DiceTray",
-      "sub": "サイコロも実物理",
+      "sub": "サイコロも物理演算",
       "icon": "dice"
      }
     ],
@@ -750,7 +750,7 @@
    },
    {
     "flow": {
-     "label": "剛体の座標（描画は写すだけ）"
+     "label": "剛体の座標（反映のみ）"
     }
    },
    {
@@ -773,7 +773,7 @@
      },
      {
       "name": "生成テクスチャ",
-      "sub": "Canvas で描くメダル",
+      "sub": "Canvas で描画したメダル",
       "icon": "image"
      }
     ],
@@ -794,7 +794,7 @@
     "boxes": [
      {
       "name": "tsc --noEmit",
-      "sub": "型を通してからビルド",
+      "sub": "型検査の後にビルド",
       "icon": "si:typescript"
      },
      {
@@ -825,7 +825,7 @@
      },
      {
       "name": "localStorage",
-      "sub": "セーブ・版の移行",
+      "sub": "セーブ・バージョン間の移行",
       "ext": true,
       "icon": "db"
      }
@@ -837,7 +837,7 @@
    },
    {
     "flow": {
-     "label": "?debug のときだけ開く API",
+     "label": "?debug のときのみ有効な API",
      "dir": "both"
     }
    },
@@ -883,7 +883,7 @@
     }
    },
    {
-    "frame": "開発 PC（学習はここで済ませる）",
+    "frame": "開発 PC（学習はここで実行）",
     "open": true
    },
    {
@@ -891,7 +891,7 @@
     "boxes": [
      {
       "name": "prepare_*.py",
-      "sub": "共通のコーパスへ変換",
+      "sub": "共通形式のコーパスへ変換",
       "icon": "si:python"
      },
      {
@@ -946,13 +946,13 @@
      },
      {
       "name": "Tone.js",
-      "sub": "17 の楽器で鳴らす",
+      "sub": "17 種類の楽器で再生",
       "ext": true,
       "icon": "sound"
      },
      {
       "name": "VexFlow",
-      "sub": "五線譜を描く",
+      "sub": "五線譜を描画",
       "ext": true,
       "icon": "music"
      },
@@ -1004,11 +1004,11 @@
     "open": true
    },
    {
-    "name": "入口",
+    "name": "エントリポイント",
     "boxes": [
      {
       "name": "main.js",
-      "sub": "組み立て・鍵盤の入力",
+      "sub": "機能の初期化・鍵盤入力",
       "icon": "file"
      }
     ],
@@ -1024,17 +1024,17 @@
     "boxes": [
      {
       "name": "editor.js",
-      "sub": "曲の保存・パート",
+      "sub": "曲の保存・パート管理",
       "icon": "music"
      },
      {
       "name": "arrange・rolledit",
-      "sub": "全体とロールの編集",
+      "sub": "全体とピアノロールの編集",
       "icon": "music"
      },
      {
       "name": "compose.js",
-      "sub": "AI 生成・伴奏づけ",
+      "sub": "AI 生成・伴奏の作成",
       "icon": "chip"
      },
      {
@@ -1066,7 +1066,7 @@
      },
      {
       "name": "visuals.js",
-      "sub": "五線と 8va/8vb",
+      "sub": "五線譜・8va/8vb の描画",
       "icon": "file"
      },
      {
@@ -1092,7 +1092,7 @@
      },
      {
       "name": "roll.js",
-      "sub": "ロールを記譜に変換",
+      "sub": "ピアノロールを記譜に変換",
       "icon": "file"
      }
     ],
@@ -1138,12 +1138,12 @@
     "boxes": [
      {
       "name": "AIExecutor",
-      "sub": "時間で打ち切る",
+      "sub": "制限時間で探索を打ち切る",
       "icon": "job"
      },
      {
       "name": "Test",
-      "sub": "perft で手数を照合",
+      "sub": "perft で合法手数を照合",
       "icon": "check"
      }
     ],
@@ -1165,12 +1165,12 @@
      },
      {
       "name": "Evaluation",
-      "sub": "駒割・PST・終盤",
+      "sub": "駒割・駒位置表・終盤評価",
       "icon": "chart"
      },
      {
       "name": "MoveOrderer",
-      "sub": "有望な手を先に",
+      "sub": "有望な手から探索",
       "icon": "route"
      },
      {
@@ -1183,7 +1183,7 @@
    },
    {
     "flow": {
-     "label": "指す・戻す",
+     "label": "手を指す・戻す",
      "dir": "both"
     }
    },
@@ -1205,7 +1205,7 @@
    },
    {
     "flow": {
-     "label": "変化を通知"
+     "label": "盤面の変化を通知"
     }
    },
    {
@@ -1213,12 +1213,12 @@
     "boxes": [
      {
       "name": "BoardRenderer",
-      "sub": "盤・マウス入力",
+      "sub": "盤の描画・マウス入力",
       "icon": "window"
      },
      {
       "name": "Sound",
-      "sub": "手の種類ごとの音",
+      "sub": "手の種類ごとの効果音",
       "icon": "sound"
      }
     ],
@@ -1271,7 +1271,7 @@
      },
      {
       "name": "学習した共分散",
-      "sub": "成功した一歩から",
+      "sub": "成功したステップから",
       "icon": "spark"
      }
     ],
@@ -1279,7 +1279,7 @@
    },
    {
     "flow": {
-     "label": "親を選ぶ"
+     "label": "親個体を選択"
     }
    },
    {
@@ -1309,7 +1309,7 @@
     "boxes": [
      {
       "name": "接触",
-      "sub": "近くを精密に",
+      "sub": "局所の精密探索",
       "key": true,
       "icon": "users"
      },
@@ -1320,7 +1320,7 @@
      },
      {
       "name": "空気",
-      "sub": "遠くへ散布",
+      "sub": "遠方探索",
       "icon": "users"
      }
     ],
@@ -1346,7 +1346,7 @@
      },
      {
       "name": "σ の適応",
-      "sub": "改善で広げ停滞で狭める",
+      "sub": "改善時に拡大・停滞時に縮小",
       "icon": "spark"
      }
     ],
@@ -1357,7 +1357,7 @@
    },
    {
     "flow": {
-     "label": "停滞したら"
+     "label": "停滞時"
     }
    },
    {
@@ -1365,18 +1365,18 @@
     "boxes": [
      {
       "name": "スピルオーバー",
-      "sub": "上位を残して撒き直す",
+      "sub": "上位を残して再初期化",
       "icon": "users"
      },
      {
       "name": "組換えの波",
-      "sub": "CMA-ES で谷を詰める",
+      "sub": "CMA-ES で谷底を探索",
       "ext": true,
       "icon": "spark"
      },
      {
       "name": "再集合の掃引",
-      "sub": "変数の分離を調べて走査",
+      "sub": "変数分離を検査して走査",
       "icon": "users"
      }
     ],
@@ -1394,7 +1394,7 @@
     "boxes": [
      {
       "name": "方針",
-      "sub": "採否と次の方針を決める",
+      "sub": "採否と次の方針を決定",
       "icon": "job"
      },
      {
@@ -1424,7 +1424,7 @@
      },
      {
       "name": "quick_check.py",
-      "sub": "関数×手法を並列に",
+      "sub": "関数と手法を並列実行",
       "icon": "si:python"
      }
     ],
@@ -1432,7 +1432,7 @@
    },
    {
     "flow": {
-     "label": "関数×手法×試行"
+     "label": "関数・手法・試行"
     }
    },
    {
@@ -1446,7 +1446,7 @@
      },
      {
       "name": "比較手法",
-      "sub": "競技上位の手法ほか",
+      "sub": "競技会の上位手法ほか",
       "ext": true,
       "icon": "table"
      },
@@ -1478,12 +1478,12 @@
     "boxes": [
      {
       "name": "runs/",
-      "sub": "git で共有・数値だけ",
+      "sub": "git で共有・数値のみ",
       "icon": "folder"
      },
      {
       "name": "results/",
-      "sub": "PC ごと・図つき",
+      "sub": "PC ごと・図を含む",
       "icon": "folder"
      }
     ],
@@ -1504,12 +1504,12 @@
      },
      {
       "name": "cec_panel",
-      "sub": "固定パネルで順位",
+      "sub": "固定パネルでの順位",
       "icon": "chart"
      },
      {
       "name": "Results UI",
-      "sub": "Flask で結果を見る",
+      "sub": "Flask で結果を閲覧",
       "icon": "si:flask"
      },
      {
@@ -1630,7 +1630,7 @@
      },
      {
       "name": "llm_mutate",
-      "sub": "応答を子個体に戻す",
+      "sub": "応答から子個体を生成",
       "key": true,
       "icon": "chip"
      }
@@ -1677,7 +1677,7 @@
     "boxes": [
      {
       "name": "llm.py",
-      "sub": "モデル名で呼び先を切替",
+      "sub": "モデル名で呼び出し先を切替",
       "icon": "si:python"
      },
      {
@@ -1710,7 +1710,7 @@
      },
      {
       "name": "固定シード",
-      "sub": "条件ごとに乱数を戻す",
+      "sub": "条件ごとに乱数を初期化",
       "icon": "check"
      }
     ],
@@ -1799,7 +1799,7 @@
      },
      {
       "name": "Notifications",
-      "sub": "通知を組み直す",
+      "sub": "通知を再登録",
       "icon": "bell"
      }
     ],
@@ -1880,7 +1880,7 @@
      },
      {
       "name": "AVFoundation",
-      "sub": "画面を消しても再生",
+      "sub": "画面ロック中も再生",
       "ext": true,
       "icon": "sound"
      }
@@ -1926,7 +1926,7 @@
      },
      {
       "name": "JSON バックアップ",
-      "sub": "共有シートで渡す",
+      "sub": "共有シートで受け渡し",
       "icon": "file"
      }
     ],
@@ -1937,12 +1937,12 @@
    },
    {
     "flow": {
-     "label": "曲を選んだときだけ取得",
+     "label": "曲を選んだときのみ取得",
      "dir": "up"
     }
    },
    {
-    "name": "ネットの先",
+    "name": "外部の配信元",
     "boxes": [
      {
       "name": "GitHub Releases",
@@ -1998,11 +1998,11 @@
     "boxes": [
      {
       "name": "AppModel",
-      "sub": "DB と保管庫を持つ",
+      "sub": "データベースと保管庫を保持",
       "icon": "code"
      },
      {
-      "name": "同期の係",
+      "name": "同期の制御",
       "sub": "開く・直す・戻るとき",
       "icon": "route"
      },
@@ -2013,7 +2013,7 @@
      },
      {
       "name": "AppLock",
-      "sub": "Face ID で施錠",
+      "sub": "Face ID でロック",
       "icon": "lock"
      }
     ],
@@ -2045,7 +2045,7 @@
      },
      {
       "name": "CryptoVault",
-      "sub": "添付の暗号化",
+      "sub": "添付ファイルの暗号化",
       "key": true,
       "icon": "lock"
      }
@@ -2069,7 +2069,7 @@
      },
      {
       "name": "vault/",
-      "sub": "暗号化添付",
+      "sub": "暗号化した添付",
       "icon": "lock"
      },
      {
@@ -2092,7 +2092,7 @@
   "title": "タビシオリのシステム構成",
   "tiers": [
    {
-    "name": "ネットの先",
+    "name": "外部サービス",
     "boxes": [
      {
       "name": "Supabase",
@@ -2108,13 +2108,13 @@
      },
      {
       "name": "Open-Meteo",
-      "sub": "予定の日の天気",
+      "sub": "予定日の天気",
       "ext": true,
       "icon": "globe"
      },
      {
       "name": "Frankfurter",
-      "sub": "主な通貨のレート",
+      "sub": "主要通貨の為替レート",
       "ext": true,
       "icon": "globe"
      }
@@ -2141,13 +2141,13 @@
      },
      {
       "name": "SyncCrypto",
-      "sub": "共有コードから鍵を作る",
+      "sub": "共有コードから鍵を生成",
       "key": true,
       "icon": "lock"
      },
      {
       "name": "CryptoVault",
-      "sub": "添付を暗号化",
+      "sub": "添付ファイルを暗号化",
       "icon": "lock"
      },
      {
@@ -2170,7 +2170,7 @@
     "boxes": [
      {
       "name": "SQLite",
-      "sub": "しおりの中身すべて",
+      "sub": "しおりのデータすべて",
       "icon": "si:sqlite"
      },
      {
@@ -2186,7 +2186,7 @@
      },
      {
       "name": "一時ファイル",
-      "sub": "見ている間だけ平文",
+      "sub": "閲覧中のみ平文で保持",
       "icon": "folder"
      }
     ],

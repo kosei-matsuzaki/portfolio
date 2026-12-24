@@ -47,14 +47,14 @@
     "repo": "artifacts/study-app",
     "head": "b93e86698ed8766df3f6a0ffd527ffa5ac0e516b",
     "copied": {
-      "/images/michishirube/bgm-poster.webp": "c41e3168ebe65eb0",
-      "/images/michishirube/goals-poster.webp": "ad2ea741925062f8",
-      "/images/michishirube/plan-poster.webp": "e78742c4a96b6797",
-      "/images/michishirube/schedule-poster.webp": "97cefb5bc1754105",
-      "/images/michishirube/settings-poster.webp": "d4524882d4accbdd",
-      "/images/michishirube/stats-poster.webp": "d61b0af3fa4ce3e1",
-      "/images/michishirube/timer-poster.webp": "68c6947d96b43aff",
-      "/images/michishirube/today-poster.webp": "8b9c447814593e97"
+      "/images/michishirube/bgm-poster.webp": "4a912f95803c67f6",
+      "/images/michishirube/goals-poster.webp": "dbe1909617eed986",
+      "/images/michishirube/plan-poster.webp": "b3058fc9b0bda593",
+      "/images/michishirube/schedule-poster.webp": "b7381dbd9d52d5ab",
+      "/images/michishirube/settings-poster.webp": "731d1210eb057629",
+      "/images/michishirube/stats-poster.webp": "b8d3e3c09bcba478",
+      "/images/michishirube/timer-poster.webp": "9b05b82fcc70abbf",
+      "/images/michishirube/today-poster.webp": "3ca2e5ae67c4d5fd"
     }
   },
   "tabishiori": {

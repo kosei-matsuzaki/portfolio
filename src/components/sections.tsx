@@ -166,7 +166,6 @@ export function ResearchSection() {
       id="research"
       index="02"
       title="研究"
-      lead="提案する手法だけでなく、それを公平に比較するための実験基盤から自分で作っています。"
     >
       <div>
         {researchProjects.map((p, i) => (
@@ -190,7 +189,6 @@ export function InternshipSection() {
       id="internship"
       index="03"
       title="インターンシップ"
-      lead="個人開発と違い、同じコードベースを他の人と一緒に開発した記録です。"
     >
       <div>
         {internships.map((p, i) => (

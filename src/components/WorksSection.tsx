@@ -7,6 +7,7 @@ import { asset } from "@/lib/asset";
 import { Clip } from "@/components/Clip";
 import { IndexNo, Plate, RAIL, RAIL_GRID, RailDot, Section } from "@/components/ui";
 import { CategoryBadge, ProjectRowBody } from "@/components/parts";
+import { SharedWork } from "@/components/PageTransition";
 import {
   WorksFilterControls,
   WorksFilterList,
@@ -41,51 +42,57 @@ function WorkRow({ project, no }: { project: Project; no: string }) {
         <div className={`${RAIL} md:pt-1`}>
           <span className="relative inline-block">
             <RailDot />
-            <IndexNo>{no}</IndexNo>
+            <IndexNo className="row-no">{no}</IndexNo>
           </span>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-8">
-          <Link href={href} className="block self-start">
-            {media?.portrait ? (
-              /* スマホの縦長画面は、方眼の台に端末を立てて他のカードと高さを揃える */
-              <Plate className="aspect-square w-full">
+          <Link
+            href={href}
+            transitionTypes={["nav-forward"]}
+            className="press block self-start"
+          >
+            <SharedWork slug={project.slug} part="media">
+              {media?.portrait ? (
+                /* スマホの縦長画面は、方眼の台に端末を立てて他のカードと高さを揃える */
+                <Plate className="aspect-square w-full">
+                  <Clip
+                    poster={media.poster}
+                    video={media.video}
+                    alt={media.alt}
+                    playOn="hover"
+                    shape="device"
+                    sizes="(max-width: 1024px) 60vw, 240px"
+                    className="aspect-[390/844] h-[94%] w-auto"
+                  />
+                </Plate>
+              ) : media ? (
+                /* 動画がある作品は、ホバー（またはフォーカス）中だけ再生する */
                 <Clip
                   poster={media.poster}
                   video={media.video}
                   alt={media.alt}
                   playOn="hover"
-                  shape="device"
-                  sizes="(max-width: 1024px) 60vw, 240px"
-                  className="aspect-[390/844] h-[94%] w-auto"
+                  sizes="(max-width: 1024px) 100vw, 500px"
+                  className="aspect-[16/10] w-full"
                 />
-              </Plate>
-            ) : media ? (
-              /* 動画がある作品は、ホバー（またはフォーカス）中だけ再生する */
-              <Clip
-                poster={media.poster}
-                video={media.video}
-                alt={media.alt}
-                playOn="hover"
-                sizes="(max-width: 1024px) 100vw, 500px"
-                className="aspect-[16/10] w-full"
-              />
-            ) : (
-              /* 静止画だけの作品は、狭い画面で 16:10 に収めると中の文字が潰れて
-                 「暗い四角」にしか見えない。枠を縦に詰めて左上に寄せ、実質の倍率を上げる */
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-surface-2 sm:aspect-[16/10]">
-                {cover && (
-                  <Image
-                    src={asset(cover.src)}
-                    alt={cover.alt}
-                    width={size.w}
-                    height={size.h}
-                    sizes="(max-width: 1024px) 100vw, 500px"
-                    className="h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.035] sm:object-top"
-                  />
-                )}
-              </div>
-            )}
+              ) : (
+                /* 静止画だけの作品は、狭い画面で 16:10 に収めると中の文字が潰れて
+                   「暗い四角」にしか見えない。枠を縦に詰めて左上に寄せ、実質の倍率を上げる */
+                <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-surface-2 sm:aspect-[16/10]">
+                  {cover && (
+                    <Image
+                      src={asset(cover.src)}
+                      alt={cover.alt}
+                      width={size.w}
+                      height={size.h}
+                      sizes="(max-width: 1024px) 100vw, 500px"
+                      className="h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.035] sm:object-top"
+                    />
+                  )}
+                </div>
+              )}
+            </SharedWork>
           </Link>
 
           <ProjectRowBody

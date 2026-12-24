@@ -12,6 +12,7 @@ import { sizeOf } from "@/data/imageSizes";
 import { asset } from "@/lib/asset";
 import { TechIcon } from "@/components/TechIcon";
 import { MetaLine, RichText } from "@/components/ui";
+import { SharedWork } from "@/components/PageTransition";
 
 /* ------------------------------------------------------------------
    作品データと素材に触る部品。
@@ -194,11 +195,17 @@ export function ProjectRowBody({
   return (
     <div className="flex flex-col">
       {badge}
-      <h3 className="mt-3 text-h2 font-semibold sm:text-h2-sm">
-        <Link href={href} className="link-underline">
-          {project.title}
-        </Link>
-      </h3>
+      <SharedWork slug={project.slug} part="title">
+        <h3 className="mt-3 w-fit text-h2 font-semibold sm:text-h2-sm">
+          <Link
+            href={href}
+            transitionTypes={["nav-forward"]}
+            className="link-underline"
+          >
+            {project.title}
+          </Link>
+        </h3>
+      </SharedWork>
       <p className="mt-2 text-small text-muted sm:text-small-sm">
         {project.subtitle}
       </p>
@@ -224,7 +231,8 @@ export function ProjectRowBody({
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
         <Link
           href={href}
-          className="text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
+          transitionTypes={["nav-forward"]}
+          className="press text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
         >
           {cta}
         </Link>

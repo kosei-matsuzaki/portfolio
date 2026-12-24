@@ -84,10 +84,7 @@ function SpecSheet() {
 /** ページ最上部の自己紹介。学歴・資格・技術（AboutDetails）と同じセクションに入る */
 export function Hero() {
   return (
-    <div className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 glow" aria-hidden />
-
+    <div className="relative">
       <Container className="relative pt-14 pb-14 sm:pt-20 sm:pb-20 lg:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>

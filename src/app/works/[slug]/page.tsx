@@ -28,6 +28,7 @@ import {
 } from "@/components/ui";
 import { CategoryBadge, Figure, Shot, TechChips } from "@/components/parts";
 import { Diagram } from "@/components/Diagram";
+import { PageTransition, SharedWork } from "@/components/PageTransition";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -424,151 +425,160 @@ export default async function WorkPage({
   const hasMain = Boolean(project.media || project.cover);
 
   return (
-    <article
-      style={
-        project.accent
-          ? ({ "--work-accent": project.accent } as CSSProperties)
-          : undefined
-      }
-      className="pb-20 sm:pb-28"
-    >
-      {/* ------------------------------------------------ ヘッダ */}
-      <header className="relative overflow-hidden border-b border-border">
-        <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden />
-        <Container className="relative py-9 sm:py-14">
-          <Link
-            href={`/#work-${project.slug}`}
-            className="text-small text-faint underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg"
-          >
-            ← 一覧に戻る
-          </Link>
+    <PageTransition>
+      <article
+        style={
+          project.accent
+            ? ({ "--work-accent": project.accent } as CSSProperties)
+            : undefined
+        }
+        // 背景の流体（FluidBackground.tsx）が、移ってきたときに流し込む色
+        data-page-accent={project.accent}
+        className="pb-20 sm:pb-28"
+      >
+        {/* ------------------------------------------------ ヘッダ */}
+        <header className="relative border-b border-border">
+          <Container className="relative py-9 sm:py-14">
+            <Link
+              href={`/#work-${project.slug}`}
+              transitionTypes={["nav-back"]}
+              className="press inline-block text-small text-faint underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg"
+            >
+              ← 一覧に戻る
+            </Link>
 
-          <div className="mt-6">
-            <CategoryBadge category={project.category} />
-          </div>
-
-          <h1 className="mt-4 text-display font-semibold sm:text-display-sm">
-            {project.title}
-          </h1>
-          {/* 作品の色はここに 1 本だけ出す（docs/design.md「作品の色」） */}
-          <div
-            aria-hidden
-            className="mt-4 h-0.5 w-16 bg-[color:var(--work-accent)]"
-          />
-          <p className="mt-3 text-body text-muted sm:text-body-sm">
-            {project.subtitle}
-          </p>
-
-          {project.links.length > 0 && (
-            <div className="mt-7 flex flex-wrap gap-3">
-              {project.links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={linkMeta[l.kind].primary ? btnPrimary : btnGhost}
-                >
-                  {l.label}
-                </a>
-              ))}
+            <div className="mt-6">
+              <CategoryBadge category={project.category} />
             </div>
-          )}
 
-        </Container>
-      </header>
-
-      {/* ------------------------------------------------ 本文（左右の余白は全ブロック共通） */}
-      <Container className="pt-8 sm:pt-12">
-        {/* 節の前に置くのは主図版と仕様表だけ。広い画面では横に並べる
-            （縦に積むと導入だけで 1 画面使う） */}
-        <div
-          className={
-            hasMain
-              ? "lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start lg:gap-x-12"
-              : "max-w-2xl"
-          }
-        >
-          {project.media?.portrait ? (
-            /* スマホの縦長画面は、方眼の台に端末を立てる
-               （16:10 に収めると中身が読めず、そのまま置くと横が空きすぎるため） */
-            <Plate className="flex justify-center px-6 py-8 sm:px-10 sm:py-10">
-              <Clip
-                poster={project.media.poster}
-                video={project.media.video}
-                alt={project.media.alt}
-                priority
-                shape="device"
-                sizes="300px"
-                className="aspect-[390/844] w-[min(100%,290px)] shrink-0"
-              />
-            </Plate>
-          ) : project.media ? (
-            <Clip
-              poster={project.media.poster}
-              video={project.media.video}
-              alt={project.media.alt}
-              priority
-              className="aspect-[16/10] w-full"
+            <SharedWork slug={project.slug} part="title">
+              <h1 className="mt-4 w-fit text-display font-semibold sm:text-display-sm">
+                {project.title}
+              </h1>
+            </SharedWork>
+            {/* 作品の色はここに 1 本だけ出す（docs/design.md「作品の色」） */}
+            <div
+              aria-hidden
+              className="mt-4 h-0.5 w-16 bg-[color:var(--work-accent)]"
             />
-          ) : (
-            project.cover && <Shot {...project.cover} priority />
-          )}
+            <p className="mt-3 text-body text-muted sm:text-body-sm">
+              {project.subtitle}
+            </p>
 
-          {/* 期間・体制・使用技術の仕様表 */}
-          <dl
-            className={`divide-y divide-border ${hasMain ? "mt-8 sm:mt-10 lg:mt-0" : ""}`}
-          >
-            <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-              <dt>
-                <Label>期間</Label>
-              </dt>
-              <dd className="text-small text-fg sm:text-small-sm">{project.period}</dd>
-            </div>
-            <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-              <dt>
-                <Label>体制</Label>
-              </dt>
-              <dd className="text-small text-fg sm:text-small-sm">
-                {teamLabel(project.team)}
-              </dd>
-            </div>
-            <div className="grid gap-2 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-              <dt>
-                <Label>技術</Label>
-              </dt>
-              <dd>
-                <TechChips items={project.stack} />
-              </dd>
-            </div>
-            {updatedAt[project.slug] && (
-              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-                <dt>
-                  <Label>最終更新</Label>
-                </dt>
-                <dd className="text-small text-fg sm:text-small-sm">
-                  <time dateTime={updatedAt[project.slug]}>
-                    {jpDate(updatedAt[project.slug])}
-                  </time>
-                </dd>
+            {project.links.length > 0 && (
+              <div className="mt-7 flex flex-wrap gap-3">
+                {project.links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={linkMeta[l.kind].primary ? btnPrimary : btnGhost}
+                  >
+                    {l.label}
+                  </a>
+                ))}
               </div>
             )}
-          </dl>
-        </div>
 
-        <div className="mt-12 sm:mt-16">
-          {blocks.map((render, i) => render(String(i + 1).padStart(2, "0")))}
-        </div>
+          </Container>
+        </header>
 
-        <div className="mt-12 border-t border-border pt-7 sm:mt-16">
-          <Link
-            href={`/#work-${project.slug}`}
-            className="text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
+        {/* ------------------------------------------------ 本文（左右の余白は全ブロック共通） */}
+        <Container className="pt-8 sm:pt-12">
+          {/* 節の前に置くのは主図版と仕様表だけ。広い画面では横に並べる
+              （縦に積むと導入だけで 1 画面使う） */}
+          <div
+            className={
+              hasMain
+                ? "lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start lg:gap-x-12"
+                : "max-w-2xl"
+            }
           >
-            ← ほかの作品を見る
-          </Link>
-        </div>
-      </Container>
-    </article>
+            <SharedWork slug={project.slug} part="media">
+              {project.media?.portrait ? (
+                /* スマホの縦長画面は、方眼の台に端末を立てる
+                   （16:10 に収めると中身が読めず、そのまま置くと横が空きすぎるため） */
+                <Plate className="flex justify-center px-6 py-8 sm:px-10 sm:py-10">
+                  <Clip
+                    poster={project.media.poster}
+                    video={project.media.video}
+                    alt={project.media.alt}
+                    priority
+                    shape="device"
+                    sizes="300px"
+                    className="aspect-[390/844] w-[min(100%,290px)] shrink-0"
+                  />
+                </Plate>
+              ) : project.media ? (
+                <Clip
+                  poster={project.media.poster}
+                  video={project.media.video}
+                  alt={project.media.alt}
+                  priority
+                  className="aspect-[16/10] w-full"
+                />
+              ) : (
+                project.cover && <Shot {...project.cover} priority />
+              )}
+            </SharedWork>
+
+            {/* 期間・体制・使用技術の仕様表 */}
+            <dl
+              className={`divide-y divide-border ${hasMain ? "mt-8 sm:mt-10 lg:mt-0" : ""}`}
+            >
+              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+                <dt>
+                  <Label>期間</Label>
+                </dt>
+                <dd className="text-small text-fg sm:text-small-sm">{project.period}</dd>
+              </div>
+              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+                <dt>
+                  <Label>体制</Label>
+                </dt>
+                <dd className="text-small text-fg sm:text-small-sm">
+                  {teamLabel(project.team)}
+                </dd>
+              </div>
+              <div className="grid gap-2 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+                <dt>
+                  <Label>技術</Label>
+                </dt>
+                <dd>
+                  <TechChips items={project.stack} />
+                </dd>
+              </div>
+              {updatedAt[project.slug] && (
+                <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+                  <dt>
+                    <Label>最終更新</Label>
+                  </dt>
+                  <dd className="text-small text-fg sm:text-small-sm">
+                    <time dateTime={updatedAt[project.slug]}>
+                      {jpDate(updatedAt[project.slug])}
+                    </time>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+
+          <div className="mt-12 sm:mt-16">
+            {blocks.map((render, i) => render(String(i + 1).padStart(2, "0")))}
+          </div>
+
+          <div className="mt-12 border-t border-border pt-7 sm:mt-16">
+            <Link
+              href={`/#work-${project.slug}`}
+              transitionTypes={["nav-back"]}
+              className="press inline-block text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
+            >
+              ← ほかの作品を見る
+            </Link>
+          </div>
+        </Container>
+      </article>
+    </PageTransition>
   );
 }

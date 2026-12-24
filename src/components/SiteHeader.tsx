@@ -12,7 +12,11 @@ export const navItems = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur-md">
+    // ページ移動の演出でヘッダだけは動かさない（globals.css の site-header）
+    <header
+      style={{ viewTransitionName: "site-header" }}
+      className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur-md"
+    >
       <div
         className={`mx-auto flex h-14 w-full max-w-[1140px] items-center justify-between gap-6 sm:h-16 ${GUTTER}`}
       >
@@ -33,7 +37,7 @@ export function SiteHeader() {
               <span className="hidden text-micro text-faint transition-colors group-hover:text-muted lg:inline">
                 {item.index}
               </span>
-              {item.label}
+              <span className="link-underline">{item.label}</span>
             </Link>
           ))}
         </nav>

@@ -7,6 +7,7 @@ import {
 import "./globals.css";
 import { profile } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
+import { FluidBackground } from "@/components/FluidBackground";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col antialiased">
         <Reveal />
+        <FluidBackground />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

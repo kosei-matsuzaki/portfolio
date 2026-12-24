@@ -133,13 +133,13 @@ function WideRow({
           ? ({ "--work-accent": project.accent } as CSSProperties)
           : undefined
       }
-      className="scroll-mt-20 border-t border-border py-8 sm:py-10"
+      className="group scroll-mt-20 border-t border-border py-8 sm:py-10"
     >
       <div className={`grid gap-4 ${RAIL_GRID}`}>
         <div className={`${RAIL} md:pt-1`}>
           <span className="relative inline-block">
             <RailDot />
-            <IndexNo>{no}</IndexNo>
+            <IndexNo className="row-no">{no}</IndexNo>
           </span>
         </div>
 

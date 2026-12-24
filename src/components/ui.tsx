@@ -74,6 +74,7 @@ export const RAIL_GRID = "md:grid-cols-[5rem_minmax(0,1fr)] md:gap-8";
 /**
  * 罫線の上に載せる●。`RAIL` を持つ要素の「内容の先頭」に置いた
  * 相対配置の要素の中で使う（-20px = pl-4 + 罫線 + ●の半径ぶん）。
+ * 行（.group）に触れると、作品の色の輪が 1 回だけ広がる（globals.css の .rail-dot）。
  */
 export function RailDot({
   className = "bg-[color:var(--work-accent)]",
@@ -83,7 +84,7 @@ export function RailDot({
   return (
     <span
       aria-hidden
-      className={`absolute top-1/2 -left-[20px] hidden h-[7px] w-[7px] -translate-y-1/2 rounded-full md:block ${className}`}
+      className={`rail-dot absolute top-1/2 -left-[20px] hidden h-[7px] w-[7px] -translate-y-1/2 rounded-full md:block ${className}`}
     />
   );
 }
@@ -220,10 +221,11 @@ export function MetaLine({
 }
 
 /* ------------------------------------------------------------------
-   ボタン（角丸なし）。link 用に class だけを公開する
+   ボタン（角丸なし）。link 用に class だけを公開する。
+   press は押した瞬間に少し沈む反応（globals.css）。transition はそちらで指定する
    ------------------------------------------------------------------ */
 export const btnPrimary =
-  "inline-flex items-center border border-fg bg-fg px-5 py-2.5 text-small font-medium text-bg transition-colors hover:bg-transparent hover:text-fg";
+  "press inline-flex items-center border border-fg bg-fg px-5 py-2.5 text-small font-medium text-bg hover:bg-transparent hover:text-fg";
 
 export const btnGhost =
-  "inline-flex items-center border border-border-strong px-5 py-2.5 text-small font-medium text-fg transition-colors hover:border-fg";
+  "press inline-flex items-center border border-border-strong px-5 py-2.5 text-small font-medium text-fg hover:border-fg";

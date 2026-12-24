@@ -114,7 +114,6 @@ export function WorksSection() {
         id="works"
         index="01"
         title="個人開発の作品"
-        lead="どれも個人開発です。何を作るかから自分で決めています。"
         aside={<WorksFilterControls />}
       >
         <WorksFilterList>

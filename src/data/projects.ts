@@ -1012,7 +1012,7 @@ export const projects: Project[] = [
     links: [
       {
         label: "App Store",
-        href: "https://apps.apple.com/app/id6804638340",
+        href: "https://apps.apple.com/jp/app/id6804638340",
         kind: "store",
       },
     ],
@@ -1185,7 +1185,7 @@ export const projects: Project[] = [
     links: [
       {
         label: "App Store",
-        href: "https://apps.apple.com/app/id6806343789",
+        href: "https://apps.apple.com/jp/app/id6806343789",
         kind: "store",
       },
     ],

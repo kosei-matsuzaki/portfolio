@@ -61,13 +61,13 @@
     "repo": "artifacts/travel-app",
     "head": "dbf5b47e486784490350ee8da60dd4316d028d83",
     "copied": {
-      "/images/tabishiori/map-poster.webp": "c9e1d85d69abb251",
-      "/images/tabishiori/money-poster.webp": "11fa53c7b60bb4a9",
-      "/images/tabishiori/place-poster.webp": "ab78e4f4498f4946",
-      "/images/tabishiori/route-poster.webp": "aeb3838f0e4b9023",
-      "/images/tabishiori/schedule-poster.webp": "8266f6e0b8252c31",
-      "/images/tabishiori/ticket-poster.webp": "7b19a77b6c4928f1",
-      "/images/tabishiori/trips-poster.webp": "92bed85d7b9d4c77"
+      "/images/tabishiori/map-poster.webp": "e01b0ad1fa6bbd4f",
+      "/images/tabishiori/money-poster.webp": "c31b57f20722a567",
+      "/images/tabishiori/place-poster.webp": "e6702ad84ed87eb1",
+      "/images/tabishiori/route-poster.webp": "1b04f17f83d995c6",
+      "/images/tabishiori/schedule-poster.webp": "a840b84b6e816dd4",
+      "/images/tabishiori/ticket-poster.webp": "1e04551c5a58c7c3",
+      "/images/tabishiori/trips-poster.webp": "4658d8b8078ef47a"
     }
   },
   "chess-ai": {

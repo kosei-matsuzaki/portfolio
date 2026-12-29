@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 
 /* ------------------------------------------------------------------
    レイアウトの基準（左右の余白と最大幅はここだけで決める）
-     gutter : px-5 → sm:px-8 → lg:px-10
+     gutter : px-4 → lg:px-8（Atlassian のマージン。1024px 未満は 16px、以上は 32px）
      最大幅 : 1140px。トップも作品詳細も同じ幅で、ページごとに変えない
    ------------------------------------------------------------------ */
-export const GUTTER = "px-5 sm:px-8 lg:px-10";
+export const GUTTER = "px-4 lg:px-8";
 
 export function Container({
   children,
@@ -115,14 +115,14 @@ export function Section({
   return (
     <section
       id={id}
-      className={`scroll-mt-20 border-t border-border py-14 sm:py-20 ${className}`}
+      className={`scroll-mt-20 border-t border-border py-12 sm:py-20 ${className}`}
     >
       <Container>
         {title && (
           <div
             data-reveal
             className={`grid gap-3 ${RAIL_GRID} ${
-              aside ? "mb-7 sm:mb-9" : "mb-10 sm:mb-14"
+              aside ? "mb-6 sm:mb-8" : "mb-10 sm:mb-12"
             }`}
           >
             {/* 見出しの左段は番号だけ。縦罫線は箇条書き（番号付きの行）にだけ引く */}
@@ -138,7 +138,7 @@ export function Section({
                   {lead}
                 </p>
               )}
-              {aside && <div className="mt-7">{aside}</div>}
+              {aside && <div className="mt-6">{aside}</div>}
             </div>
           </div>
         )}
@@ -225,7 +225,7 @@ export function MetaLine({
    press は押した瞬間に少し沈む反応（globals.css）。transition はそちらで指定する
    ------------------------------------------------------------------ */
 export const btnPrimary =
-  "press inline-flex items-center border border-fg bg-fg px-5 py-2.5 text-small font-medium text-bg hover:bg-transparent hover:text-fg";
+  "press inline-flex items-center border border-fg bg-fg px-5 py-3 text-small font-medium text-bg hover:bg-transparent hover:text-fg";
 
 export const btnGhost =
-  "press inline-flex items-center border border-border-strong px-5 py-2.5 text-small font-medium text-fg hover:border-fg";
+  "press inline-flex items-center border border-control px-5 py-3 text-small font-medium text-fg hover:border-fg";

@@ -22,7 +22,7 @@ import { SharedWork } from "@/components/PageTransition";
 
 export function CategoryBadge({ category }: { category: Category }) {
   return (
-    <span className="inline-flex w-fit items-center self-start border border-border px-2.5 py-0.5 text-micro text-muted">
+    <span className="inline-flex w-fit items-center self-start border border-border px-2 py-0.5 text-micro text-muted">
       {categoryMeta[category].label}
     </span>
   );
@@ -31,7 +31,7 @@ export function CategoryBadge({ category }: { category: Category }) {
 /** アイコン付きの技術チップ */
 export function TechChip({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 border border-border bg-surface-2 px-2.5 py-1 text-micro text-muted">
+    <span className="inline-flex items-center gap-1.5 border border-border bg-surface-2 px-2 py-1 text-micro text-muted">
       <TechIcon label={label} className="h-3.5 w-3.5" />
       {label}
     </span>
@@ -85,7 +85,7 @@ export function TechChips({
         <TechChip key={s} label={s} />
       ))}
       {rest > 0 && (
-        <span className="inline-flex items-center border border-border px-2.5 py-1 text-micro text-faint">
+        <span className="inline-flex items-center border border-border px-2 py-1 text-micro text-faint">
           +{rest}
         </span>
       )}
@@ -219,7 +219,7 @@ export function ProjectRowBody({
       />
 
       <p
-        className={`text-small text-faint sm:text-small-sm ${
+        className={`text-small text-muted sm:text-small-sm ${
           dense ? "mt-4 line-clamp-4" : "mt-5 max-w-3xl"
         }`}
       >
@@ -232,7 +232,7 @@ export function ProjectRowBody({
         <Link
           href={href}
           transitionTypes={["nav-forward"]}
-          className="press text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
+          className="press hit-area text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
         >
           {cta}
         </Link>
@@ -242,7 +242,7 @@ export function ProjectRowBody({
             href={l.href}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-baseline gap-1 text-small text-faint underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg"
+            className="hit-area inline-flex items-baseline gap-1 text-small text-faint underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg"
           >
             {dense ? linkMeta[l.kind].short : l.label}
             <ExternalMark />

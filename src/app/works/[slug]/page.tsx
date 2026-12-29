@@ -65,7 +65,7 @@ function SectionShell({
   return (
     <section
       data-reveal
-      className={`scroll-mt-24 border-t border-border py-9 first:border-t-0 first:pt-0 sm:py-12 ${SECTION_GRID}`}
+      className={`scroll-mt-20 border-t border-border py-8 first:border-t-0 first:pt-0 sm:py-12 ${SECTION_GRID}`}
     >
       {/* 広い画面では見出しを左段に出す。本文の 1 行が伸びすぎず、右側も余らない */}
       <div className="flex items-baseline gap-3 lg:block lg:gap-0">
@@ -95,7 +95,7 @@ function TeamBlock({ project, no }: { project: Project; no: string }) {
           <RichText>{team.note}</RichText>
         </p>
       )}
-      <dl className="mt-6 divide-y divide-border border-y border-border">
+      <dl className="mt-6 divide-y divide-border border-t border-border">
         {team.roles.map((r) => (
           <div
             key={r.name}
@@ -130,7 +130,7 @@ function DiagramFigures({ project }: { project: Project }) {
     <>
       <div
         className={`mt-5 grid gap-10 sm:mt-6 ${
-          diagrams.length > 1 ? "lg:grid-cols-2 lg:gap-6" : isWideDiagram(diagrams[0].src) ? "" : "lg:max-w-[440px]"
+          diagrams.length > 1 ? "md:grid-cols-2 md:gap-6" : isWideDiagram(diagrams[0].src) ? "" : "lg:max-w-[440px]"
         }`}
       >
         {diagrams.map((d) => (
@@ -170,11 +170,11 @@ function OverviewBlock({ project, no }: { project: Project; no: string }) {
         <RichText>{project.summary}</RichText>
       </p>
       {project.highlights.length > 0 && (
-        <ul className="mt-5 space-y-2.5">
+        <ul className="mt-5 space-y-3">
           {project.highlights.map((h) => (
             <li
               key={h}
-              className="flex gap-2.5 text-small text-muted sm:text-small-sm"
+              className="flex gap-2 text-small text-muted sm:text-small-sm"
             >
               <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--work-accent)]" />
               <span>
@@ -185,7 +185,7 @@ function OverviewBlock({ project, no }: { project: Project; no: string }) {
         </ul>
       )}
       {project.note && (
-        <p className="mt-6 border-l-2 border-border-strong bg-surface px-4 py-3 text-micro text-faint sm:text-small">
+        <p className="mt-6 border-l-2 border-border-strong pl-4 text-micro text-faint sm:text-small">
           <RichText>{project.note}</RichText>
         </p>
       )}
@@ -200,11 +200,11 @@ function AiBlock({ items, no }: { items: string[]; no: string }) {
       <p className="mt-4 text-body text-muted sm:mt-5 sm:text-body-sm">
         {"AI コーディングエージェントの Claude Code を併用して開発しました。利用範囲と運用方針は次のとおりです。"}
       </p>
-      <ul className="mt-5 space-y-2.5">
+      <ul className="mt-5 space-y-3">
         {items.map((a) => (
           <li
             key={a}
-            className="flex gap-2.5 text-small text-muted sm:text-small-sm"
+            className="flex gap-2 text-small text-muted sm:text-small-sm"
           >
             <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--work-accent)]" />
             <span>
@@ -292,8 +292,8 @@ function PartBlock({
           key={s.heading}
           className={
             i === 0 && !part.body?.length
-              ? "mt-4 sm:mt-5"
-              : "mt-9 border-t border-border pt-7 sm:mt-11 sm:pt-8"
+              ? "mt-4 sm:mt-5 [&>h3+*]:mt-3"
+              : "mt-8 border-t border-border pt-6 sm:mt-12 sm:pt-8 [&>h3+*]:mt-3"
           }
         >
           <h3 className="text-body font-semibold text-fg sm:text-body-sm">
@@ -364,11 +364,20 @@ function SectionContent({
 
       {/* 図版つきの箇条書き: 図と説明を左右交互に並べる */}
       {section.bullets && hasMedia && (
-        <ul className="mt-7 space-y-8 sm:space-y-10">
+        <ul className="mt-6 space-y-8 sm:space-y-10">
           {section.bullets.map((b, i) => (
             <li
               key={b.text}
-              className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] sm:items-center sm:gap-7"
+              className={
+                b.media
+                  ? // 図を右に置く行は列の幅も入れ替え、図の大きさを全行でそろえる
+                    `grid gap-4 sm:items-center sm:gap-6 ${
+                      i % 2 === 1
+                        ? "sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]"
+                        : "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]"
+                    }`
+                  : undefined
+              }
             >
               {b.media && (
                 <figure
@@ -391,7 +400,7 @@ function SectionContent({
                   />
                 </figure>
               )}
-              <div className={i % 2 === 1 ? "sm:order-1" : undefined}>
+              <div className={b.media && i % 2 === 1 ? "sm:order-1" : undefined}>
                 {b.title && (
                   <p className="text-small font-medium text-fg sm:text-small-sm">
                     {b.title}
@@ -414,7 +423,7 @@ function SectionContent({
       {section.bullets && !hasMedia && (
         <ul className="mt-6 border-l border-border pl-6">
           {section.bullets.map((b) => (
-            <li key={b.text} className="relative pb-7 last:pb-0">
+            <li key={b.text} className="relative pb-6 last:pb-0">
               <span className="absolute -left-[28px] top-[7px] h-[7px] w-[7px] rounded-full bg-[color:var(--work-accent)]" />
               {b.title && (
                 <p className="text-small font-medium text-fg sm:text-small-sm">
@@ -438,7 +447,7 @@ function SectionContent({
           {/* 狭い画面では表が画面幅に収まらない。-mx-5 で端まで届くので、
               影が無いと「表はここで終わり」に見えて右の列が読まれない */}
           <div className="relative">
-            <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
               <table
                 className={`w-full border-collapse text-small sm:text-small-sm ${
                   textTable ? "min-w-[600px]" : "min-w-[420px]"
@@ -449,7 +458,7 @@ function SectionContent({
                     {section.table.headers.map((h, i) => (
                       <th
                         key={h}
-                        className={`px-3 py-2.5 text-micro font-medium whitespace-nowrap text-faint ${
+                        className={`px-3 py-2 text-micro font-medium whitespace-nowrap text-faint ${
                           i === 0 || textTable ? "text-left" : "text-right"
                         }`}
                       >
@@ -469,11 +478,11 @@ function SectionContent({
                       {row.map((cell, i) => (
                         <td
                           key={`${row[0]}-${i}`}
-                          className={`px-3 py-2.5 ${
+                          className={`px-3 py-2 ${
                             textTable
-                              ? `text-left align-top ${i === 0 ? "w-36 font-medium text-fg sm:w-auto sm:whitespace-nowrap" : ""}`
+                              ? `text-left align-top ${i === 0 ? "w-36 font-medium text-fg" : ""}`
                               : i === 0
-                                ? "text-left"
+                                ? "text-left whitespace-nowrap"
                                 : "tnum text-right whitespace-nowrap"
                           }`}
                         >
@@ -487,7 +496,7 @@ function SectionContent({
             </div>
             <div
               aria-hidden
-              className="pointer-events-none absolute top-0 right-0 bottom-0 w-10 bg-gradient-to-l from-bg to-transparent sm:hidden"
+              className="pointer-events-none absolute top-0 right-0 bottom-0 w-16 bg-gradient-to-l from-bg to-transparent sm:hidden"
             />
           </div>
           {section.table.caption && (
@@ -529,15 +538,15 @@ export default async function WorkPage({
         }
         // 背景の流体（FluidBackground.tsx）が、移ってきたときに流し込む色
         data-page-accent={project.accent}
-        className="pb-20 sm:pb-28"
+        className="pb-20"
       >
         {/* ------------------------------------------------ ヘッダ */}
         <header className="relative border-b border-border">
-          <Container className="relative py-9 sm:py-14">
+          <Container className="relative py-8 sm:py-12">
             <Link
               href={`/#work-${project.slug}`}
               transitionTypes={["nav-back"]}
-              className="press inline-block text-small text-faint underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg"
+              className="press hit-area inline-block text-small text-faint underline decoration-border-strong underline-offset-4 transition-colors hover:text-fg"
             >
               ← 一覧に戻る
             </Link>
@@ -561,7 +570,7 @@ export default async function WorkPage({
             </p>
 
             {project.links.length > 0 && (
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 {project.links.map((l) => (
                   <a
                     key={l.href}
@@ -622,13 +631,13 @@ export default async function WorkPage({
             <dl
               className={`divide-y divide-border ${hasMain ? "mt-8 sm:mt-10 lg:mt-0" : ""}`}
             >
-              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
                 <dt>
                   <Label>期間</Label>
                 </dt>
                 <dd className="text-small text-fg sm:text-small-sm">{project.period}</dd>
               </div>
-              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+              <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
                 <dt>
                   <Label>体制</Label>
                 </dt>
@@ -636,7 +645,7 @@ export default async function WorkPage({
                   {teamLabel(project.team)}
                 </dd>
               </div>
-              <div className="grid gap-2 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+              <div className="grid gap-2 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
                 <dt>
                   <Label>技術</Label>
                 </dt>
@@ -645,7 +654,7 @@ export default async function WorkPage({
                 </dd>
               </div>
               {updatedAt[project.slug] && (
-                <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+                <div className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
                   <dt>
                     <Label>最終更新</Label>
                   </dt>
@@ -663,11 +672,11 @@ export default async function WorkPage({
             {blocks.map((render, i) => render(String(i + 1).padStart(2, "0")))}
           </div>
 
-          <div className="mt-12 border-t border-border pt-7 sm:mt-16">
+          <div className="border-t border-border pt-6">
             <Link
               href={`/#work-${project.slug}`}
               transitionTypes={["nav-back"]}
-              className="press inline-block text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
+              className="press hit-area inline-block text-small font-medium text-fg underline decoration-[color:var(--work-accent)] decoration-2 underline-offset-4 sm:text-small-sm"
             >
               ← ほかの作品を見る
             </Link>

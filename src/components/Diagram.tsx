@@ -52,12 +52,12 @@ export function Diagram({ diagram }: { diagram: DiagramData }) {
         dangerouslySetInnerHTML={{ __html: inlineSvg(diagram.src) }}
       />
       {wide && (
-        // スマホでは図が本文幅まで縮み、字が読めない。図だけを開けば拡大して読める
+        // 2 段組みになる前の幅では図が本文幅まで縮み、字が読めない。図だけを開けば拡大して読める
         <a
           href={asset(diagram.src)}
           target="_blank"
           rel="noopener"
-          className="press mt-2 inline-block text-micro text-muted underline underline-offset-4 sm:hidden"
+          className="press hit-area mt-2 inline-block text-small text-muted underline underline-offset-4 lg:hidden"
         >
           図を拡大して見る
         </a>

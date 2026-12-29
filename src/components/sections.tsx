@@ -22,19 +22,20 @@ import { ProjectRowBody, TechChip } from "@/components/parts";
    ------------------------------------------------------------------ */
 export function AboutDetails() {
   return (
-    <Container className="border-t border-border py-10 sm:py-14">
-      <div className="divide-y divide-border">
+    <Container>
+      {/* 罫線は中身の幅に引く（Container に引くと左右の余白まで伸び、中の罫線と長さがそろわない） */}
+      <div className="divide-y divide-border border-t border-border py-10 sm:py-12">
         {/* 学歴（縦線＋● の年表。古い順に上から並べる） */}
         <div
           data-reveal
-          className={`grid gap-3 py-6 ${RAIL_GRID} md:py-7`}
+          className={`grid gap-3 py-6 ${RAIL_GRID}`}
         >
           <p className="text-micro font-medium text-faint md:pt-1">
             学歴
           </p>
           <ol className="border-l border-border pl-6">
             {profile.education.map((e) => (
-              <li key={e.title} className="relative pb-7 last:pb-0">
+              <li key={e.title} className="relative pb-6 last:pb-0">
                 <span className="absolute -left-[28px] top-[7px] h-[7px] w-[7px] rounded-full bg-border-strong" />
                 <p className="text-micro text-faint">
                   {e.range}
@@ -55,16 +56,16 @@ export function AboutDetails() {
         {/* 資格 */}
         <div
           data-reveal
-          className={`grid gap-3 py-6 ${RAIL_GRID} md:py-7`}
+          className={`grid gap-3 py-6 ${RAIL_GRID}`}
         >
           <p className="text-micro font-medium text-faint md:pt-1">
             資格・スコア
           </p>
-          <ul className="space-y-2.5">
+          <ul className="space-y-3">
             {profile.certifications.map((c) => (
               <li
                 key={c.title}
-                className="flex gap-2.5 text-small sm:text-small-sm"
+                className="flex gap-2 text-small sm:text-small-sm"
               >
                 <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-border-strong" />
                 <span className="text-fg">
@@ -81,7 +82,7 @@ export function AboutDetails() {
         {/* 使える技術（分類ごとにチップを並べる） */}
         <div
           data-reveal
-          className={`grid gap-3 py-6 ${RAIL_GRID} md:py-7`}
+          className={`grid gap-3 py-6 ${RAIL_GRID}`}
         >
           <p className="text-micro font-medium text-faint md:pt-1">
             使える技術
@@ -133,7 +134,7 @@ function WideRow({
           ? ({ "--work-accent": project.accent } as CSSProperties)
           : undefined
       }
-      className="group scroll-mt-20 border-t border-border py-8 sm:py-10"
+      className="group scroll-mt-20 border-t border-border py-8 sm:py-12"
     >
       <div className={`grid gap-4 ${RAIL_GRID}`}>
         <div className={`${RAIL} md:pt-1`}>
@@ -147,7 +148,7 @@ function WideRow({
           project={project}
           badge={
             <span
-              className="inline-flex w-fit border border-border px-2.5 py-0.5 text-micro text-muted"
+              className="inline-flex w-fit border border-border px-2 py-0.5 text-micro text-muted"
             >
               {badge}
             </span>

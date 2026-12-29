@@ -35,7 +35,7 @@ function WorkRow({ project, no }: { project: Project; no: string }) {
           ? ({ "--work-accent": project.accent } as CSSProperties)
           : undefined
       }
-      className="group scroll-mt-20 border-t border-border py-9 sm:py-12"
+      className="group scroll-mt-20 border-t border-border py-8 sm:py-12"
     >
       <div className={`grid gap-4 ${RAIL_GRID}`}>
         {/* 左段は通し番号だけ。カテゴリは見出しの上に置く（左に余白を作らないため） */}
@@ -87,7 +87,7 @@ function WorkRow({ project, no }: { project: Project; no: string }) {
                       width={size.w}
                       height={size.h}
                       sizes="(max-width: 1024px) 100vw, 500px"
-                      className="h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.035] sm:object-top"
+                      className="h-full w-full object-cover object-left-top transition-transform duration-(--duration-emphasis) group-hover:scale-[1.035] sm:object-top"
                     />
                   )}
                 </div>

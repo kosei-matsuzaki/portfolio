@@ -24,7 +24,7 @@ const collage = [
   {
     src: "/images/michishirube/today-poster.webp",
     alt: "ツミアゲのホーム画面",
-    className: "right-[3%] top-[9%] w-[31%] rounded-[1.6rem] border-border-strong",
+    className: "right-[3%] top-[9%] w-[31%] rounded-device border-border-strong",
   },
 ];
 
@@ -36,7 +36,7 @@ function HeroCollage() {
         return (
           <div
             key={c.src}
-            className={`absolute overflow-hidden border bg-surface shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ${c.className}`}
+            className={`absolute overflow-hidden border bg-surface shadow-device ${c.className}`}
             style={{ zIndex: i + 1 }}
           >
             <Image
@@ -69,7 +69,7 @@ function SpecSheet() {
       {rows.map((row) => (
         <div
           key={row.label}
-          className="grid gap-1 py-2.5 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
+          className="grid gap-1 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
         >
           <dt>
             <Label className="text-faint">{row.label}</Label>
@@ -85,7 +85,7 @@ function SpecSheet() {
 export function Hero() {
   return (
     <div className="relative">
-      <Container className="relative pt-14 pb-14 sm:pt-20 sm:pb-20 lg:pt-24">
+      <Container className="relative pt-12 pb-12 sm:pt-20 sm:pb-20">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <h1 className="text-display font-semibold sm:text-display-sm">
@@ -97,7 +97,7 @@ export function Hero() {
 
             <SpecSheet />
 
-            <p className="mt-7 max-w-xl text-body text-muted sm:text-body-sm">
+            <p className="mt-6 max-w-xl text-body text-muted sm:text-body-sm">
               {profile.intro}
             </p>
 

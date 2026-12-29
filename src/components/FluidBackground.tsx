@@ -16,8 +16,14 @@ import { useEffect, useRef } from "react";
 
 /** 作品の色を持たない場所で使う色（--color-muted を少し冷たくした無彩色） */
 const NEUTRAL: RGB = [0.56, 0.6, 0.68];
-/** 既定の --work-accent（= --color-fg）。これと同じなら作品の色ではない */
-const FG = "#e9ecf1";
+/** 既定の --work-accent（= --color-fg）。これと同じなら作品の色ではない。値は @theme から読む */
+let fg: string | null = null;
+function fgColor(): string {
+  if (fg === null && typeof document !== "undefined") {
+    fg = getComputedStyle(document.documentElement).getPropertyValue("--color-fg").trim().toLowerCase();
+  }
+  return fg ?? "";
+}
 
 const JACOBI = 14; // 圧力の反復回数。これより少ないと渦が膨らんで見える
 const VEL_DECAY = 0.982; // 1 歩ごとの速度の減衰（操作が続いている間）
@@ -33,7 +39,7 @@ type Splat = { x: number; y: number; dx: number; dy: number; color: RGB | null; 
 
 function parseColor(value: string): RGB | null {
   const v = value.trim();
-  if (!v || v.toLowerCase() === FG) return null;
+  if (!v || v.toLowerCase() === fgColor()) return null;
   const m = /^#([0-9a-f]{6})$/i.exec(v);
   if (!m) return null;
   const n = parseInt(m[1], 16);

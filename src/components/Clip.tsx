@@ -95,7 +95,7 @@ export function Clip({
   const objectFit = fit === "contain" ? "object-contain" : "object-cover";
   const frame =
     shape === "device"
-      ? "rounded-[1.6rem] border-border-strong shadow-[0_30px_70px_-30px_rgba(0,0,0,0.95)]"
+      ? "rounded-device border-border-strong shadow-device"
       : "border-border";
   const reduced = useReducedMotion();
   const canHover = useCanHover();
@@ -188,7 +188,7 @@ export function Clip({
           preload="none"
           aria-hidden
           tabIndex={-1}
-          className={`absolute inset-0 h-full w-full ${objectFit} transition-opacity duration-300 ${
+          className={`absolute inset-0 h-full w-full ${objectFit} transition-opacity duration-(--duration-medium) ${
             playing ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -207,7 +207,7 @@ export function Clip({
           type="button"
           onClick={() => request(!playing)}
           aria-label={playing ? "動画を停止" : "動画を再生"}
-          className="absolute right-2 bottom-2 border border-border-strong bg-bg/85 px-2.5 py-1 text-micro text-fg backdrop-blur-sm transition-colors hover:border-fg"
+          className="hit-area absolute right-2 bottom-2 border border-control bg-bg/85 px-2 py-1 text-micro text-fg backdrop-blur-sm transition-colors hover:border-fg"
         >
           {playing ? "■ 停止" : "▶ 再生"}
         </button>

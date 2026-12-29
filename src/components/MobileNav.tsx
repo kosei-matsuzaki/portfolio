@@ -27,7 +27,7 @@ export function MobileNav({
         aria-label={open ? "メニューを閉じる" : "メニューを開く"}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-9 w-9 items-center justify-center border border-border-strong text-fg transition-colors hover:border-fg"
+        className="flex h-11 w-11 items-center justify-center border border-control text-fg transition-colors hover:border-fg"
       >
         <svg
           viewBox="0 0 24 24"
@@ -46,14 +46,14 @@ export function MobileNav({
       </button>
 
       {open && (
-        <div className="fixed inset-x-0 top-14 bottom-0 z-40 bg-bg/97 backdrop-blur-md">
+        <div className="fixed inset-x-0 top-14 bottom-0 sm:top-16 z-40 bg-bg/97 backdrop-blur-md">
           <nav className="flex flex-col divide-y divide-border border-b border-border">
             {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-baseline gap-3 px-5 py-4 transition-colors hover:bg-surface"
+                className="flex items-baseline gap-3 px-4 py-4 transition-colors hover:bg-surface"
               >
                 <span className="text-micro text-faint">
                   {item.index}
@@ -68,7 +68,7 @@ export function MobileNav({
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
-              className="px-5 py-4 text-small text-muted"
+              className="px-4 py-4 text-small text-muted"
             >
               GitHub
             </a>

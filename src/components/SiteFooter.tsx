@@ -8,7 +8,7 @@ export function SiteFooter() {
         <Label className="text-faint">
           © {new Date().getFullYear()} {profile.nameEn}
         </Label>
-        <p className="text-micro text-faint sm:text-small">
+        <p className="text-micro text-faint">
           掲載作品のソースコードは各リポジトリを参照してください
         </p>
       </Container>

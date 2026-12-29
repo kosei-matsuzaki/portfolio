@@ -9,6 +9,8 @@
    ・角丸は使わない（例外は箇条書きの ●、スマホ端末の図版枠、構成図の中だけ）
    ・色は作品の識別だけに使う（例外は構成図の段の色 --color-kind-*）。リンクは色ではなく下線
    ・等幅はインラインコードだけ。ラベルにも数値にも使わない
+   ・余白は Tailwind の --spacing（4px）の段のうち、Atlassian のスケールにある段だけを使う
+     （0.5 1 1.5 2 3 4 5 6 8 10 12 16 20。docs/design.md「余白のスケール」）
    =========================================================== */
 @theme {
   --color-bg: #0a0b0e;
@@ -16,9 +18,12 @@
   --color-surface-2: #151820;
   --color-border: #232733;
   --color-border-strong: #363c4b;
+  /* 押せる部品の枠。地に対して 3:1 以上（WCAG の UI 部品の基準） */
+  --color-control: #566078;
   --color-fg: #e9ecf1;
   --color-muted: #9aa2b0;
-  --color-faint: #6b7382;
+  /* 地・面・図版の下地のどれに載っても 4.5:1 以上 */
+  --color-faint: #788192;
 
   /* 構成図の段の種類（docs/design.md「構成図」）。scripts/draw-diagrams.mjs がここを読んで SVG に書き込む */
   --color-kind-ui: #5b9cf5;
@@ -54,6 +59,44 @@
   --text-h2-sm: 1.5rem;       /* 24px */
   --text-h1-sm: 1.875rem;     /* 30px */
   --text-display-sm: 2.75rem; /* 44px */
+
+  /* 角丸と影は使わない。例外はスマホ端末の枠と、ヒーローのコラージュの端末の影だけ */
+  --radius-device: 1.6rem;
+  --shadow-device: 0 30px 70px -30px rgb(0 0 0 / 0.95);
+
+  /* 動きのイージング（ease-* のクラスにもなる）。docs/design.md「動き」 */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* transition-colors などの既定 */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
+}
+
+/* クラスにならないトークン。使っていなくても書き出す */
+@theme static {
+  /* 動きの時間。操作の反応は 150ms 以下、移り変わりは 400ms 以下（Atlassian） */
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-medium: 250ms;
+  --duration-slow: 400ms;
+  --duration-emphasis: 700ms;
+
+  /* 押せる範囲の最小（.hit-area） */
+  --size-tap: 44px;
+}
+
+/* 動きを減らす設定では、時間のトークンをすべて 0 にする */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+    --duration-slow: 0ms;
+    --duration-emphasis: 0ms;
+  }
 }
 
 html {
@@ -91,6 +134,8 @@ h1,
 h2,
 h3 {
   word-break: auto-phrase;
+  /* 1 つの文節が行に収まらないときだけ、文節の中で折り返す（狭い画面で題名が切れないように） */
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -146,7 +191,7 @@ h3 {
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
-  transition: background-size 0.25s ease;
+  transition: background-size var(--duration-medium) var(--ease-out);
 }
 .link-underline:hover {
   background-size: 100% 1px;
@@ -168,8 +213,27 @@ h3 {
     opacity: 1;
     transform: none;
     transition:
-      opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+      opacity var(--duration-emphasis) var(--ease-out),
+      transform var(--duration-emphasis) var(--ease-out);
+  }
+}
+
+/* ------------------------------------------------------------------
+   押せる範囲を 44 × 44px まで広げる（見た目の大きさは変えない）。docs/design.md「操作の領域」
+   ------------------------------------------------------------------ */
+/* components の層に置き、absolute などの配置のクラス（utilities）が勝つようにする */
+@layer components {
+  .hit-area {
+    position: relative;
+  }
+  .hit-area::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--size-tap));
+    height: max(100%, var(--size-tap));
+    translate: -50% -50%;
   }
 }
 
@@ -181,8 +245,8 @@ h3 {
    ------------------------------------------------------------------ */
 .press {
   transition-property: color, background-color, border-color, text-decoration-color, transform;
-  transition-duration: 0.18s;
-  transition-timing-function: ease-out;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
 }
 .row-no {
   display: inline-block;
@@ -200,10 +264,10 @@ h3 {
 @media (prefers-reduced-motion: no-preference) {
   .press:active {
     transform: translateY(1px) scale(0.97);
-    transition-duration: 0.06s;
+    transition-duration: var(--duration-instant);
   }
   .row-no {
-    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform var(--duration-slow) var(--ease-overshoot);
   }
   .group:hover .row-no,
   .group:focus-within .row-no {
@@ -211,7 +275,7 @@ h3 {
   }
   .group:hover .rail-dot::after,
   .group:focus-within .rail-dot::after {
-    animation: rail-ripple 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation: rail-ripple var(--duration-emphasis) var(--ease-out);
   }
 }
 
@@ -239,31 +303,31 @@ h3 {
 ::view-transition-old(.nav-forward) {
   --slide-offset: -48px;
   animation:
-    150ms ease-in both vt-fade reverse,
-    380ms cubic-bezier(0.4, 0, 0.2, 1) both vt-slide reverse;
+    var(--duration-fast) var(--ease-in) both vt-fade reverse,
+    var(--duration-slow) var(--ease-standard) both vt-slide reverse;
 }
 ::view-transition-new(.nav-forward) {
   --slide-offset: 48px;
   animation:
-    220ms ease-out 140ms both vt-fade,
-    380ms cubic-bezier(0.4, 0, 0.2, 1) both vt-slide;
+    var(--duration-medium) var(--ease-out) var(--duration-fast) both vt-fade,
+    var(--duration-slow) var(--ease-standard) both vt-slide;
 }
 ::view-transition-old(.nav-back) {
   --slide-offset: 48px;
   animation:
-    150ms ease-in both vt-fade reverse,
-    380ms cubic-bezier(0.4, 0, 0.2, 1) both vt-slide reverse;
+    var(--duration-fast) var(--ease-in) both vt-fade reverse,
+    var(--duration-slow) var(--ease-standard) both vt-slide reverse;
 }
 ::view-transition-new(.nav-back) {
   --slide-offset: -48px;
   animation:
-    220ms ease-out 140ms both vt-fade,
-    380ms cubic-bezier(0.4, 0, 0.2, 1) both vt-slide;
+    var(--duration-medium) var(--ease-out) var(--duration-fast) both vt-fade,
+    var(--duration-slow) var(--ease-standard) both vt-slide;
 }
 
 ::view-transition-group(.morph) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-standard);
 }
 ::view-transition-image-pair(.morph) {
   animation-name: vt-via-blur;

@@ -106,10 +106,10 @@ export function WorksFilterControls() {
             type="button"
             onClick={() => setActive(f.key)}
             aria-pressed={on}
-            className={`border px-3.5 py-1 text-micro whitespace-nowrap transition-colors ${
+            className={`hit-area border px-3 py-1 text-micro whitespace-nowrap transition-colors ${
               on
                 ? "border-fg bg-fg/10 text-fg"
-                : "border-border text-muted hover:border-border-strong hover:text-fg"
+                : "border-control text-muted hover:border-fg hover:text-fg"
             }`}
           >
             {f.label}

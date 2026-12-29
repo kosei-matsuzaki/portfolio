@@ -22,7 +22,7 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          className="text-small whitespace-nowrap text-fg transition-colors hover:text-muted"
+          className="hit-area text-small whitespace-nowrap text-fg transition-colors hover:text-muted"
         >
           ポートフォリオ
         </Link>
@@ -32,7 +32,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="group flex items-baseline gap-1.5 text-small text-muted transition-colors hover:text-fg"
+              className="group hit-area flex items-baseline gap-1.5 text-small text-muted transition-colors hover:text-fg"
             >
               <span className="hidden text-micro text-faint transition-colors group-hover:text-muted lg:inline">
                 {item.index}
@@ -46,7 +46,7 @@ export function SiteHeader() {
           href={profile.github}
           target="_blank"
           rel="noreferrer"
-          className="hidden border border-border-strong px-3 py-1 text-micro text-muted transition-colors hover:border-fg hover:text-fg md:inline-flex"
+          className="hit-area hidden border border-control px-3 py-1 text-micro text-muted transition-colors hover:border-fg hover:text-fg md:inline-flex"
         >
           GitHub
         </a>

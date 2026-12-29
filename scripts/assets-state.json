@@ -45,7 +45,7 @@
   },
   "michishirube": {
     "repo": "artifacts/study-app",
-    "head": "b93e86698ed8766df3f6a0ffd527ffa5ac0e516b",
+    "head": "10f2e90372a00db9f765803496ff8fa9f18e7b10",
     "copied": {
       "/images/michishirube/bgm-poster.webp": "4a912f95803c67f6",
       "/images/michishirube/goals-poster.webp": "dbe1909617eed986",
@@ -59,7 +59,7 @@
   },
   "tabishiori": {
     "repo": "artifacts/travel-app",
-    "head": "dbf5b47e486784490350ee8da60dd4316d028d83",
+    "head": "1397be0bb51b82173fe3bc3dacc93fc44a5d5c8d",
     "copied": {
       "/images/tabishiori/map-poster.webp": "e01b0ad1fa6bbd4f",
       "/images/tabishiori/money-poster.webp": "c31b57f20722a567",

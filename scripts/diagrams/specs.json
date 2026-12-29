@@ -1803,451 +1803,401 @@
  },
  {
   "slug": "michishirube",
-  "file": "arch-app",
+  "file": "arch-system",
   "title": "ツミアゲのアプリケーション構成",
-  "tiers": [
+  "layout": "map",
+  "nodes": [
    {
-    "frame": "iPhone の中",
-    "open": true
+    "id": "ui",
+    "name": "SwiftUI の画面",
+    "sub": "今日・目標・タイマー・統計・設定",
+    "icon": "window",
+    "kind": "ui",
+    "col": 0,
+    "row": 0
    },
    {
-    "name": "画面（SwiftUI）",
-    "boxes": [
-     {
-      "name": "5 つのタブ",
-      "sub": "今日・目標・統計ほか",
-      "icon": "window"
-     },
-     {
-      "name": "Swift Charts",
-      "sub": "統計のグラフ",
-      "ext": true,
-      "icon": "si:swift"
-     }
-    ],
-    "kind": "ui"
+    "id": "state",
+    "name": "アプリの状態",
+    "sub": "変更を検知して再計算",
+    "icon": "refresh",
+    "kind": "app",
+    "col": 1,
+    "row": 0
    },
    {
-    "flow": {
-     "label": "操作・再描画",
-     "dir": "both"
-    }
+    "id": "core",
+    "name": "計画の計算",
+    "sub": "学習量・遅れ・見通しと保存",
+    "icon": "spark",
+    "kind": "app",
+    "key": true,
+    "col": 2,
+    "row": 0
    },
    {
-    "name": "状態とサービス",
-    "boxes": [
-     {
-      "name": "AppModel",
-      "sub": "@Observable で一元化",
-      "icon": "code"
-     },
-     {
-      "name": "StudyTimer",
-      "sub": "開始時刻から計測",
-      "icon": "clock"
-     },
-     {
-      "name": "BgmPlayer",
-      "sub": "再生とダウンロード",
-      "icon": "sound"
-     },
-     {
-      "name": "Notifications",
-      "sub": "通知を再登録",
-      "icon": "bell"
-     }
-    ],
-    "kind": "app"
+    "id": "db",
+    "name": "SQLite",
+    "sub": "目標・教材・学習記録",
+    "icon": "si:sqlite",
+    "kind": "data",
+    "col": 3,
+    "row": 0
    },
    {
-    "flow": {
-     "label": "スナップショット・書き込み",
-     "dir": "both"
-    }
+    "id": "notif",
+    "name": "通知",
+    "sub": "リマインダーと予定",
+    "icon": "bell",
+    "kind": "app",
+    "col": 0,
+    "row": 1
    },
    {
-    "name": "TsumiageCore（Swift Package）",
-    "boxes": [
-     {
-      "name": "Scheduler",
-      "sub": "ノルマを毎回計算",
-      "key": true,
-      "icon": "job"
-     },
-     {
-      "name": "Derived",
-      "sub": "集計と見通し",
-      "icon": "chart"
-     },
-     {
-      "name": "AppDatabase",
-      "sub": "GRDB で読み書き",
-      "icon": "db"
-     },
-     {
-      "name": "Backup",
-      "sub": "JSON の書き出し・復元",
-      "icon": "file"
-     }
-    ],
-    "kind": "app"
+    "id": "player",
+    "name": "BGM の再生",
+    "sub": "ロック中も再生",
+    "icon": "sound",
+    "kind": "app",
+    "col": 1,
+    "row": 1
    },
    {
-    "flow": {
-     "label": "SQL",
-     "dir": "both"
-    }
+    "id": "songs",
+    "name": "BGM の曲",
+    "sub": "同梱 12 曲と追加 68 曲",
+    "icon": "music",
+    "kind": "data",
+    "col": 3,
+    "row": 1
    },
    {
-    "name": "端末の保存先",
-    "boxes": [
-     {
-      "name": "SQLite",
-      "sub": "記録と設定のすべて（計画は保存しない）",
-      "icon": "si:sqlite"
-     }
-    ],
-    "kind": "data"
-   },
-   {
-    "close": true
+    "id": "gh",
+    "name": "GitHub Releases",
+    "sub": "追加の曲を配信",
+    "icon": "si:github",
+    "kind": "ext",
+    "ext": true,
+    "col": 4.1,
+    "row": 1
    }
-  ]
- },
- {
-  "slug": "michishirube",
-  "file": "arch-system",
-  "title": "ツミアゲのシステム構成",
-  "tiers": [
+  ],
+  "groups": [
    {
-    "frame": "iPhone の中",
-    "open": true
+    "name": "iPhone",
+    "frame": true,
+    "icon": "phone",
+    "nodes": [
+     "ui",
+     "state",
+     "core",
+     "db",
+     "notif",
+     "player",
+     "songs"
+    ]
    },
    {
-    "name": "iOS の機能",
-    "boxes": [
-     {
-      "name": "ローカル通知",
-      "sub": "毎日・学習時刻・予定",
-      "ext": true,
-      "icon": "bell"
-     },
-     {
-      "name": "AVFoundation",
-      "sub": "画面ロック中も再生",
-      "ext": true,
-      "icon": "sound"
-     }
-    ],
-    "kind": "ext"
-   },
-   {
-    "flow": {
-     "label": "予約・再生",
-     "dir": "up"
-    }
+    "name": "画面",
+    "kind": "ui",
+    "nodes": [
+     "ui"
+    ]
    },
    {
     "name": "アプリ",
-    "boxes": [
-     {
-      "name": "ツミアゲ",
-      "sub": "SwiftUI・iOS 17 以上",
-      "key": true,
-      "icon": "phone"
-     }
+    "kind": "app",
+    "nodes": [
+     "state"
+    ]
+   },
+   {
+    "name": "TsumiageCore",
+    "kind": "app",
+    "nodes": [
+     "core"
+    ]
+   },
+   {
+    "name": "保存",
+    "kind": "data",
+    "nodes": [
+     "db",
+     "songs"
+    ]
+   },
+   {
+    "name": "iOS",
+    "kind": "app",
+    "nodes": [
+     "notif",
+     "player"
+    ]
+   },
+   {
+    "name": "曲の配信元",
+    "kind": "ext",
+    "nodes": [
+     "gh"
     ],
-    "kind": "app"
+    "rows": [
+     0,
+     1
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "ui",
+    "to": "state",
+    "dir": "both"
    },
    {
-    "flow": {
-     "label": "読み書き",
-     "dir": "both"
-    }
+    "from": "state",
+    "to": "core",
+    "dir": "both"
    },
    {
-    "name": "端末の保存先",
-    "boxes": [
-     {
-      "name": "SQLite",
-      "sub": "記録・設定のすべて",
-      "icon": "si:sqlite"
-     },
-     {
-      "name": "BGM ファイル",
-      "sub": "同梱 12 曲と取得済み",
-      "icon": "sound"
-     },
-     {
-      "name": "JSON バックアップ",
-      "sub": "共有シートで受け渡し",
-      "icon": "file"
-     }
-    ],
-    "kind": "data"
+    "from": "core",
+    "to": "db",
+    "dir": "both"
    },
    {
-    "close": true
+    "from": "ui",
+    "to": "notif"
    },
    {
-    "flow": {
-     "label": "曲を選んだときのみ取得",
-     "dir": "up"
-    }
+    "from": "state",
+    "to": "player"
    },
    {
-    "name": "外部の配信元",
-    "boxes": [
-     {
-      "name": "GitHub Releases",
-      "sub": "追加 BGM の配布",
-      "ext": true,
-      "icon": "si:github"
-     },
-     {
-      "name": "incompetech",
-      "sub": "予備の取得元",
-      "ext": true,
-      "icon": "globe"
-     }
-    ],
-    "kind": "ext"
+    "from": "gh",
+    "to": "songs"
+   },
+   {
+    "from": "songs",
+    "to": "player",
+    "label": "再生"
    }
   ]
  },
  {
   "slug": "tabishiori",
-  "file": "arch-app",
+  "file": "arch-system",
   "title": "タビシオリのアプリケーション構成",
-  "tiers": [
+  "layout": "map",
+  "nodes": [
    {
-    "frame": "iPhone の中",
-    "open": true
+    "id": "ui",
+    "name": "SwiftUI の画面",
+    "sub": "日程・地図・費用・書類",
+    "icon": "window",
+    "kind": "ui",
+    "col": 0,
+    "row": 0
    },
    {
-    "name": "画面（SwiftUI）",
-    "boxes": [
-     {
-      "name": "しおりのタブ",
-      "sub": "日程・地図・費用ほか",
-      "icon": "window"
-     },
-     {
-      "name": "MapKit",
-      "sub": "地図・検索・ルート",
-      "ext": true,
-      "icon": "si:apple"
-     }
-    ],
-    "kind": "ui"
-   },
-   {
-    "flow": {
-     "label": "操作・観測",
-     "dir": "both"
-    }
-   },
-   {
+    "id": "svc",
     "name": "状態とサービス",
-    "boxes": [
-     {
-      "name": "AppModel",
-      "sub": "データベースと保管庫を保持",
-      "icon": "code"
-     },
-     {
-      "name": "同期の制御",
-      "sub": "開く・直す・戻るとき",
-      "icon": "route"
-     },
-     {
-      "name": "為替・天気",
-      "sub": "URLSession で取得",
-      "icon": "cloud"
-     },
-     {
-      "name": "AppLock",
-      "sub": "Face ID でロック",
-      "icon": "lock"
-     }
-    ],
-    "kind": "app"
+    "sub": "同期の時機・天気・為替・ロック",
+    "icon": "refresh",
+    "kind": "app",
+    "col": 1,
+    "row": 0
    },
    {
-    "flow": {
-     "label": "書き込み・観測",
-     "dir": "both"
-    }
+    "id": "core",
+    "name": "計算と保存",
+    "sub": "日程・金額・地域・書類の欄",
+    "icon": "spark",
+    "kind": "app",
+    "key": true,
+    "col": 2,
+    "row": 0
    },
    {
-    "name": "TabishioriCore（Swift Package）",
-    "boxes": [
-     {
-      "name": "計算",
-      "sub": "日程・金額・地域",
-      "icon": "chart"
-     },
-     {
-      "name": "Store 群",
-      "sub": "しおり単位で観測",
-      "icon": "db"
-     },
-     {
-      "name": "TripSync",
-      "sub": "受信→取り込み→送信",
-      "icon": "route"
-     },
-     {
-      "name": "CryptoVault",
-      "sub": "添付ファイルの暗号化",
-      "key": true,
-      "icon": "lock"
-     }
-    ],
-    "kind": "app"
+    "id": "crypt",
+    "name": "暗号化と同期",
+    "sub": "書類と同期する行",
+    "icon": "lock",
+    "kind": "app",
+    "col": 2,
+    "row": 1
    },
    {
-    "flow": {
-     "label": "読み書き",
-     "dir": "both"
-    }
+    "id": "db",
+    "name": "SQLite",
+    "sub": "しおりのデータ",
+    "icon": "si:sqlite",
+    "kind": "data",
+    "col": 3,
+    "row": 0
    },
    {
-    "name": "端末の保存先",
-    "cols": 3,
-    "boxes": [
-     {
-      "name": "SQLite",
-      "sub": "しおり全体",
-      "icon": "si:sqlite"
-     },
-     {
-      "name": "vault/",
-      "sub": "暗号化した添付",
-      "icon": "lock"
-     },
-     {
-      "name": "Keychain",
-      "sub": "保管庫の鍵",
-      "ext": true,
-      "icon": "lock"
-     }
-    ],
-    "kind": "data"
+    "id": "vault",
+    "name": "添付ファイル",
+    "sub": "暗号化して保存",
+    "icon": "file",
+    "kind": "data",
+    "col": 3,
+    "row": 1
    },
    {
-    "close": true
+    "id": "maps",
+    "name": "Apple マップ",
+    "sub": "地図・検索・ルート",
+    "icon": "si:apple",
+    "kind": "ext",
+    "ext": true,
+    "col": 0,
+    "row": 2.5
+   },
+   {
+    "id": "api",
+    "name": "天気と為替",
+    "sub": "Open-Meteo・Frankfurter",
+    "icon": "globe",
+    "kind": "ext",
+    "ext": true,
+    "col": 1,
+    "row": 2.5
+   },
+   {
+    "id": "supa",
+    "name": "Supabase",
+    "sub": "暗号化した行を預かる",
+    "icon": "si:supabase",
+    "kind": "ext",
+    "ext": true,
+    "col": 2,
+    "row": 2.5
+   },
+   {
+    "id": "gha",
+    "name": "GitHub Actions",
+    "sub": "休止の防止",
+    "icon": "si:githubactions",
+    "kind": "ext",
+    "ext": true,
+    "col": 3,
+    "row": 2.5
    }
-  ]
- },
- {
-  "slug": "tabishiori",
-  "file": "arch-system",
-  "title": "タビシオリのシステム構成",
-  "tiers": [
+  ],
+  "groups": [
    {
-    "name": "外部サービス",
-    "boxes": [
-     {
-      "name": "Supabase",
-      "sub": "共有したしおりの同期",
-      "ext": true,
-      "icon": "si:supabase"
-     },
-     {
-      "name": "Apple MapKit",
-      "sub": "地図・検索・ルート",
-      "ext": true,
-      "icon": "si:apple"
-     },
-     {
-      "name": "Open-Meteo",
-      "sub": "予定日の天気",
-      "ext": true,
-      "icon": "globe"
-     },
-     {
-      "name": "Frankfurter",
-      "sub": "主要通貨の為替レート",
-      "ext": true,
-      "icon": "globe"
-     }
+    "name": "iPhone",
+    "frame": true,
+    "icon": "phone",
+    "nodes": [
+     "ui",
+     "svc",
+     "core",
+     "crypt",
+     "db",
+     "vault"
+    ]
+   },
+   {
+    "name": "画面",
+    "kind": "ui",
+    "nodes": [
+     "ui"
     ],
-    "kind": "ext"
-   },
-   {
-    "flow": {
-     "label": "暗号化した行・座標・通貨",
-     "dir": "both"
-    }
-   },
-   {
-    "frame": "iPhone の中",
-    "open": true
+    "rows": [
+     0,
+     1
+    ]
    },
    {
     "name": "アプリ",
-    "boxes": [
-     {
-      "name": "タビシオリ",
-      "sub": "SwiftUI・iOS 17 以上",
-      "icon": "phone"
-     },
-     {
-      "name": "SyncCrypto",
-      "sub": "共有コードから鍵を生成",
-      "key": true,
-      "icon": "lock"
-     },
-     {
-      "name": "CryptoVault",
-      "sub": "添付ファイルを暗号化",
-      "icon": "lock"
-     },
-     {
-      "name": "位置・本人確認",
-      "sub": "位置情報・Face ID",
-      "ext": true,
-      "icon": "lock"
-     }
+    "kind": "app",
+    "nodes": [
+     "svc"
     ],
-    "kind": "app"
+    "rows": [
+     0,
+     1
+    ]
    },
    {
-    "flow": {
-     "label": "暗号化して保存",
-     "dir": "both"
-    }
+    "name": "TabishioriCore",
+    "kind": "app",
+    "nodes": [
+     "core",
+     "crypt"
+    ]
    },
    {
-    "name": "端末の保存先",
-    "boxes": [
-     {
-      "name": "SQLite",
-      "sub": "しおりのデータすべて",
-      "icon": "si:sqlite"
-     },
-     {
-      "name": "vault/",
-      "sub": "AES-256-GCM で保存",
-      "icon": "lock"
-     },
-     {
-      "name": "Keychain",
-      "sub": "保管庫の鍵",
-      "ext": true,
-      "icon": "lock"
-     },
-     {
-      "name": "一時ファイル",
-      "sub": "閲覧中のみ平文で保持",
-      "icon": "folder"
-     }
-    ],
-    "kind": "data"
+    "name": "保存",
+    "kind": "data",
+    "nodes": [
+     "db",
+     "vault"
+    ]
    },
    {
-    "close": true
+    "name": "外部",
+    "kind": "ext",
+    "nodes": [
+     "maps",
+     "api",
+     "supa"
+    ]
+   },
+   {
+    "name": "開発基盤",
+    "kind": "ext",
+    "nodes": [
+     "gha"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "ui",
+    "to": "svc",
+    "dir": "both"
+   },
+   {
+    "from": "svc",
+    "to": "core",
+    "dir": "both"
+   },
+   {
+    "from": "core",
+    "to": "db",
+    "dir": "both"
+   },
+   {
+    "from": "core",
+    "to": "crypt",
+    "dir": "both"
+   },
+   {
+    "from": "crypt",
+    "to": "vault",
+    "dir": "both"
+   },
+   {
+    "from": "ui",
+    "to": "maps",
+    "dir": "both",
+    "label": "地図と検索"
+   },
+   {
+    "from": "svc",
+    "to": "api",
+    "label": "天気と為替レート"
+   },
+   {
+    "from": "crypt",
+    "to": "supa",
+    "dir": "both",
+    "label": "暗号化した行"
+   },
+   {
+    "from": "gha",
+    "to": "supa"
    }
   ]
  }

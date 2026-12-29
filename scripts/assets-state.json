@@ -1,14 +1,14 @@
 {
   "keiba-ai": {
     "repo": "artifacts/keiba-ai",
-    "head": "7b0612a5dabbe816da60965acdb4430656a15377",
+    "head": "e977e5ad6045767be3f5e0f81c000c305b66df60",
     "copied": {
       "/images/keiba-ai/ledger.png": "548998aa7ba60030",
-      "/images/keiba-ai/model-explainer-poster.png": "c870127dbc8b1ac7",
+      "/images/keiba-ai/model-explainer-poster.png": "4ed85dcabc5309de",
       "/images/keiba-ai/models.png": "3f44863eabcc749f",
       "/images/keiba-ai/race-detail.png": "dfce0ad7ff055f1a",
       "/images/keiba-ai/race-list.png": "2828e319cbf1a40c",
-      "/video/keiba-model-explainer.mp4": "a4916b1af4cacde2"
+      "/video/keiba-model-explainer.mp4": "7eb9ba438d538840"
     }
   },
   "tensile": {

@@ -3,11 +3,11 @@
     "repo": "artifacts/keiba-ai",
     "head": "7b0612a5dabbe816da60965acdb4430656a15377",
     "copied": {
-      "/images/keiba-ai/ledger.png": "0d2e051d7b2bbc55",
+      "/images/keiba-ai/ledger.png": "548998aa7ba60030",
       "/images/keiba-ai/model-explainer-poster.png": "c870127dbc8b1ac7",
-      "/images/keiba-ai/models.png": "3d692a7aab38d075",
-      "/images/keiba-ai/race-detail.png": "5108e0437d722cf1",
-      "/images/keiba-ai/race-list.png": "7fcc0cff2b2d1434",
+      "/images/keiba-ai/models.png": "3f44863eabcc749f",
+      "/images/keiba-ai/race-detail.png": "dfce0ad7ff055f1a",
+      "/images/keiba-ai/race-list.png": "2828e319cbf1a40c",
       "/video/keiba-model-explainer.mp4": "a4916b1af4cacde2"
     }
   },

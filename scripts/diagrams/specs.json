@@ -1,228 +1,282 @@
 [
  {
   "slug": "keiba-ai",
-  "file": "arch-system",
-  "title": "KEIBA AI のシステム構成",
-  "tiers": [
+  "file": "arch-system",
+  "title": "KEIBA AI のアプリケーション構成",
+  "layout": "map",
+  "nodes": [
    {
-    "name": "取得元（外部）",
-    "boxes": [
-     {
-      "name": "db.netkeiba.com",
-      "sub": "レース結果・競走馬・血統",
-      "ext": true,
-      "icon": "globe"
-     },
-     {
-      "name": "race.netkeiba.com",
-      "sub": "全券種のオッズ",
-      "ext": true,
-      "icon": "globe"
-     }
+    "id": "jv",
+    "name": "JRA-VAN",
+    "sub": "レース・オッズ・血統",
+    "icon": "globe",
+    "kind": "ext",
+    "ext": true,
+    "col": -0.1,
+    "row": 0
+   },
+   {
+    "id": "ingest",
+    "name": "取り込みジョブ",
+    "sub": "JV-Link で過去と当日のデータを取得",
+    "icon": "download",
+    "kind": "app",
+    "col": 1,
+    "row": 0
+   },
+   {
+    "id": "train",
+    "name": "学習",
+    "sub": "LightGBM で期待値を学習",
+    "icon": "chip",
+    "kind": "app",
+    "col": 1,
+    "row": 1
+   },
+   {
+    "id": "db",
+    "name": "SQLite",
+    "sub": "レース・オッズ・払戻",
+    "icon": "si:sqlite",
+    "kind": "data",
+    "col": 2,
+    "row": 0
+   },
+   {
+    "id": "model",
+    "name": "学習済みモデル",
+    "sub": "予想に使うモデル",
+    "icon": "layers",
+    "kind": "data",
+    "col": 2,
+    "row": 1
+   },
+   {
+    "id": "api",
+    "name": "FastAPI",
+    "sub": "画面にデータを返す",
+    "icon": "si:fastapi",
+    "kind": "app",
+    "col": 3,
+    "row": 0
+   },
+   {
+    "id": "predict",
+    "name": "予想",
+    "sub": "期待値と購入額を計算",
+    "icon": "spark",
+    "kind": "app",
+    "key": true,
+    "col": 3,
+    "row": 1
+   },
+   {
+    "id": "pcb",
+    "name": "PC",
+    "sub": "React の画面",
+    "icon": "si:react",
+    "kind": "ui",
+    "col": 4.1,
+    "row": 0
+   },
+   {
+    "id": "phone",
+    "name": "スマートフォン",
+    "sub": "パスワードで閲覧",
+    "icon": "phone",
+    "kind": "ui",
+    "col": 4.1,
+    "row": 2.9
+   },
+   {
+    "id": "gh",
+    "name": "GitHub",
+    "sub": "画面と Worker のコード",
+    "icon": "si:github",
+    "kind": "ext",
+    "ext": true,
+    "col": -0.1,
+    "row": 2.9
+   },
+   {
+    "id": "d1",
+    "name": "D1",
+    "sub": "予想・結果・購入記録",
+    "icon": "db",
+    "kind": "data",
+    "col": 1,
+    "row": 2.9
+   },
+   {
+    "id": "worker",
+    "name": "Workers",
+    "sub": "画面と API を配信",
+    "icon": "si:cloudflare",
+    "kind": "app",
+    "col": 3,
+    "row": 2.9
+   }
+  ],
+  "groups": [
+   {
+    "name": "データの提供元",
+    "kind": "ext",
+    "nodes": [
+     "jv"
     ],
-    "kind": "ext"
+    "rows": [
+     0,
+     1
+    ]
    },
    {
-    "flow": {
-     "label": "HTML・オッズ JSON"
-    }
+    "name": "自分の PC",
+    "frame": true,
+    "icon": "laptop",
+    "nodes": [
+     "ingest",
+     "train",
+     "db",
+     "model",
+     "api",
+     "predict"
+    ]
    },
    {
-    "frame": "自分の PC（外部へは送信しない）",
-    "open": true
+    "name": "Python のジョブ",
+    "kind": "app",
+    "nodes": [
+     "ingest",
+     "train"
+    ]
    },
    {
-    "name": "取り込み（Python）",
-    "boxes": [
-     {
-      "name": "NetkeibaClient",
-      "sub": "直列・3 秒以上の間隔",
-      "icon": "download"
-     },
-     {
-      "name": "取り込みジョブ",
-      "sub": "画面か CLI から起動",
-      "icon": "job"
-     },
-     {
-      "name": "capture_odds",
-      "sub": "発走前オッズを毎朝記録",
-      "icon": "clock"
-     }
-    ],
-    "kind": "app"
+    "name": "保存",
+    "kind": "data",
+    "nodes": [
+     "db",
+     "model"
+    ]
    },
    {
-    "flow": {
-     "label": "保存・追記"
-    }
-   },
-   {
-    "name": "保存（data/）",
-    "boxes": [
-     {
-      "name": "keiba.db",
-      "sub": "レース・払戻・買い目",
-      "icon": "db"
-     },
-     {
-      "name": "odds.db",
-      "sub": "確定・発走前オッズ",
-      "icon": "db"
-     },
-     {
-      "name": "HTML キャッシュ",
-      "sub": "再取得を防ぐ",
-      "icon": "folder"
-     },
-     {
-      "name": "学習済みモデル",
-      "sub": "重み・前処理器・温度スケーラ",
-      "icon": "chip"
-     }
-    ],
-    "kind": "data"
-   },
-   {
-    "flow": {
-     "label": "特徴量・重み・学習記録",
-     "dir": "both"
-    }
-   },
-   {
-    "name": "API サーバ（127.0.0.1 のみ）",
-    "boxes": [
-     {
-      "name": "FastAPI",
-      "sub": "12 のルーター",
-      "icon": "si:fastapi"
-     },
-     {
-      "name": "AI 推論",
-      "sub": "確率と買い目",
-      "key": true,
-      "icon": "chip"
-     },
-     {
-      "name": "ジョブ管理",
-      "sub": "学習と取り込みをバックグラウンドで実行",
-      "icon": "job"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "flow": {
-     "label": "JSON",
-     "dir": "both"
-    }
+    "name": "API サーバ",
+    "kind": "app",
+    "nodes": [
+     "api",
+     "predict"
+    ]
    },
    {
     "name": "ブラウザ",
-    "boxes": [
-     {
-      "name": "React 管理画面",
-      "sub": "Vite・TanStack Query",
-      "icon": "si:react"
-     }
-    ],
-    "kind": "ui"
+    "kind": "ui",
+    "nodes": [
+     "pcb",
+     "phone"
+    ]
    },
    {
-    "close": true
+    "name": "コード",
+    "kind": "ext",
+    "nodes": [
+     "gh"
+    ]
+   },
+   {
+    "name": "Cloudflare",
+    "frame": true,
+    "icon": "cloud",
+    "nodes": [
+     "d1",
+     "worker"
+    ]
+   },
+   {
+    "name": "データベース",
+    "kind": "data",
+    "nodes": [
+     "d1"
+    ]
+   },
+   {
+    "name": "配信",
+    "kind": "app",
+    "nodes": [
+     "worker"
+    ]
    }
-  ]
- },
- {
-  "slug": "keiba-ai",
-  "file": "arch-app",
-  "title": "KEIBA AI のアプリケーション構成（バックエンド）",
-  "tiers": [
+  ],
+  "edges": [
    {
-    "name": "エントリポイント",
-    "boxes": [
-     {
-      "name": "api",
-      "sub": "リクエストを下の層へ渡すのみ",
-      "icon": "code"
-     },
-     {
-      "name": "jobs",
-      "sub": "取り込み・運用の CLI",
-      "icon": "job"
-     }
-    ],
-    "kind": "app"
+    "from": "jv",
+    "to": "ingest"
    },
    {
-    "flow": {
-     "label": "呼び出し"
-    }
+    "from": "ingest",
+    "to": "db"
    },
    {
-    "name": "ドメインとデータ取得",
-    "boxes": [
-     {
-      "name": "ai",
-      "sub": "学習・推論・買い目",
-      "key": true,
-      "icon": "chip"
-     },
-     {
-      "name": "features",
-      "sub": "当日より前のデータのみ参照",
-      "icon": "table"
-     },
-     {
-      "name": "services",
-      "sub": "精算・回収率の集計",
-      "icon": "chart"
-     },
-     {
-      "name": "scraper",
-      "sub": "ai を参照しない",
-      "icon": "download"
-     }
-    ],
-    "kind": "app"
+    "from": "db",
+    "to": "train",
+    "route": "vhv",
+    "dxFrom": -12,
+    "dxTo": 12,
+    "label": "特徴量",
+    "labelAt": 0
    },
    {
-    "flow": {
-     "label": "ORM で読み書き"
-    }
+    "from": "train",
+    "to": "model"
    },
    {
-    "name": "db",
-    "boxes": [
-     {
-      "name": "SQLAlchemy",
-      "sub": "テーブル定義とセッション",
-      "icon": "si:sqlalchemy"
-     }
-    ],
-    "kind": "data"
+    "from": "model",
+    "to": "predict"
    },
    {
-    "flow": {
-     "label": "設定・券種の定義"
-    }
+    "from": "db",
+    "to": "api"
    },
    {
-    "name": "core（全層から使用）",
-    "boxes": [
-     {
-      "name": "core",
-      "sub": "設定・パス・券種",
-      "icon": "sliders"
-     }
-    ],
-    "kind": "app"
+    "from": "api",
+    "to": "predict",
+    "dir": "both"
+   },
+   {
+    "from": "api",
+    "to": "pcb",
+    "dir": "both"
+   },
+   {
+    "from": "predict",
+    "to": "worker",
+    "dir": "both",
+    "dxFrom": 12,
+    "label": "予想・購入記録を同期"
+   },
+   {
+    "from": "gh",
+    "to": "worker",
+    "route": "vhv",
+    "atRow": 2.38,
+    "dxFrom": 16,
+    "dxTo": -12,
+    "label": "main への push で公開"
+   },
+   {
+    "from": "worker",
+    "to": "d1",
+    "dir": "both",
+    "label": "読み書き"
+   },
+   {
+    "from": "worker",
+    "to": "phone",
+    "dir": "both"
    }
   ]
  },
  {
   "slug": "tensile",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "TENSILE のアプリケーション構成",
   "tiers": [
    {
@@ -346,7 +400,7 @@
  },
  {
   "slug": "tensile",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "TENSILE のシステム構成（開発工程とデータ保存）",
   "tiers": [
    {
@@ -458,7 +512,7 @@
  },
  {
   "slug": "fluid-lab",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "Fluid Lab のアプリケーション構成",
   "tiers": [
    {
@@ -569,7 +623,7 @@
  },
  {
   "slug": "fluid-lab",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "Fluid Lab のシステム構成（ビルドと配信）",
   "tiers": [
    {
@@ -655,7 +709,7 @@
  },
  {
   "slug": "gold-rush",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "GOLD RUSH のアプリケーション構成",
   "tiers": [
    {
@@ -786,7 +840,7 @@
  },
  {
   "slug": "gold-rush",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "GOLD RUSH のシステム構成（開発と検証）",
   "tiers": [
    {
@@ -862,7 +916,7 @@
  },
  {
   "slug": "piano-studio",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "Piano Studio のシステム構成",
   "tiers": [
    {
@@ -996,7 +1050,7 @@
  },
  {
   "slug": "piano-studio",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "Piano Studio のアプリケーション構成",
   "tiers": [
    {
@@ -1105,7 +1159,7 @@
  },
  {
   "slug": "chess-ai",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "Chess AI のアプリケーション構成",
   "tiers": [
    {
@@ -1249,7 +1303,7 @@
  },
  {
   "slug": "mc-eso",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "MC-ESO のアルゴリズム構成（1 世代の流れ）",
   "tiers": [
    {
@@ -1386,7 +1440,7 @@
  },
  {
   "slug": "mc-eso",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "MC-ESO の実験基盤",
   "tiers": [
    {
@@ -1524,7 +1578,7 @@
  },
  {
   "slug": "automl-zero-llm",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "AutoML-Zero × LLM のアルゴリズム構成",
   "tiers": [
    {
@@ -1641,7 +1695,7 @@
  },
  {
   "slug": "automl-zero-llm",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "AutoML-Zero × LLM の実験基盤",
   "tiers": [
    {
@@ -1749,7 +1803,7 @@
  },
  {
   "slug": "michishirube",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "ツミアゲのアプリケーション構成",
   "tiers": [
    {
@@ -1862,7 +1916,7 @@
  },
  {
   "slug": "michishirube",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "ツミアゲのシステム構成",
   "tiers": [
    {
@@ -1963,7 +2017,7 @@
  },
  {
   "slug": "tabishiori",
-  "file": "arch-app",
+  "file": "arch-app",
   "title": "タビシオリのアプリケーション構成",
   "tiers": [
    {
@@ -2088,7 +2142,7 @@
  },
  {
   "slug": "tabishiori",
-  "file": "arch-system",
+  "file": "arch-system",
   "title": "タビシオリのシステム構成",
   "tiers": [
    {

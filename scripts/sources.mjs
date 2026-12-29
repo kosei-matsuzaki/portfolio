@@ -24,9 +24,9 @@ export const sources = [
       {
         from: "docs/images",
         to: "public/images/keiba-ai",
-        // 対応する画面が /models に統合されて無くなった。元では解説動画の manim
-        // スクリプト（docs/explainer/model-explainer.py）がまだ使っている
-        except: ["dashboard.png"],
+        // dashboard.png は対応する画面が /models に統合されて無くなった古い写真。
+        // race-detail-mobile.png は元の README 用で、サイトには載せない
+        except: ["dashboard.png", "race-detail-mobile.png"],
       },
       { from: "docs/explainer/model-explainer.mp4", to: "public/video/keiba-model-explainer.mp4" },
     ],

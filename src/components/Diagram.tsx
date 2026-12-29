@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Diagram as DiagramData } from "@/data/projects";
+import { asset } from "@/lib/asset";
 
 /**
  * 構成図の SVG を、<img> ではなく文字ごとページに埋め込む。
@@ -18,7 +19,18 @@ function inlineSvg(src: string): string {
     .replace(/<svg([^>]*?)\swidth="[^"]*"\sheight="[^"]*"/, "<svg$1");
 }
 
+/**
+ * 横長の図（specs の layout: "map"）か。縦長の図はスマホの本文幅 360 で描き、横長の図は
+ * 本文の幅いっぱいに出す。スマホでは縮んで字が読めないので、図だけを開いて拡大できるようにする
+ */
+export function isWideDiagram(src: string): boolean {
+  const svg = readFileSync(join(process.cwd(), "public", src), "utf8");
+  const m = svg.match(/viewBox="0 0 ([\d.]+) /);
+  return m ? Number(m[1]) > 420 : false;
+}
+
 export function Diagram({ diagram }: { diagram: DiagramData }) {
+  const wide = isWideDiagram(diagram.src);
   // 要点（caption）を図の上に置く。図は 1 画面近い高さがあるので、下に置くと読まれない
   return (
     <figure>
@@ -36,9 +48,20 @@ export function Diagram({ diagram }: { diagram: DiagramData }) {
       <div
         role="img"
         aria-label={diagram.alt}
-        className="diagram w-full max-w-[420px]"
+        className={`diagram w-full ${wide ? "" : "max-w-[420px]"}`}
         dangerouslySetInnerHTML={{ __html: inlineSvg(diagram.src) }}
       />
+      {wide && (
+        // スマホでは図が本文幅まで縮み、字が読めない。図だけを開けば拡大して読める
+        <a
+          href={asset(diagram.src)}
+          target="_blank"
+          rel="noopener"
+          className="press mt-2 inline-block text-micro text-muted underline underline-offset-4 sm:hidden"
+        >
+          図を拡大して見る
+        </a>
+      )}
     </figure>
   );
 }

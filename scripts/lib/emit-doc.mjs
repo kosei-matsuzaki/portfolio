@@ -23,6 +23,14 @@ export const END = "<!-- portfolio:end -->";
 /** 開発者向けの入口。全リポジトリで同じ場所に置く */
 export const DOCS_INDEX = "docs/README.md";
 
+/** 作品の全節（parts の中も含む）。projects.ts の allSections と同じ */
+export function allSections(project) {
+  return [
+    ...(project.sections ?? []),
+    ...(project.parts ?? []).flatMap((p) => p.sections ?? []),
+  ];
+}
+
 /** 生成物が参照する画像（/images/... のサイト内パス）を作品から集める */
 export function collectImages(project) {
   const out = [];
@@ -32,7 +40,7 @@ export function collectImages(project) {
   push(project.media?.poster);
   push(project.cover?.src);
   for (const d of project.diagrams ?? []) push(d.src);
-  for (const sec of project.sections ?? []) {
+  for (const sec of allSections(project)) {
     push(sec.figure?.src);
     for (const s of sec.shots ?? []) push(s.src);
     for (const b of sec.bullets ?? []) push(b.media?.poster);
@@ -138,7 +146,7 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
   // 公開ページに動画があるかどうかで案内の文言を変える（静止画だけの作品に「動画つき」と書かない）
   const hasVideo = Boolean(
     project.media?.video ||
-      (project.sections ?? []).some(
+      allSections(project).some(
         (sec) => sec.video || (sec.bullets ?? []).some((b) => b.media?.video),
       ),
   );
@@ -194,11 +202,10 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
   for (const r of team.roles) L.push(`| ${esc(r.name)} | ${esc(r.detail)} |`);
   L.push("");
 
-  if (project.diagrams?.length) {
-    L.push("## 構成");
-    L.push("");
-    for (const d of project.diagrams) {
-      L.push(`### ${d.title}`);
+  /** 構成図と凡例。h は図の題名に付ける見出しの記号 */
+  const diagrams = (h) => {
+    for (const d of project.diagrams ?? []) {
+      L.push(`${h} ${d.title}`);
       L.push("");
       if (d.caption) {
         L.push(d.caption);
@@ -209,10 +216,12 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
     }
     L.push(`*${legend}*`);
     L.push("");
-  }
+  };
 
-  for (const sec of project.sections ?? []) {
-    L.push(`## ${sec.heading}`);
+  /** 1 節。h は節の見出しの記号（番号つきの節は ##、parts の中の小見出しは ###） */
+  const section = (sec, h) => {
+    const sub = `${h}#`;
+    L.push(`${h} ${sec.heading}`);
     L.push("");
     for (const p of sec.body ?? []) {
       L.push(p);
@@ -232,9 +241,10 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
       L.push(image(s.alt, href(s.src)));
       L.push("");
     }
+    if (sec.diagrams && project.diagrams?.length) diagrams(`${sub}`);
     for (const b of sec.bullets ?? []) {
       if (b.title) {
-        L.push(`### ${b.title}`);
+        L.push(`${sub} ${b.title}`);
         L.push("");
       }
       L.push(b.text);
@@ -261,6 +271,26 @@ export function renderBlock(project, src, { legend, teamLead, teamLabel }) {
       L.push(image(sec.figure.alt, href(sec.figure.src)));
       L.push("");
     }
+  };
+
+  if (project.parts?.length) {
+    // 2 部構成: 区切りが ##、中の節が ###。構成図は diagrams: true の節の中に出る
+    for (const part of project.parts) {
+      L.push(`## ${part.heading}`);
+      L.push("");
+      for (const p of part.body ?? []) {
+        L.push(p);
+        L.push("");
+      }
+      for (const sec of part.sections ?? []) section(sec, "###");
+    }
+  } else {
+    if (project.diagrams?.length) {
+      L.push("## 構成");
+      L.push("");
+      diagrams("###");
+    }
+    for (const sec of project.sections ?? []) section(sec, "##");
   }
 
   if (project.aiUsage?.length) {

@@ -19,7 +19,7 @@ const SLUGS = [
   "swift", "flutter", "android", "apple", "flask", "uv",
   "threedotjs", "unity", "webassembly", "cmake", "webgl",
   "git", "github", "githubactions", "docker", "pytest", "vitest",
-  "claude", "googlegemini", "jupyter", "googleplay",
+  "claude", "googlegemini", "jupyter", "googleplay", "cloudflare",
 ];
 
 /** #rrggbb → HSL */

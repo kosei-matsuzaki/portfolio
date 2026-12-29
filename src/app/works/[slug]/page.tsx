@@ -10,6 +10,7 @@ import {
   projects,
   teamLabel,
   teamLead,
+  type Part,
   type Project,
   type Section as SectionData,
 } from "@/data/projects";
@@ -27,7 +28,7 @@ import {
   btnPrimary,
 } from "@/components/ui";
 import { CategoryBadge, Figure, Shot, TechChips } from "@/components/parts";
-import { Diagram } from "@/components/Diagram";
+import { Diagram, isWideDiagram } from "@/components/Diagram";
 import { PageTransition, SharedWork } from "@/components/PageTransition";
 
 export function generateStaticParams() {
@@ -122,13 +123,15 @@ const SWATCH: Record<(typeof DIAGRAM_KINDS)[number]["kind"], string> = {
   ext: "border-kind-ext bg-kind-ext/25",
 };
 
-/** 構成図。広い画面では 2 枚を横に並べる（1 枚は幅 360 で描いてあり、拡大すると字が大きすぎる） */
-function DiagramsBlock({ project, no }: { project: Project; no: string }) {
+/** 構成図と凡例。広い画面では 2 枚を横に並べる（1 枚は幅 360 で描いてあり、拡大すると字が大きすぎる） */
+function DiagramFigures({ project }: { project: Project }) {
   const diagrams = project.diagrams ?? [];
   return (
-    <SectionShell no={no} heading="構成">
+    <>
       <div
-        className={`mt-5 grid gap-10 sm:mt-6 ${diagrams.length > 1 ? "lg:grid-cols-2 lg:gap-6" : "lg:max-w-[440px]"}`}
+        className={`mt-5 grid gap-10 sm:mt-6 ${
+          diagrams.length > 1 ? "lg:grid-cols-2 lg:gap-6" : isWideDiagram(diagrams[0].src) ? "" : "lg:max-w-[440px]"
+        }`}
       >
         {diagrams.map((d) => (
           <Diagram key={d.src} diagram={d} />
@@ -146,6 +149,15 @@ function DiagramsBlock({ project, no }: { project: Project; no: string }) {
         </ul>
         <p className="mt-2">{DIAGRAM_NOTE}</p>
       </div>
+    </>
+  );
+}
+
+/** 構成の節（parts を持たない作品だけ。parts を持つ作品は、中の節が diagrams: true で図を置く） */
+function DiagramsBlock({ project, no }: { project: Project; no: string }) {
+  return (
+    <SectionShell no={no} heading="構成">
+      <DiagramFigures project={project} />
     </SectionShell>
   );
 }
@@ -207,18 +219,29 @@ function AiBlock({ items, no }: { items: string[]; no: string }) {
 
 /**
  * 節の並びは全作品で同じ（docs/design.md「余白・最大幅・レスポンシブ」）:
- * 概要 → 開発体制 → 構成 → 作品ごとの節 → 生成 AI。無いものは飛ばして番号を詰める
+ * 概要 → 開発体制 → 構成 → 作品ごとの節 → 生成 AI。無いものは飛ばして番号を詰める。
+ * parts を持つ作品は 概要 → 開発体制 → プロジェクト紹介 → 工夫 → 生成 AI で、構成は紹介の中に入る
  */
 function sectionsOf(project: Project): ((no: string) => ReactNode)[] {
   const blocks: ((no: string) => ReactNode)[] = [
     (no) => <OverviewBlock key="overview" project={project} no={no} />,
     (no) => <TeamBlock key="team" project={project} no={no} />,
   ];
-  if (project.diagrams?.length) {
-    blocks.push((no) => <DiagramsBlock key="diagrams" project={project} no={no} />);
-  }
-  for (const s of project.sections) {
-    blocks.push((no) => <SectionBlock key={s.heading} section={s} no={no} />);
+  if (project.parts?.length) {
+    for (const part of project.parts) {
+      blocks.push((no) => (
+        <PartBlock key={part.heading} part={part} project={project} no={no} />
+      ));
+    }
+  } else {
+    if (project.diagrams?.length) {
+      blocks.push((no) => <DiagramsBlock key="diagrams" project={project} no={no} />);
+    }
+    for (const s of project.sections ?? []) {
+      blocks.push((no) => (
+        <SectionBlock key={s.heading} section={s} project={project} no={no} />
+      ));
+    }
   }
   if (project.aiUsage?.length) {
     const items = project.aiUsage;
@@ -227,17 +250,75 @@ function sectionsOf(project: Project): ((no: string) => ReactNode)[] {
   return blocks;
 }
 
+/** 作品ごとの 1 節（番号つき） */
 function SectionBlock({
   section,
+  project,
   no,
 }: {
   section: SectionData;
+  project: Project;
   no: string;
 }) {
-  const hasMedia = section.bullets?.some((b) => b.media) ?? false;
-
   return (
     <SectionShell no={no} heading={section.heading}>
+      <SectionContent section={section} project={project} />
+    </SectionShell>
+  );
+}
+
+/**
+ * 「プロジェクト紹介」「工夫」のような大きな区切り。番号は区切りに 1 つだけ付け、
+ * 中の節は小見出し（h3）にする。小見出しは罫線で区切り、番号を付けない
+ */
+function PartBlock({
+  part,
+  project,
+  no,
+}: {
+  part: Part;
+  project: Project;
+  no: string;
+}) {
+  return (
+    <SectionShell no={no} heading={part.heading}>
+      {part.body?.map((p) => (
+        <p key={p} className="mt-4 text-body text-fg sm:mt-5 sm:text-body-sm">
+          <RichText>{p}</RichText>
+        </p>
+      ))}
+      {part.sections.map((s, i) => (
+        <div
+          key={s.heading}
+          className={
+            i === 0 && !part.body?.length
+              ? "mt-4 sm:mt-5"
+              : "mt-9 border-t border-border pt-7 sm:mt-11 sm:pt-8"
+          }
+        >
+          <h3 className="text-body font-semibold text-fg sm:text-body-sm">
+            {s.heading}
+          </h3>
+          <SectionContent section={s} project={project} />
+        </div>
+      ))}
+    </SectionShell>
+  );
+}
+
+/** 節の中身（本文・図・動画・画面・箇条書き・表）。番号つきの節と小見出しの節で共通 */
+function SectionContent({
+  section,
+  project,
+}: {
+  section: SectionData;
+  project: Project;
+}) {
+  const hasMedia = section.bullets?.some((b) => b.media) ?? false;
+  const textTable = section.table?.text ?? false;
+
+  return (
+    <>
       {section.body?.map((p) => (
         <p
           key={p}
@@ -246,6 +327,12 @@ function SectionBlock({
           <RichText>{p}</RichText>
         </p>
       ))}
+
+      {section.diagrams && project.diagrams?.length ? (
+        <div className="mt-6">
+          <DiagramFigures project={project} />
+        </div>
+      ) : null}
 
       {/* 解説動画は操作つきで置く（音声つき・長尺なので自動再生しない） */}
       {section.video && (
@@ -352,14 +439,18 @@ function SectionBlock({
               影が無いと「表はここで終わり」に見えて右の列が読まれない */}
           <div className="relative">
             <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-              <table className="w-full min-w-[420px] border-collapse text-small sm:text-small-sm">
+              <table
+                className={`w-full border-collapse text-small sm:text-small-sm ${
+                  textTable ? "min-w-[600px]" : "min-w-[420px]"
+                }`}
+              >
                 <thead>
                   <tr className="border-b border-border-strong">
                     {section.table.headers.map((h, i) => (
                       <th
                         key={h}
                         className={`px-3 py-2.5 text-micro font-medium whitespace-nowrap text-faint ${
-                          i === 0 ? "text-left" : "text-right"
+                          i === 0 || textTable ? "text-left" : "text-right"
                         }`}
                       >
                         {h}
@@ -372,14 +463,18 @@ function SectionBlock({
                     <tr
                       key={row[0]}
                       className={`border-b border-border ${
-                        ri === 0 ? "bg-surface font-medium text-fg" : "text-muted"
+                        ri === 0 && !textTable ? "bg-surface font-medium text-fg" : "text-muted"
                       }`}
                     >
                       {row.map((cell, i) => (
                         <td
                           key={`${row[0]}-${i}`}
                           className={`px-3 py-2.5 ${
-                            i === 0 ? "text-left" : "tnum text-right"
+                            textTable
+                              ? `text-left align-top ${i === 0 ? "w-36 font-medium text-fg sm:w-auto sm:whitespace-nowrap" : ""}`
+                              : i === 0
+                                ? "text-left"
+                                : "tnum text-right whitespace-nowrap"
                           }`}
                         >
                           {cell}
@@ -402,7 +497,7 @@ function SectionBlock({
       )}
 
       {section.figure && <Figure {...section.figure} />}
-    </SectionShell>
+    </>
   );
 }
 

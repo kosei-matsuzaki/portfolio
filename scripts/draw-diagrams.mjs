@@ -330,6 +330,229 @@ function render(spec) {
   ].join("\n");
 }
 
+/* ------------------------------------------------------- 横長の図（layout: "map"） */
+// 部品をアイコンの台と、その下の名前で描き、格子に並べる。まとまりは色の面（部品の種類）と
+// 点線の境界（PC・クラウドなど）で囲み、矢印は縦と横に折って引く。置き場所は specs の
+// col / row（小数も可）で手で決め、この道具は囲みの寸法と矢印の経路だけを決める
+const MC = 156; // 列の幅
+const MR = 150; // 行の高さ
+const NW = 124; // 部品の文字の幅。副題はここで折り返す
+const TILE = 40; // アイコンの台
+const TICON = 22;
+const MPAD = 10; // 面の内側の余白
+const MSTEP = 14; // 入れ子が 1 段深くなるごとに広げる余白
+const MTITLE = 20; // 面・境界の見出しの高さ
+const MM = 10; // 外側の余白
+const PILL = 20; // 矢印の札の高さ
+// 部品の高さは副題の行数によらず同じにする。同じ行の台と囲みの上下をそろえるため
+const NH = TILE + 8 + 16 + 2 * 15;
+
+function mapNode(o, n, accent, uid) {
+  const color = KIND[n.kind ?? "app"];
+  if (!color) throw new Error(`${uid}: 部品「${n.name}」の kind「${n.kind}」は ${Object.keys(KIND).join(" / ")} のどれでもない`);
+  const x = n.cx - TILE / 2;
+  const stroke = n.key ? accent : n.ext ? C.muted : color;
+  const dash = n.ext ? ' stroke-dasharray="4 3"' : "";
+  o.push(
+    `<rect x="${r1(x)}" y="${r1(n.y)}" width="${TILE}" height="${TILE}" rx="8" fill="${n.ext ? C.surface2 : color}" fill-opacity="${n.ext ? 1 : 0.14}" stroke="${stroke}" stroke-opacity="${n.key || n.ext ? 1 : 0.6}" stroke-width="${n.key ? 1.8 : 1}"${dash}/>`,
+  );
+  o.push(icon(n.icon ?? "code", n.cx - TICON / 2, n.y + (TILE - TICON) / 2, TICON, n.ext ? C.muted : color));
+  if (tw(n.name, NAME) > NW + 16) warnings.push(`${uid}: 「${n.name}」が幅 ${NW + 16} を超える`);
+  const base = n.y + TILE + 8 + 12;
+  o.push(
+    `<text x="${r1(n.cx)}" y="${r1(base)}" text-anchor="middle" font-size="${NAME}" font-weight="500" fill="${n.ext ? C.muted : C.fg}">${esc(n.name)}</text>`,
+  );
+  (n.sub ? wrap(n.sub, SUB, NW) : []).forEach((line, i) => {
+    if (i === 1 && tw(line, SUB) > NW) warnings.push(`${uid}: 「${n.sub}」が 2 行に収まらない`);
+    o.push(
+      `<text x="${r1(n.cx)}" y="${r1(base + 16 + i * 15)}" text-anchor="middle" font-size="${SUB}" fill="${C.muted}">${esc(line)}</text>`,
+    );
+  });
+}
+
+/** 矢印の経路。h・v は真っすぐ、vhv・hv・vh は折れ線。端は台の縁から少し離す。
+ * vhv の横の区間は atRow（行の単位）で高さを決められる。両端より上なら上の縁から出入りする */
+function mapPath(e, a, b, uid, oy) {
+  const A = { l: a.cx - TILE / 2 - 5, r: a.cx + TILE / 2 + 5, top: a.y - 5, bot: a.y + a.h + 5, cy: a.y + TILE / 2 };
+  const B = { l: b.cx - TILE / 2 - 5, r: b.cx + TILE / 2 + 5, top: b.y - 5, bot: b.y + b.h + 5, cy: b.y + TILE / 2 };
+  const route = e.route ?? (Math.abs(a.y - b.y) < 1 ? "h" : Math.abs(a.cx - b.cx) < 1 ? "v" : "vhv");
+  const down = b.y > a.y;
+  const right = b.cx > a.cx;
+  const xa = a.cx + (e.dxFrom ?? 0);
+  const xb = b.cx + (e.dxTo ?? 0);
+  switch (route) {
+    case "h": {
+      const y = A.cy + (e.dy ?? 0);
+      return [[right ? A.r : A.l, y], [right ? B.l : B.r, y]];
+    }
+    case "v":
+      return down ? [[xa, A.bot], [xa, B.top]] : [[xa, A.top], [xa, B.bot]];
+    case "vhv": {
+      if (e.atRow !== undefined) {
+        const ym = e.atRow * MR + oy;
+        return [[xa, ym < a.y ? A.top : A.bot], [xa, ym], [xb, ym], [xb, ym < b.y ? B.top : B.bot]];
+      }
+      const ya = down ? A.bot : A.top;
+      const yb = down ? B.top : B.bot;
+      const ym = (ya + yb) / 2;
+      return [[xa, ya], [xa, ym], [xb, ym], [xb, yb]];
+    }
+    case "hv":
+      return [[right ? A.r : A.l, A.cy], [xb, A.cy], [xb, down ? B.top : B.bot]];
+    case "vh":
+      return [[xa, down ? A.bot : A.top], [xa, B.cy], [right ? B.l : B.r, B.cy]];
+    default:
+      throw new Error(`${uid}: 矢印の route「${route}」は h / v / vhv / hv / vh のどれでもない`);
+  }
+}
+
+function pill(o, label, x, y) {
+  const pw = tw(label, LABEL) + 16;
+  o.push(
+    `<rect x="${r1(x - pw / 2)}" y="${r1(y - PILL / 2)}" width="${r1(pw)}" height="${PILL}" rx="10" fill="${C.surface2}" stroke="${C.strong}"/>`,
+  );
+  o.push(`<text x="${r1(x)}" y="${r1(y + 4)}" text-anchor="middle" font-size="${LABEL}" fill="${C.muted}">${esc(label)}</text>`);
+}
+
+function renderMap(spec) {
+  const uid = `${spec.slug}-${spec.file}`;
+  const mid = `${uid}-ah`;
+  const nodes = new Map();
+  for (const n of spec.nodes) {
+    if (nodes.has(n.id)) throw new Error(`${uid}: 部品の id「${n.id}」が重なっている`);
+    nodes.set(n.id, { ...n, cx: n.col * MC, y: n.row * MR, h: NH });
+  }
+  const groups = (spec.groups ?? []).map((g) => {
+    for (const id of g.nodes) if (!nodes.has(id)) throw new Error(`${uid}: 囲み「${g.name}」の部品「${id}」が無い`);
+    return { ...g, set: new Set(g.nodes) };
+  });
+  // 入れ子の深さ。ほかの囲みの部品をすべて含む囲みは、その外側に 1 段広げて描く
+  const sub = (a, b) => a !== b && [...a.set].every((id) => b.set.has(id)) && a.set.size < b.set.size;
+  const depth = (g) => Math.max(-1, ...groups.filter((c) => sub(c, g)).map(depth)) + 1;
+  // 部品が 1 行にしかない囲みも、rows で隣の囲みと同じ行まで伸ばせる（上下の端をそろえる）
+  let oy = 0;
+  const rectOf = (g) => {
+    const ns = [...g.set].map((id) => nodes.get(id));
+    const d = depth(g);
+    const pad = MPAD + MSTEP * d;
+    const top = pad + MTITLE * (d + 1);
+    const ys = [...ns.map((n) => n.y), ...(g.rows ?? []).map((r) => r * MR + oy)];
+    const x0 = Math.min(...ns.map((n) => n.cx - NW / 2)) - pad;
+    const x1 = Math.max(...ns.map((n) => n.cx + NW / 2)) + pad;
+    const y0 = Math.min(...ys) - top;
+    const y1 = Math.max(...ys) + NH + pad;
+    return { x0, y0, x1, y1, d };
+  };
+  // 全体を左上の余白に寄せる
+  const boxes = [
+    ...groups.map(rectOf),
+    ...[...nodes.values()].map((n) => ({ x0: n.cx - NW / 2, y0: n.y, x1: n.cx + NW / 2, y1: n.y + n.h })),
+  ];
+  const dx = MM - Math.min(...boxes.map((b) => b.x0));
+  const dy = MM - Math.min(...boxes.map((b) => b.y0));
+  for (const n of nodes.values()) {
+    n.cx += dx;
+    n.y += dy;
+  }
+  oy = dy;
+  const w = Math.round(Math.max(...boxes.map((b) => b.x1)) + dx + MM);
+  const h = Math.round(Math.max(...boxes.map((b) => b.y1)) + dy + MM);
+
+  const o = [];
+  // 囲みは外側から描く（下敷き）
+  for (const g of groups.map((g) => ({ ...g, ...rectOf(g) })).sort((a, b) => b.d - a.d)) {
+    const rw = g.x1 - g.x0;
+    const rh = g.y1 - g.y0;
+    if (g.frame) {
+      o.push(
+        `<rect x="${r1(g.x0)}" y="${r1(g.y0)}" width="${r1(rw)}" height="${r1(rh)}" rx="10" fill="${C.fg}" fill-opacity="0.03" stroke="${C.strong}" stroke-dasharray="5 4"/>`,
+      );
+      o.push(icon(g.icon ?? frameIcon(g.name), g.x0 + 10, g.y0 + 8, 15, C.muted));
+      o.push(
+        `<text x="${r1(g.x0 + 31)}" y="${r1(g.y0 + 20)}" font-size="${LABEL}" font-weight="600" fill="${C.muted}">${esc(g.name)}</text>`,
+      );
+    } else {
+      const color = KIND[g.kind ?? "app"];
+      if (!color) throw new Error(`${uid}: 囲み「${g.name}」の kind「${g.kind}」は ${Object.keys(KIND).join(" / ")} のどれでもない`);
+      o.push(
+        `<rect x="${r1(g.x0)}" y="${r1(g.y0)}" width="${r1(rw)}" height="${r1(rh)}" rx="8" fill="${color}" fill-opacity="0.06" stroke="${color}" stroke-opacity="0.4"/>`,
+      );
+      o.push(
+        `<text x="${r1(g.x0 + 10)}" y="${r1(g.y0 + 17)}" font-size="${LABEL}" font-weight="600" fill="${color}">${esc(g.name)}</text>`,
+      );
+    }
+  }
+  for (const n of nodes.values()) mapNode(o, n, spec.accent, uid);
+  // 重なりの検査に使う箱。部品（台と名前と副題）、囲みの見出し、囲みの枠
+  const rects = groups.map((g) => ({ ...rectOf(g), name: g.name }));
+  const nodeBoxes = [...nodes.values()].map((n) => ({ id: n.id, x0: n.cx - NW / 2, y0: n.y, x1: n.cx + NW / 2, y1: n.y + NH }));
+  const titleBoxes = groups.map((g, i) => {
+    const r = rects[i];
+    const x0 = r.x0 + 10;
+    return { name: g.name, x0, y0: r.y0 + 5, x1: x0 + (g.frame ? 21 : 0) + tw(g.name, LABEL), y1: r.y0 + 22 };
+  });
+  const hit = (p, q) => p.x0 < q.x1 - 0.5 && q.x0 < p.x1 - 0.5 && p.y0 < q.y1 - 0.5 && q.y0 < p.y1 - 0.5;
+  const inside = (p, q) => p.x0 >= q.x0 && p.x1 <= q.x1 && p.y0 >= q.y0 && p.y1 <= q.y1;
+  const segBox = ([[x1, y1], [x2, y2]]) => ({ x0: Math.min(x1, x2), y0: Math.min(y1, y2), x1: Math.max(x1, x2), y1: Math.max(y1, y2) });
+  const overlaps = [];
+  // 隣り合う囲みどうし（入れ子でないもの）は離す
+  rects.forEach((p, i) =>
+    rects.forEach((q, j) => {
+      if (j <= i || inside(p, q) || inside(q, p)) return;
+      if (hit(p, q)) overlaps.push(`囲み「${p.name}」と「${q.name}」`);
+    }),
+  );
+  // 矢印と札は最後に描き、囲みの線より上に出す
+  const pills = [];
+  const lines = [];
+  for (const e of spec.edges ?? []) {
+    const a = nodes.get(e.from);
+    const b = nodes.get(e.to);
+    if (!a || !b) throw new Error(`${uid}: 矢印の端「${!a ? e.from : e.to}」が無い`);
+    const pts = mapPath(e, a, b, uid, oy);
+    const name = `${e.from}→${e.to}`;
+    const segs0 = pts.slice(1).map((p, i) => segBox([pts[i], p]));
+    lines.push({ name, segs: segs0 });
+    for (const sb of segs0) {
+      for (const nb of nodeBoxes) if (nb.id !== e.from && nb.id !== e.to && hit(sb, nb)) overlaps.push(`矢印 ${name} と部品「${nb.id}」`);
+      for (const tb of titleBoxes) if (hit(sb, tb)) overlaps.push(`矢印 ${name} と見出し「${tb.name}」`);
+    }
+    const ms = e.dir === "both" ? ` marker-start="url(#${mid})"` : "";
+    o.push(
+      `<polyline points="${pts.map(([x, y]) => `${r1(x)},${r1(y)}`).join(" ")}" fill="none" stroke="${C.muted}" stroke-width="1.3" stroke-linejoin="round"${ms} marker-end="url(#${mid})"/>`,
+    );
+    if (e.label) {
+      // 札は最も長い区間の中央（labelAt で区間を選べる）
+      const segs = pts.slice(1).map((p, i) => [pts[i], p]);
+      const len = ([[x1, y1], [x2, y2]]) => Math.abs(x2 - x1) + Math.abs(y2 - y1);
+      const [[x1, y1], [x2, y2]] = segs[e.labelAt ?? segs.indexOf(segs.reduce((m, s) => (len(s) > len(m) ? s : m)))];
+      const px = (x1 + x2) / 2;
+      const py = (y1 + y2) / 2;
+      const pw = tw(e.label, LABEL) + 16;
+      pills.push({ label: e.label, x: px, y: py, name, x0: px - pw / 2, x1: px + pw / 2, y0: py - PILL / 2, y1: py + PILL / 2 });
+    }
+  }
+  // 札は枠線・部品・見出し・ほかの矢印と重ねない
+  for (const [i, p] of pills.entries()) {
+    for (const nb of nodeBoxes) if (hit(p, nb)) overlaps.push(`札「${p.label}」と部品「${nb.id}」`);
+    for (const tb of titleBoxes) if (hit(p, tb)) overlaps.push(`札「${p.label}」と見出し「${tb.name}」`);
+    for (const r of rects) if (hit(p, r) && !inside(p, r)) overlaps.push(`札「${p.label}」と囲み「${r.name}」の枠`);
+    for (const l of lines) if (l.name !== p.name && l.segs.some((sb) => hit(p, sb))) overlaps.push(`札「${p.label}」と矢印 ${l.name}`);
+    for (const q of pills.slice(i + 1)) if (hit(p, q)) overlaps.push(`札「${p.label}」と札「${q.label}」`);
+  }
+  if (overlaps.length) throw new Error(`${uid}: 重なっている\n  ${overlaps.join("\n  ")}`);
+  for (const p of pills) pill(o, p.label, p.x, p.y);
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">`,
+    `<title>${esc(spec.title)}</title>`,
+    `<defs><marker id="${mid}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 z" fill="${C.muted}"/></marker></defs>`,
+    `<rect class="d-bg" width="${w}" height="${h}" fill="${C.surface}"/>`,
+    ...o,
+    "</svg>",
+    "",
+  ].join("\n");
+}
+
 const args = process.argv.slice(2);
 const check = args.includes("--check");
 const only = args.filter((a) => a !== "--check");
@@ -343,7 +566,7 @@ for (const spec of specs) {
   if (only.length && !only.includes(spec.slug)) continue;
   const accent = accents.get(spec.slug);
   if (!accent) throw new Error(`${spec.slug}: projects.ts に無い作品`);
-  const svg = render({ ...spec, accent });
+  const svg = spec.layout === "map" ? renderMap({ ...spec, accent }) : render({ ...spec, accent });
   const out = join(ROOT, "public/images", spec.slug, `${spec.file}.svg`);
   const name = `${spec.slug}/${spec.file}.svg`;
   if (check) {

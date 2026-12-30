@@ -3,7 +3,7 @@
 export const updatedAt: Record<string, string> = {
   "keiba-ai": "2026-12-29",
   "tensile": "2026-12-24",
-  "fluid-lab": "2026-12-24",
+  "fluid-lab": "2026-12-30",
   "gold-rush": "2026-12-24",
   "piano-studio": "2026-12-24",
   "michishirube": "2026-12-30",

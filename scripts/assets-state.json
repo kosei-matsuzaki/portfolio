@@ -21,7 +21,7 @@
   },
   "fluid-lab": {
     "repo": "artifacts/fluid-lab",
-    "head": "3c9e2b93b5001016a661a3a9e140f965f9b68f21",
+    "head": "32c209b4c2e101843870bf1dad608351805f76fb",
     "copied": {},
     "recorded": {
       "public/video/fluid-lab": "3c9e2b93b5001016a661a3a9e140f965f9b68f21"

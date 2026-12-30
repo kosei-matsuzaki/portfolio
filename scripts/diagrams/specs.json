@@ -512,198 +512,253 @@
  },
  {
   "slug": "fluid-lab",
-  "file": "arch-app",
-  "title": "Fluid Lab のアプリケーション構成",
-  "tiers": [
-   {
-    "frame": "ブラウザの中",
-    "open": true
-   },
-   {
-    "name": "操作",
-    "boxes": [
-     {
-      "name": "サイドバー",
-      "sub": "モード切替・スライダー",
-      "icon": "window"
-     },
-     {
-      "name": "キー・ポインタ",
-      "sub": "1〜4・Space・ドラッグ",
-      "icon": "keyboard"
-     }
-    ],
-    "kind": "ui"
-   },
-   {
-    "flow": {
-     "label": "操作・毎フレーム"
-    }
-   },
-   {
-    "name": "ソルバ（4 モード）",
-    "boxes": [
-     {
-      "name": "Stable Fluids",
-      "sub": "インク 2D・GPU で解く",
-      "icon": "wave"
-     },
-     {
-      "name": "FLIP/PIC 2D",
-      "sub": "水 2D・JS で解く",
-      "icon": "wave"
-     },
-     {
-      "name": "FLIP/PIC 3D",
-      "sub": "水 3D・JS で解く",
-      "icon": "wave"
-     },
-     {
-      "name": "球面浅水方程式",
-      "sub": "地球・GPU で解く",
-      "key": true,
-      "icon": "wave"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "flow": {
-     "label": "粒子・格子"
-    }
-   },
-   {
-    "name": "描画パス",
-    "boxes": [
-     {
-      "name": "メタボール",
-      "sub": "水 2D の水面",
-      "icon": "layers"
-     },
-     {
-      "name": "SSFR",
-      "sub": "深度・ぼかし・厚み",
-      "icon": "layers"
-     },
-     {
-      "name": "レイマーチング",
-      "sub": "球面上の地形と海面",
-      "icon": "layers"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "flow": {
-     "label": "GLSL（文字列）"
-    }
-   },
-   {
-    "name": "GPU",
-    "boxes": [
-     {
-      "name": "WebGL2 / GLSL",
-      "sub": "浮動小数点テクスチャ",
-      "ext": true,
-      "icon": "si:webgl"
-     },
-     {
-      "name": "WebGL1",
-      "sub": "WebGL2 非対応時の代替",
-      "ext": true,
-      "icon": "si:webgl"
-     }
-    ],
-    "kind": "ext"
-   },
-   {
-    "close": true
-   }
-  ]
- },
- {
-  "slug": "fluid-lab",
   "file": "arch-system",
-  "title": "Fluid Lab のシステム構成（ビルドと配信）",
-  "tiers": [
+  "title": "Fluid Lab のアプリケーション構成",
+  "layout": "map",
+  "nodes": [
    {
-    "name": "ソース",
-    "boxes": [
-     {
-      "name": "src/",
-      "sub": "JS 5・CSS・HTML の骨格",
-      "icon": "folder"
-     },
-     {
-      "name": "Chakra Petch",
-      "sub": "data URI で埋め込む",
-      "ext": true,
-      "icon": "si:googlefonts"
-     }
-    ],
-    "kind": "dev"
+    "id": "src",
+    "name": "src/",
+    "sub": "JS・CSS・HTML の 7 ファイル",
+    "icon": "folder",
+    "kind": "dev",
+    "col": 0,
+    "row": -1.3
    },
    {
-    "flow": {
-     "label": "build.js で連結（依存なし）"
-    }
+    "id": "build",
+    "name": "build.js",
+    "sub": "依存なしで連結",
+    "icon": "code",
+    "kind": "dev",
+    "col": 1.3,
+    "row": -1.3
+   },
+   {
+    "id": "html",
+    "name": "fluid-lab.html",
+    "sub": "単一の HTML・219KB",
+    "icon": "file",
+    "kind": "data",
+    "col": 2.6,
+    "row": -1.3
+   },
+   {
+    "id": "pages",
+    "name": "GitHub Pages",
+    "sub": "Claude Artifact にも公開",
+    "icon": "si:github",
+    "kind": "ext",
+    "ext": true,
+    "col": 3.9,
+    "row": -1.3
+   },
+   {
+    "id": "ui",
+    "name": "サイドバーとキー",
+    "sub": "モード・スライダー・ドラッグ",
+    "icon": "sliders",
+    "kind": "ui",
+    "col": 1.95,
+    "row": 0
+   },
+   {
+    "id": "ink",
+    "name": "Stable Fluids",
+    "sub": "インク・GPU で解く",
+    "icon": "wave",
+    "kind": "app",
+    "col": 0,
+    "row": 1
+   },
+   {
+    "id": "w2",
+    "name": "FLIP/PIC 2D",
+    "sub": "水 2D・CPU で解く",
+    "icon": "wave",
+    "kind": "app",
+    "col": 1.3,
+    "row": 1
+   },
+   {
+    "id": "w3",
+    "name": "FLIP/PIC 3D",
+    "sub": "水 3D・CPU で解く",
+    "icon": "wave",
+    "kind": "app",
+    "col": 2.6,
+    "row": 1
+   },
+   {
+    "id": "swe",
+    "name": "球面浅水方程式",
+    "sub": "地球・GPU で解く",
+    "icon": "globe",
+    "kind": "app",
+    "key": true,
+    "col": 3.9,
+    "row": 1
+   },
+   {
+    "id": "dink",
+    "name": "トーンマップ",
+    "sub": "明るいインクを抑える",
+    "icon": "layers",
+    "kind": "ui",
+    "col": 0,
+    "row": 2.35
+   },
+   {
+    "id": "dmeta",
+    "name": "メタボール",
+    "sub": "粒子から水面を描く",
+    "icon": "layers",
+    "kind": "ui",
+    "col": 1.3,
+    "row": 2.35
+   },
+   {
+    "id": "dssfr",
+    "name": "SSFR",
+    "sub": "深度・ぼかし・厚み・屈折",
+    "icon": "layers",
+    "kind": "ui",
+    "col": 2.6,
+    "row": 2.35
+   },
+   {
+    "id": "dray",
+    "name": "レイマーチング",
+    "sub": "球面の地形と海面",
+    "icon": "layers",
+    "kind": "ui",
+    "col": 3.9,
+    "row": 2.35
+   }
+  ],
+  "groups": [
+   {
+    "name": "ソースとビルド",
+    "kind": "dev",
+    "nodes": [
+     "src",
+     "build"
+    ]
    },
    {
     "name": "成果物",
-    "boxes": [
-     {
-      "name": "fluid-lab.html",
-      "sub": "単一の HTML・219KB",
-      "key": true,
-      "icon": "file"
-     },
-     {
-      "name": "index.html",
-      "sub": "紹介ページ・OGP",
-      "icon": "file"
-     }
-    ],
-    "kind": "data"
-   },
-   {
-    "flow": {
-     "label": "git push"
-    }
+    "kind": "data",
+    "nodes": [
+     "html"
+    ]
    },
    {
     "name": "配信",
-    "boxes": [
-     {
-      "name": "GitHub Pages",
-      "sub": "main ブランチを配信",
-      "ext": true,
-      "icon": "si:githubpages"
-     },
-     {
-      "name": "Claude Artifact",
-      "sub": "外部の読み込みを禁止",
-      "ext": true,
-      "icon": "si:claude"
-     }
-    ],
-    "kind": "ext"
+    "kind": "ext",
+    "nodes": [
+     "pages"
+    ]
    },
    {
-    "flow": {
-     "label": "単一の HTML"
-    }
+    "name": "ブラウザ（WebGL2）",
+    "frame": true,
+    "icon": "window",
+    "nodes": [
+     "ui",
+     "ink",
+     "w2",
+     "w3",
+     "swe",
+     "dink",
+     "dmeta",
+     "dssfr",
+     "dray"
+    ]
    },
    {
-    "name": "ブラウザ",
-    "boxes": [
-     {
-      "name": "WebGL2",
-      "sub": "計算と描画をすべて実行。保存・通信はしない",
-      "ext": true,
-      "icon": "si:webgl"
-     }
-    ],
-    "kind": "ui"
+    "name": "操作",
+    "kind": "ui",
+    "nodes": [
+     "ui"
+    ]
+   },
+   {
+    "name": "ソルバ",
+    "kind": "app",
+    "nodes": [
+     "ink",
+     "w2",
+     "w3",
+     "swe"
+    ]
+   },
+   {
+    "name": "描画",
+    "kind": "ui",
+    "nodes": [
+     "dink",
+     "dmeta",
+     "dssfr",
+     "dray"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "src",
+    "to": "build"
+   },
+   {
+    "from": "build",
+    "to": "html"
+   },
+   {
+    "from": "html",
+    "to": "pages"
+   },
+   {
+    "from": "pages",
+    "to": "ui"
+   },
+   {
+    "from": "ui",
+    "to": "ink",
+    "atRow": 0.78
+   },
+   {
+    "from": "ui",
+    "to": "w2",
+    "atRow": 0.78
+   },
+   {
+    "from": "ui",
+    "to": "w3",
+    "atRow": 0.78
+   },
+   {
+    "from": "ui",
+    "to": "swe",
+    "atRow": 0.78
+   },
+   {
+    "from": "ink",
+    "to": "dink",
+    "label": "インクの濃度"
+   },
+   {
+    "from": "w2",
+    "to": "dmeta",
+    "label": "粒子の位置"
+   },
+   {
+    "from": "w3",
+    "to": "dssfr",
+    "label": "粒子の位置"
+   },
+   {
+    "from": "swe",
+    "to": "dray",
+    "label": "水深と流速"
    }
   ]
  },

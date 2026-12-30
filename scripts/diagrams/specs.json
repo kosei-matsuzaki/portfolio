@@ -1358,501 +1358,395 @@
  },
  {
   "slug": "mc-eso",
-  "file": "arch-app",
-  "title": "MC-ESO のアルゴリズム構成（1 世代の流れ）",
-  "tiers": [
-   {
-    "frame": "1 世代のループ",
-    "open": true
-   },
-   {
-    "name": "集団の状態",
-    "boxes": [
-     {
-      "name": "宿主集団",
-      "sub": "位置と評価値",
-      "icon": "users"
-     },
-     {
-      "name": "系統の共存",
-      "sub": "離れた最大 6 系統",
-      "icon": "users"
-     },
-     {
-      "name": "学習した共分散",
-      "sub": "成功したステップから",
-      "icon": "spark"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "flow": {
-     "label": "親個体を選択"
-    }
-   },
-   {
-    "name": "地形の検知",
-    "boxes": [
-     {
-      "name": "チャネルルーター",
-      "sub": "悪条件・軸整列・間隙",
-      "icon": "route"
-     },
-     {
-      "name": "次元ゲート",
-      "sub": "2D で 0、10D で 1",
-      "icon": "route"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "flow": {
-     "label": "配分の比率"
-    }
-   },
-   {
-    "name": "3 つの伝染チャネル",
-    "cols": 3,
-    "boxes": [
-     {
-      "name": "接触",
-      "sub": "局所の精密探索",
-      "key": true,
-      "icon": "users"
-     },
-     {
-      "name": "飛沫",
-      "sub": "差分と交叉",
-      "icon": "users"
-     },
-     {
-      "name": "空気",
-      "sub": "遠方探索",
-      "icon": "users"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "flow": {
-     "label": "子個体"
-    }
-   },
-   {
-    "name": "宿主の競合と σ の適応",
-    "boxes": [
-     {
-      "name": "淘汰と復元",
-      "sub": "下位 25% を入れ替え",
-      "icon": "users"
-     },
-     {
-      "name": "予報の子",
-      "sub": "谷底を 2 次式で予報",
-      "icon": "users"
-     },
-     {
-      "name": "σ の適応",
-      "sub": "改善時に拡大・停滞時に縮小",
-      "icon": "spark"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "close": true
-   },
-   {
-    "flow": {
-     "label": "停滞時"
-    }
-   },
-   {
-    "name": "停滞時の処置（集団に戻す）",
-    "boxes": [
-     {
-      "name": "スピルオーバー",
-      "sub": "上位を残して再初期化",
-      "icon": "users"
-     },
-     {
-      "name": "組換えの波",
-      "sub": "CMA-ES で谷底を探索",
-      "ext": true,
-      "icon": "spark"
-     },
-     {
-      "name": "再集合の掃引",
-      "sub": "変数分離を検査して走査",
-      "icon": "users"
-     }
-    ],
-    "kind": "app"
-   }
-  ]
- },
- {
-  "slug": "mc-eso",
   "file": "arch-system",
-  "title": "MC-ESO の実験基盤",
-  "tiers": [
+  "title": "MC-ESO の構成と実験基盤",
+  "layout": "map",
+  "nodes": [
    {
-    "name": "測定の指示",
-    "boxes": [
-     {
-      "name": "方針",
-      "sub": "採否と次の方針を決定",
-      "icon": "job"
-     },
-     {
-      "name": "測定ジョブ",
-      "sub": "コマンドと集計を明記",
-      "icon": "job"
-     }
-    ],
-    "kind": "dev"
+    "id": "base",
+    "name": "CMA-ES 系・DE 系",
+    "sub": "競技会の上位手法など",
+    "icon": "layers",
+    "kind": "ext",
+    "ext": true,
+    "col": 0,
+    "row": 0
    },
    {
-    "flow": {
-     "label": "上から順に実行"
-    }
+    "id": "detect",
+    "name": "地形の検知",
+    "sub": "悪条件・軸整列・間隙",
+    "icon": "chart",
+    "kind": "app",
+    "col": 1.2,
+    "row": 0
    },
    {
-    "frame": "クラウドの正規環境",
-    "open": true
+    "id": "chan",
+    "name": "3 つの伝染チャネル",
+    "sub": "接触・飛沫・空気",
+    "icon": "spark",
+    "kind": "app",
+    "key": true,
+    "col": 2.4,
+    "row": 0
+   },
+   {
+    "id": "comp",
+    "name": "宿主の競合",
+    "sub": "淘汰と σ の適応",
+    "icon": "users",
+    "kind": "app",
+    "col": 3.6,
+    "row": 0
+   },
+   {
+    "id": "stag",
+    "name": "停滞時の処置",
+    "sub": "再初期化・組換え・掃引",
+    "icon": "refresh",
+    "kind": "app",
+    "col": 4.8,
+    "row": 0
+   },
+   {
+    "id": "job",
+    "name": "測定ジョブ",
+    "sub": "キューから 1 時間ごとに取得",
+    "icon": "job",
+    "kind": "dev",
+    "col": 0,
+    "row": 1.7
+   },
+   {
+    "id": "qc",
+    "name": "quick_check.py",
+    "sub": "BBOB・CEC2022 を並列実行",
+    "icon": "code",
+    "kind": "app",
+    "col": 1.2,
+    "row": 1.7
+   },
+   {
+    "id": "runs",
+    "name": "runs/",
+    "sub": "数値を git で共有",
+    "icon": "folder",
+    "kind": "data",
+    "col": 2.4,
+    "row": 1.7
+   },
+   {
+    "id": "agg",
+    "name": "集計スクリプト",
+    "sub": "順位・到達率・検定",
+    "icon": "table",
+    "kind": "dev",
+    "col": 3.6,
+    "row": 1.7
+   },
+   {
+    "id": "ui",
+    "name": "Results UI",
+    "sub": "Flask で結果を閲覧",
+    "icon": "window",
+    "kind": "ui",
+    "col": 2.4,
+    "row": 3.15
+   }
+  ],
+  "groups": [
+   {
+    "name": "クラウドの正規環境",
+    "frame": true,
+    "icon": "cloud",
+    "nodes": [
+     "base",
+     "detect",
+     "chan",
+     "comp",
+     "stag",
+     "job",
+     "qc",
+     "runs",
+     "agg"
+    ]
+   },
+   {
+    "name": "PC",
+    "frame": true,
+    "icon": "laptop",
+    "nodes": [
+     "ui"
+    ]
+   },
+   {
+    "name": "比較手法",
+    "kind": "ext",
+    "nodes": [
+     "base"
+    ]
+   },
+   {
+    "name": "MC-ESO（1 世代）",
+    "kind": "app",
+    "nodes": [
+     "detect",
+     "chan",
+     "comp",
+     "stag"
+    ]
+   },
+   {
+    "name": "測定",
+    "kind": "dev",
+    "nodes": [
+     "job"
+    ]
    },
    {
     "name": "実行",
-    "boxes": [
-     {
-      "name": "run.sh",
-      "sub": "9 つの実験コマンド",
-      "icon": "job"
-     },
-     {
-      "name": "quick_check.py",
-      "sub": "関数と手法を並列実行",
-      "icon": "si:python"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "flow": {
-     "label": "関数・手法・試行"
-    }
-   },
-   {
-    "name": "手法とベンチマーク",
-    "boxes": [
-     {
-      "name": "MC-ESO",
-      "sub": "提案手法",
-      "key": true,
-      "icon": "spark"
-     },
-     {
-      "name": "比較手法",
-      "sub": "競技会の上位手法ほか",
-      "ext": true,
-      "icon": "table"
-     },
-     {
-      "name": "BBOB-24",
-      "sub": "IOH 経由・2〜20 次元",
-      "ext": true,
-      "icon": "table"
-     },
-     {
-      "name": "CEC2022",
-      "sub": "10D・20D の検証用",
-      "ext": true,
-      "icon": "table"
-     }
-    ],
-    "kind": "app"
-   },
-   {
-    "close": true
-   },
-   {
-    "flow": {
-     "label": "結果（数値）"
-    }
+    "kind": "app",
+    "nodes": [
+     "qc"
+    ]
    },
    {
     "name": "保存",
-    "boxes": [
-     {
-      "name": "runs/",
-      "sub": "git で共有・数値のみ",
-      "icon": "folder"
-     },
-     {
-      "name": "results/",
-      "sub": "PC ごと・図を含む",
-      "icon": "folder"
-     }
-    ],
-    "kind": "data"
+    "kind": "data",
+    "nodes": [
+     "runs"
+    ]
    },
    {
-    "flow": {
-     "label": "CSV"
-    }
-   },
-   {
-    "name": "集計と公開",
-    "boxes": [
-     {
-      "name": "analyze_quick",
-      "sub": "3 指標と関数別の増減",
-      "icon": "chart"
-     },
-     {
-      "name": "cec_panel",
-      "sub": "固定パネルでの順位",
-      "icon": "chart"
-     },
-     {
-      "name": "Results UI",
-      "sub": "Flask で結果を閲覧",
-      "icon": "si:flask"
-     },
-     {
-      "name": "docs/",
-      "sub": "確定値と現況の記録",
-      "icon": "folder"
-     }
-    ],
-    "kind": "dev"
+    "name": "集計",
+    "kind": "dev",
+    "nodes": [
+     "agg"
+    ]
    }
-  ]
- },
- {
-  "slug": "automl-zero-llm",
-  "file": "arch-app",
-  "title": "AutoML-Zero × LLM のアルゴリズム構成",
-  "tiers": [
+  ],
+  "edges": [
    {
-    "name": "データセット",
-    "boxes": [
-     {
-      "name": "MNIST",
-      "sub": "11×11 入力・10 クラス",
-      "icon": "table"
-     },
-     {
-      "name": "回帰 3 種",
-      "sub": "二次・sin cos・減衰",
-      "icon": "table"
-     }
-    ],
-    "kind": "data"
+    "from": "detect",
+    "to": "chan"
    },
    {
-    "flow": {
-     "label": "入力と正解"
-    }
+    "from": "chan",
+    "to": "comp"
    },
    {
-    "frame": "C++ の探索系",
-    "open": true
+    "from": "comp",
+    "to": "stag"
    },
    {
-    "name": "個体（仮想機械）",
-    "cols": 3,
-    "boxes": [
-     {
-      "name": "Setup",
-      "sub": "初期化",
-      "icon": "code"
-     },
-     {
-      "name": "Predict",
-      "sub": "予測",
-      "icon": "code"
-     },
-     {
-      "name": "Learn",
-      "sub": "誤差で更新",
-      "icon": "code"
-     }
-    ],
-    "kind": "app"
+    "from": "stag",
+    "to": "detect",
+    "route": "vhv",
+    "atRow": 0.85,
+    "dxTo": 18,
+    "label": "集団に戻す"
    },
    {
-    "name": "",
-    "boxes": [
-     {
-      "name": "共有メモリ",
-      "sub": "スカラ・ベクトル・行列と 61 の演算子",
-      "icon": "db"
-     }
-    ],
-    "kind": "app"
+    "from": "job",
+    "to": "qc"
    },
    {
-    "flow": {
-     "label": "適合度"
-    }
+    "from": "qc",
+    "to": "detect",
+    "label": "MC-ESO を実行"
    },
    {
-    "name": "進化ループ",
-    "boxes": [
-     {
-      "name": "親の選択",
-      "sub": "トーナメント・順位",
-      "icon": "spark"
-     },
-     {
-      "name": "ランダム変異",
-      "sub": "命令の追加・削除・書換",
-      "icon": "spark"
-     },
-     {
-      "name": "世代交代",
-      "sub": "RE・(μ+λ)・(μ,λ)",
-      "icon": "spark"
-     }
-    ],
-    "kind": "app"
+    "from": "qc",
+    "to": "base",
+    "route": "vhv",
+    "atRow": 1.35,
+    "dxFrom": -18
    },
    {
-    "close": true
+    "from": "qc",
+    "to": "runs"
    },
    {
-    "flow": {
-     "label": "200 世代ごとにコードを渡す",
-     "dir": "both"
-    }
+    "from": "runs",
+    "to": "agg"
    },
    {
-    "name": "LLM による変異",
-    "boxes": [
-     {
-      "name": "プロンプト生成",
-      "sub": "演算子・規約・データ",
-      "icon": "chip"
-     },
-     {
-      "name": "llm_mutate",
-      "sub": "応答から子個体を生成",
-      "key": true,
-      "icon": "chip"
-     }
-    ],
-    "kind": "app"
+    "from": "runs",
+    "to": "ui",
+    "label": "git で取得"
    }
   ]
  },
  {
   "slug": "automl-zero-llm",
   "file": "arch-system",
-  "title": "AutoML-Zero × LLM の実験基盤",
-  "tiers": [
+  "title": "AutoML-Zero × LLM の構成",
+  "layout": "map",
+  "nodes": [
    {
-    "name": "外部の LLM API",
-    "boxes": [
-     {
-      "name": "Gemini API",
-      "sub": "Flash 系",
-      "ext": true,
-      "icon": "si:googlegemini"
-     },
-     {
-      "name": "OpenAI API",
-      "sub": "gpt-5-mini ほか",
-      "ext": true,
-      "icon": "chip"
-     }
-    ],
-    "kind": "ext"
+    "id": "data",
+    "name": "データセット",
+    "sub": "MNIST と回帰 3 種",
+    "icon": "table",
+    "kind": "data",
+    "col": 0,
+    "row": 0
    },
    {
-    "flow": {
-     "label": "プロンプト・変異案",
-     "dir": "both"
-    }
+    "id": "vm",
+    "name": "個体の評価",
+    "sub": "35 の演算子で予測と更新",
+    "icon": "cpu",
+    "kind": "app",
+    "col": 1.2,
+    "row": 0
    },
    {
-    "frame": "自分の PC",
-    "open": true
+    "id": "evo",
+    "name": "進化ループ",
+    "sub": "選択・ランダム変異・世代交代",
+    "icon": "refresh",
+    "kind": "app",
+    "col": 2.4,
+    "row": 0
    },
    {
-    "name": "LLM 連携（Python）",
-    "boxes": [
-     {
-      "name": "llm.py",
-      "sub": "モデル名で呼び出し先を切替",
-      "icon": "si:python"
-     },
-     {
-      "name": "入出力の txt",
-      "sub": "C++ とのやり取り",
-      "icon": "file"
-     }
-    ],
-    "kind": "app"
+    "id": "rec",
+    "name": "record/",
+    "sub": "世代ごとの記録",
+    "icon": "folder",
+    "kind": "data",
+    "col": 3.6,
+    "row": 0
    },
    {
-    "flow": {
-     "label": "コード・子個体",
-     "dir": "both"
-    }
+    "id": "agg",
+    "name": "集計",
+    "sub": "収束曲線・箱ひげ図・U 検定",
+    "icon": "chart",
+    "kind": "dev",
+    "col": 4.8,
+    "row": 0
    },
    {
-    "name": "探索系（C++）",
-    "boxes": [
-     {
-      "name": "実験条件",
-      "sub": "4 条件を順に実行",
-      "icon": "job"
-     },
-     {
-      "name": "進化ループ",
-      "sub": "世代ごとに評価・保存",
-      "key": true,
-      "icon": "spark"
-     },
-     {
-      "name": "固定シード",
-      "sub": "条件ごとに乱数を初期化",
-      "icon": "check"
-     }
-    ],
-    "kind": "app"
+    "id": "llmm",
+    "name": "LLM による変異",
+    "sub": "コードから子個体を生成",
+    "icon": "spark",
+    "kind": "app",
+    "key": true,
+    "col": 2.4,
+    "row": 1.3
    },
    {
-    "flow": {
-     "label": "履歴と最良個体"
-    }
+    "id": "py",
+    "name": "llm.py",
+    "sub": "モデル名で呼び出し先を切替",
+    "icon": "code",
+    "kind": "app",
+    "col": 3.6,
+    "row": 1.3
    },
    {
-    "name": "結果と集計",
-    "boxes": [
-     {
-      "name": "record/",
-      "sub": "世代ごとの記録・CSV",
-      "icon": "folder"
-     },
-     {
-      "name": "plot_graph.py",
-      "sub": "収束曲線と予測",
-      "icon": "si:python"
-     },
-     {
-      "name": "analyze_results",
-      "sub": "箱ひげ図・U 検定",
-      "icon": "chart"
-     }
-    ],
-    "kind": "dev"
+    "id": "api",
+    "name": "Gemini・OpenAI",
+    "sub": "LLM の API",
+    "icon": "globe",
+    "kind": "ext",
+    "ext": true,
+    "col": 3.6,
+    "row": 2.7
+   }
+  ],
+  "groups": [
+   {
+    "name": "自分の PC",
+    "frame": true,
+    "icon": "laptop",
+    "nodes": [
+     "data",
+     "vm",
+     "evo",
+     "rec",
+     "agg",
+     "llmm",
+     "py"
+    ]
    },
    {
-    "close": true
+    "name": "データ",
+    "kind": "data",
+    "nodes": [
+     "data"
+    ]
+   },
+   {
+    "name": "C++ の探索系",
+    "kind": "app",
+    "nodes": [
+     "vm",
+     "evo",
+     "llmm"
+    ]
+   },
+   {
+    "name": "記録と集計",
+    "kind": "dev",
+    "nodes": [
+     "rec",
+     "agg"
+    ]
+   },
+   {
+    "name": "Python",
+    "kind": "app",
+    "nodes": [
+     "py"
+    ]
+   },
+   {
+    "name": "外部",
+    "kind": "ext",
+    "nodes": [
+     "api"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "data",
+    "to": "vm"
+   },
+   {
+    "from": "vm",
+    "to": "evo",
+    "dir": "both"
+   },
+   {
+    "from": "evo",
+    "to": "rec"
+   },
+   {
+    "from": "rec",
+    "to": "agg"
+   },
+   {
+    "from": "evo",
+    "to": "llmm",
+    "dir": "both",
+    "label": "200 世代ごと"
+   },
+   {
+    "from": "llmm",
+    "to": "py",
+    "dir": "both"
+   },
+   {
+    "from": "py",
+    "to": "api",
+    "dir": "both",
+    "label": "プロンプトと変異案"
    }
   ]
  },
